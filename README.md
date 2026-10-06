@@ -5,7 +5,7 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)
 ![PennyLane](https://img.shields.io/badge/PennyLane-0.34+-2a6fdb.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
-![Tests](https://img.shields.io/badge/tests-43%20passing-brightgreen.svg)
+![Tests](https://img.shields.io/badge/tests-49%20passing-brightgreen.svg)
 
 Code for the paper [*Scalable Message-Passing Quantum Graph Neural Networks in the Weisfeiler–Leman Hierarchy*](https://arxiv.org/abs/2606.26873).
 The model performs message passing, is permutation equivariant, and sits at a chosen level of the
@@ -51,7 +51,7 @@ mixing layer couples the registers and a readout returns node and edge features.
 git clone https://github.com/SnehalRaj/mp-qgnns
 cd mp-qgnns
 pip install -e .
-pytest            # 43 tests, ~30 s
+pytest            # 49 tests, ~30 s
 ```
 
 PyTorch Geometric is required only for the real QM9 dataset; everything else runs on numpy, scipy,
@@ -74,8 +74,8 @@ tour ratio versus the number of cities.*
 | **Fig 1** | Framework: message passing, permutation equivariance, WL expressivity, and the two-register architecture | schematic (see Methods) |
 | **Fig 2a** | CFI separation: accuracy rises with j and is perfect at the predicted level (j=3 for CFI(K3), j=4 for CFI(K4)); a 1-WL GIN stays at chance | `python experiments/run_cfi_climb.py --family k3 --model qgnn` |
 | **Fig 2b** | QM9 HOMO-LUMO gap error falls monotonically with j | `python experiments/run_qm9.py --qm9-root data/QM9 --molecules 3000` |
-| **Fig 2c** | Euclidean TSP tour ratio versus number of cities | `python experiments/run_tsp.py --n-cities 8 --samples 500` (random instances, no setup), or pass `--train-split`/`--test-split` from `generate_tsp.py` |
-| **Fig 3** | Equivariance improves data efficiency on TSP-5 | `pytest tests/test_invariance.py` (graph models) and `tests/test_tsp.py::test_edge_logits_are_equivariant` (TSP); compare against a symmetry-broken arm |
+| **Fig 2c** | Euclidean TSP tour ratio versus number of cities | `python experiments/generate_tsp.py --n-cities 5`, then `python experiments/run_tsp.py --n-cities 5` (paper configuration and seeds; see TSP below) |
+| **Fig 3** | Equivariance improves data efficiency on TSP-5 | `pytest tests/test_invariance.py` (graph models); for TSP, `python experiments/check_equivariance.py` measures how far the paper's TSP model is from equivariance (its edge mixing is exact; the model as a whole is not) |
 | **Fig 4** | Polynomial gradient variance: no barren plateau | `python experiments/run_trainability.py` |
 | **Fig 5** | Measurement-shot cost of each readout strategy | analysis (see Methods) |
 
@@ -90,8 +90,9 @@ pytest tests/test_backend_equiv.py tests/test_compound_backend.py \
 Every quantum operation in the package is pinned to its circuit form: the Johnson mixing against
 `exp(i*alpha*H)` built from the PennyLane Hamiltonian (1e-12) and against the CFI model's
 reduced-basis mixing (1e-10); the RBS pyramid's weight-k block against the k-th compound of its
-single-particle block (1e-10); the QM9 mixing at j = 1, 2, 3 (1e-10); and the TSP node mixing
-against its `SingleExcitation` circuit on the unary subspace at n = 4, 5, 6 (1e-10).
+single-particle block (1e-10); the QM9 mixing at j = 1, 2, 3 (1e-10); the TSP node mixing
+against its `SingleExcitation` circuit on the unary subspace at n = 4, 5, 6 (1e-10); and the TSP
+final pyramid against its circuit on 2 + 6 wires (1e-12).
 
 The quantum model is simulated in the weight-j subspace, so CFI(K3) (n=18, 816 subsets) runs on a
 laptop. At n=40 the subspace has C(40, 4) = 91,390 states; CFI(K4) is reported with the classical
@@ -109,13 +110,42 @@ seeds, `--model qgnn`):
 
 The certified CFI gadgets (`data/cfi_gadgets.json`) and the synthetic graph pairs and molecules are
 included or generated in code. Larger sets are produced or downloaded rather than shipped:
-`experiments/generate_tsp.py` writes TSP splits with exact optimal tours, and `--qm9-root` downloads
-QM9 through PyTorch Geometric on first use. The run scripts accept `--synthetic` (QM9) and random
-instances (TSP) so the pipelines run without any download.
+`experiments/generate_tsp.py` writes the TSP splits to `data/tsp/`, and `--qm9-root` downloads
+QM9 through PyTorch Geometric on first use. `run_qm9.py` accepts `--synthetic` so that pipeline
+runs without any download.
 
-`generate_tsp.py` solves each instance by brute force, so it is practical to about n = 9: 400
-instances take ~30 s at n = 8 and ~2 min at n = 9, and each further city multiplies that by n - 1.
-The larger sizes in the paper use LKH through the `elkai` package.
+## TSP
+
+`models/tsp.py` is the model that produced the paper's TSP numbers, ported from the research code
+with only the options the five runs used. At the same seed the port and the research code give
+identical initial weights, logits and training losses (float32, CPU), and a research checkpoint
+loads as it is. `configs.py` holds the configuration of each run as the cluster jobs ran it.
+
+The splits are uniform random instances with LKH tours (`pip install elkai`), drawn with seeds 42
+(train), 1042 (val) and 2042 (test). `generate_tsp.py` reproduces the paper's coordinates and tours
+exactly (checked at N = 5, 10, 20). `--solver exact` uses brute force instead, which is practical
+to about n = 9.
+
+The model is not exactly permutation equivariant: the reload's node-register gates, the final
+pyramid over labelled wires and the ordered edge features depend on the city labels.
+`check_equivariance.py` prints the gap: 1.70 for TSP-5 at initialisation, on logits no larger
+than 1.22. The edge mixing alone is exact.
+
+The cost grows steeply with N. Per-epoch times on a laptop CPU (Apple M2) and, from the paper's
+run logs, on a cluster A100 (a MIG slice of one at N = 5, 10, 30):
+
+| N | Train set | Batch | Epochs (max) | Laptop CPU | A100 |
+|---|---|---|---|---|---|
+| 5 | 5,000 | 64 | 300 | 3 s | ~11 s |
+| 10 | 10,000 | 64 | 500 | ~45 s | ~28 s |
+| 20 | 200,000 | 64 | 800 | 2.5-5 h | ~25 min |
+| 30 | 10,000 | 256 | 1,000 | 40-50 min | ~3 min |
+| 50 | 10,000 | 128 | 1,200 | ~8 h (needs ~40 GB) | ~18 min |
+
+Laptop times above TSP-5 are approximate. TSP-5 runs on a laptop (one seed in 8 to 15 minutes),
+TSP-10 takes about six hours per seed, and N >= 20 needs a GPU and days per seed. Each run keeps
+its best state in `results/checkpoints/`; `run_tsp.py --eval-checkpoint` scores a checkpoint on
+the test split, which is how the paper's N >= 20 numbers were obtained (beam width 500).
 
 ## Repository structure
 
@@ -125,8 +155,9 @@ src/mp_qgnns/
   models/      cfi (EquivariantQGNN, JohnsonGIN, GIN), tsp, qm9
   data_io/     CFI gadgets and synthetic pairs, TSP instances, QM9 molecules
   training/    CFI readout and evaluation, TSP training and decoding, QM9 regression
+  configs.py   the paper's TSP configurations
   trainability.py   gradient-variance probe
-experiments/   one script per figure, plus generate_tsp.py
+experiments/   one script per figure, plus generate_tsp.py and check_equivariance.py
 tests/         exact-WL, invariance, the climb, TSP, QM9, trainability, backend equivalence
 data/          cfi_gadgets.json
 ```
