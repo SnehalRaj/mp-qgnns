@@ -1,3 +1,7 @@
+"""QM9 model, without the dataset.
+
+Pinned values come from the research model at f099de03 (QM9EquivariantQGNN).
+"""
 import numpy as np
 import pytest
 import torch
@@ -9,11 +13,37 @@ from mp_qgnns.training.qm9 import mae, train
 
 torch.set_default_dtype(torch.float64)
 N_MAX = 7
+PARAMS = {1: 7039, 2: 7135, 3: 7231}
 
 
-def test_forward_shape():
-    adj, atom, bond, mask, _ = synthetic_molecules(N_MAX, 4, seed=0)
-    assert QM9QGNN(N_MAX, j=2)(adj, atom, bond, mask).shape == (4,)
+@pytest.mark.parametrize("n", [18, 20])
+def test_parameter_counts(n):
+    for j in (1, 2, 3):
+        count = sum(p.numel() for p in QM9QGNN(n, j).parameters() if p.requires_grad)
+        assert count == PARAMS[j]
+
+
+@pytest.mark.parametrize("j,expected", [
+    (1, [-0.36898876564722694, -0.4583226449168242, -0.4271601846911075, -0.5560427679332293]),
+    (2, [0.6899695136614208, 0.5339045313700244, 0.7173872708498852, 0.5840654310095997]),
+    (3, [4.400621556635714, 2.2518644850857874, 2.848546459642512, 1.6645524919052352]),
+])
+def test_forward_matches_research_model(j, expected):
+    adj, atom, bond, mask, _ = synthetic_molecules(20, 4, seed=0)
+    torch.manual_seed(0)
+    out = QM9QGNN(20, j)(adj, atom, bond, mask)
+    assert np.allclose(out.detach().numpy(), expected, rtol=0, atol=1e-12)
+
+
+def test_training_reduces_mae():
+    adj, atom, bond, mask, t = synthetic_molecules(N_MAX, 80, seed=0)
+    te = synthetic_molecules(N_MAX, 40, seed=1)
+    te_inp, te_t = te[:4], te[4]
+    torch.manual_seed(0)
+    model = QM9QGNN(N_MAX, j=2, num_rounds=2)
+    before = mae(model, te_inp, te_t)
+    train(model, (adj, atom, bond, mask), t, epochs=300, lr=3e-3)
+    assert mae(model, te_inp, te_t) < before
 
 
 def test_permutation_invariance():
@@ -30,27 +60,12 @@ def test_permutation_invariance():
         assert abs(out - base) < 1e-9
 
 
-def test_training_reduces_mae():
-    adj, atom, bond, mask, t = synthetic_molecules(N_MAX, 80, seed=0)
-    te = synthetic_molecules(N_MAX, 40, seed=1)
-    te_inp, te_t = te[:4], te[4]
-    torch.manual_seed(0)
-    model = QM9QGNN(N_MAX, j=2, num_rounds=2)
-    before = mae(model, te_inp, te_t)
-    train(model, (adj, atom, bond, mask), t, epochs=300, lr=3e-3)
-    assert mae(model, te_inp, te_t) < before
-
-
 @pytest.mark.parametrize("j", [1, 2, 3])
 def test_mixing_matches_pennylane_circuit(j):
     """Subset mixing equals exp(i*alpha*H) on the weight-j block."""
-    model = QM9QGNN(N_MAX, j=j)
-    alpha = float(model.alphas[0])
-    m = model.eigvals.shape[0]
-    x = torch.randn(1, m, 3, dtype=torch.complex128)
-    torch_out = model._mix(x, model.alphas[0])[0].detach().numpy()
-    pl_out = mixing_unitary(N_MAX, j, alpha) @ x[0].numpy()
-    assert np.abs(torch_out - pl_out).max() < 1e-10
+    mix = QM9QGNN(N_MAX, j=j).mixes[0]
+    U = mix.unitary().detach().numpy()
+    assert np.abs(U - mixing_unitary(N_MAX, j, mix.alpha.item())).max() < 1e-10
 
 
 def test_j1_features_carry_graph_structure():
@@ -64,9 +79,5 @@ def test_j1_features_carry_graph_structure():
 
 def test_subsets_exchange_information():
     """Mixing moves amplitude between subsets: guards against a per-subset encoder."""
-    model = QM9QGNN(N_MAX, j=2).eval()
-    m = model.eigvals.shape[0]
-    x = torch.zeros(1, m, 4, dtype=torch.complex128)
-    x[0, 0] = 1.0
-    mixed = model._mix(x, model.alphas[0])[0]
-    assert mixed[1:].abs().max().item() > 1e-6
+    U = QM9QGNN(N_MAX, j=2).mixes[0].unitary()
+    assert U[1:, 0].abs().max().item() > 1e-6
