@@ -3,7 +3,7 @@ import torch
 
 from mp_qgnns import EquivariantQGNN, evaluate, prism_vs_k33
 
-torch.set_default_dtype(torch.float64)
+DEFAULT_DTYPE = torch.float64  # set around each test by conftest.py
 
 
 def test_climb_on_prism_vs_k33():

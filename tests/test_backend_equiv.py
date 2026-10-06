@@ -7,6 +7,8 @@ from mp_qgnns.core.circuits import mixing_unitary
 from mp_qgnns.core.subsets import johnson_adjacency
 from mp_qgnns.models.cfi import EquivariantQGNN
 
+DEFAULT_DTYPE = torch.float64  # set around each test by conftest.py
+
 
 @pytest.mark.parametrize("n,j", [(5, 2), (6, 3), (7, 3), (8, 4)])
 @pytest.mark.parametrize("alpha", [0.3, 1.1])
@@ -17,7 +19,6 @@ def test_pennylane_matches_reduced_basis(n, j, alpha):
 
 @pytest.mark.parametrize("n,j", [(6, 3), (8, 4)])
 def test_pennylane_matches_torch_mixing(n, j):
-    torch.set_default_dtype(torch.float64)
     model = EquivariantQGNN(n, j)
     alpha = float(model.alphas[0])
     x = torch.randn(1, johnson_adjacency(n, j).shape[0], 1, dtype=torch.complex128)

@@ -11,7 +11,7 @@ import torch
 
 from mp_qgnns import BASELINE_CONFIGS, EquivariantQGNN, build_baseline, load_cfi, prism_vs_k33, relabel
 
-torch.set_default_dtype(torch.float64)
+DEFAULT_DTYPE = torch.float64  # set around each test by conftest.py
 
 
 def _relabellings(adj, n_relabel=50, seed=1):
