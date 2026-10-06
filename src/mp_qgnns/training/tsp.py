@@ -1,75 +1,139 @@
-"""Training, decoding, and tour-ratio evaluation for the TSP model."""
+"""Training, beam-search decoding and tour-ratio evaluation for the TSP model.
+
+This follows the producer's scripts/cluster/run_benchmark_scaled.py: Adam on all
+parameters, cosine annealing per epoch, gradient norm clipped to 1, a balanced BCE,
+validation after every epoch, early stopping, and the best validation state
+restored at the end. Batches come from torch DataLoaders seeded by the global RNG,
+so a seed fixes the shuffling as in the producer.
+"""
 from __future__ import annotations
+
+import time
 
 import numpy as np
 import torch
-import torch.nn as nn
-
-from ..data_io.tsp import tour_length
+import torch.nn.functional as F
+from torch.utils.data import DataLoader, TensorDataset
 
 
 def balanced_bce(logits: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
-    """Edge BCE reweighted for the tour/non-tour class imbalance."""
+    """Edge BCE over the whole batch (diagonal included), positives weighted by #neg / #pos."""
     pos = target.sum()
     neg = target.numel() - pos
-    weight = torch.where(target > 0.5, neg / (pos + 1e-9), pos / (neg + 1e-9))
-    return nn.functional.binary_cross_entropy_with_logits(logits, target, weight=weight)
+    return F.binary_cross_entropy_with_logits(logits, target, pos_weight=neg / (pos + 1e-8))
 
 
-def greedy_tour(edge_probs: np.ndarray) -> np.ndarray:
-    """Nearest-by-probability tour starting from city 0."""
-    n = edge_probs.shape[0]
-    visited = [0]
-    while len(visited) < n:
-        last = visited[-1]
-        order = np.argsort(-edge_probs[last])
-        nxt = next(c for c in order if c not in visited)
-        visited.append(int(nxt))
-    return np.array(visited)
+def make_loader(coords, heatmaps, batch_size: int, shuffle: bool, cuda: bool = False) -> DataLoader:
+    """On a GPU, two persistent workers as in the paper's runs.
+
+    Persistent workers draw one seed from the global RNG per loader instead of one
+    per epoch, so they change the shuffling of the second and later epochs.
+    """
+    workers = 2 if cuda else 0
+    return DataLoader(TensorDataset(coords, heatmaps), batch_size=batch_size, shuffle=shuffle,
+                      num_workers=workers, pin_memory=cuda, persistent_workers=workers > 0)
 
 
-def beam_search(edge_probs: np.ndarray, beam_width: int = 5) -> list[np.ndarray]:
-    """Complete tours ranked by joint edge probability, best first."""
-    n = edge_probs.shape[0]
-    logp = np.log(np.clip(edge_probs, 1e-10, None))
-    beams = [([0], 0.0)]
+def beam_search(log_probs: torch.Tensor, beam_width: int) -> torch.Tensor:
+    """Tours [B, n] from edge log-probabilities [B, n, n], each starting at city 0.
+
+    A beam's score is the sum of log p over the n - 1 edges of its path; the
+    closing edge is not scored. The highest-scoring complete path is returned.
+    """
+    B, n, _ = log_probs.shape
+    K, neg = beam_width, -1e30
+    tours = torch.zeros(B, K, 1, dtype=torch.long, device=log_probs.device)
+    visited = torch.zeros(B, K, n, dtype=torch.bool, device=log_probs.device)
+    visited[..., 0] = True
+    scores = torch.full((B, K), neg, device=log_probs.device)
+    scores[:, 0] = 0.0
     for _ in range(n - 1):
-        cand = []
-        for path, score in beams:
-            last = path[-1]
-            for c in range(n):
-                if c not in path:
-                    cand.append((path + [c], score + logp[last, c]))
-        cand.sort(key=lambda x: x[1], reverse=True)
-        beams = cand[:beam_width]
-    return [np.array(p) for p, _ in beams]
+        step = log_probs.gather(1, tours[..., -1:].expand(B, K, n)).masked_fill(visited, neg)
+        scores, top = (scores.unsqueeze(-1) + step).view(B, K * n).topk(K, dim=-1)
+        parent, city = top // n, top % n
+        tours = torch.cat([tours.gather(1, parent.unsqueeze(-1).expand_as(tours)),
+                           city.unsqueeze(-1)], dim=-1)
+        visited = visited.gather(1, parent.unsqueeze(-1).expand(B, K, n))
+        visited.scatter_(2, city.unsqueeze(-1), True)
+    return tours[torch.arange(B, device=log_probs.device), scores.argmax(dim=-1)]
 
 
-def train(model, coords, heatmaps, *, epochs=200, lr=1e-3):
-    opt = torch.optim.Adam(model.parameters(), lr=lr)
-    for _ in range(epochs):
-        opt.zero_grad()
-        loss = balanced_bce(model(coords), heatmaps)
-        loss.backward()
-        opt.step()
-    return model
+def mean_bce(model, loader, device="cpu") -> float:
+    model.eval()
+    total = 0.0
+    with torch.no_grad():
+        for c, t in loader:
+            total += balanced_bce(model(c.to(device)), t.to(device)).item()
+    return total / max(len(loader), 1)
 
 
-def tour_ratio(model, coords, optimal_lengths, beam_width: int = 5) -> float:
-    """Mean (decoded tour length / optimal length) over the instances.
+def train(model, train_set, val_set, cfg: dict, protocol: dict, seed: int, *,
+          device="cpu", checkpoint=None, log=print) -> dict:
+    """Train with early stopping on the validation BCE; restores the best state.
 
-    The decoded tour is the beam candidate with the highest model score. The
-    coordinates are used only to measure its length, never to choose it.
+    ``train_set`` and ``val_set`` are (coords, heatmaps). If ``checkpoint`` is a
+    path, the best state is written there on every improvement.
+    """
+    epochs, patience = cfg["epochs"], protocol["patience"]
+    cuda = torch.device(device).type == "cuda"
+    train_loader = make_loader(*train_set, cfg["batch_size"], shuffle=True, cuda=cuda)
+    val_loader = make_loader(*val_set, protocol["val_batch_size"], shuffle=False, cuda=cuda)
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    opt = torch.optim.Adam(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs, eta_min=protocol["eta_min"])
+
+    best_val, best_state, best_epoch, no_improve, history = float("inf"), None, 0, 0, []
+    start = time.time()
+    for epoch in range(epochs):
+        model.train()
+        train_loss, steps = 0.0, 0
+        for c, t in train_loader:
+            c, t = c.to(device), t.to(device)
+            opt.zero_grad(set_to_none=True)
+            loss = balanced_bce(model(c), t)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=protocol["grad_clip"])
+            opt.step()
+            train_loss += loss.item()
+            steps += 1
+        sched.step()
+        val = mean_bce(model, val_loader, device)
+        history.append({"epoch": epoch, "train_bce": train_loss / max(steps, 1), "val_bce": val})
+        if val < best_val:
+            best_val, best_epoch, no_improve = val, epoch, 0
+            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+            if checkpoint is not None:
+                torch.save({"state_dict": best_state, "epoch": best_epoch, "val_bce": best_val,
+                            "seed": seed}, checkpoint)
+        else:
+            no_improve += 1
+        log(f"  epoch {epoch:4d}  train {history[-1]['train_bce']:.4f}  val {val:.4f}  "
+            f"best {best_val:.4f}@{best_epoch}  {(time.time() - start) / (epoch + 1):.1f} s/epoch")
+        if no_improve >= patience:
+            break
+    model.load_state_dict(best_state)
+    return {"val_bce": best_val, "best_epoch": epoch + 1 - no_improve,
+            "epochs_run": epoch + 1, "history": history}
+
+
+def tour_ratios(model, coords, lengths, beam_width: int, batch_size: int = 128,
+                device="cpu") -> np.ndarray:
+    """Decoded tour length / optimal length for each instance.
+
+    The model sees the instances in batches of ``batch_size``, in order (its batch
+    norms use batch statistics). The coordinates are used only to measure the
+    chosen tour, never to choose it.
     """
     model.eval()
-    with torch.no_grad():
-        probs = torch.sigmoid(model(coords)).cpu().numpy()
-    coords_np = coords.cpu().numpy()
     ratios = []
-    for i in range(len(coords_np)):
-        if beam_width > 1:
-            length = tour_length(coords_np[i], beam_search(probs[i], beam_width)[0])
-        else:
-            length = tour_length(coords_np[i], greedy_tour(probs[i]))
-        ratios.append(length / float(optimal_lengths[i]))
-    return float(np.mean(ratios))
+    with torch.no_grad():
+        for start in range(0, len(coords), batch_size):
+            c = coords[start:start + batch_size].to(device)
+            B, n, _ = c.shape
+            log_probs = torch.log(torch.sigmoid(model(c)).clamp(min=1e-10))
+            tours = beam_search(log_probs, beam_width)
+            pts = c.gather(1, tours.unsqueeze(-1).expand(B, n, 2))
+            dist = (pts - pts.roll(-1, dims=1)).norm(dim=-1).sum(dim=-1).cpu().numpy()
+            ratios.extend(float(dist[i]) / float(lengths[start + i]) for i in range(B))
+    return np.array(ratios)

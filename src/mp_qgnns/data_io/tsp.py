@@ -1,10 +1,11 @@
 """TSP instances and tour utilities.
 
-Small instances are generated on the fly with exact optimal tours (brute force,
-feasible for n <= 9). Larger benchmark splits are loaded from pickle files with
-the fields ``coordinates`` [N, n, 2], ``optimal_tours`` [N, n], and
-``optimal_lengths`` [N]; a generator for those is in
-experiments/generate_tsp.py.
+A split is a pickle with ``coordinates`` [M, n, 2] (float32), ``optimal_tours``
+[M, n] and ``optimal_lengths`` [M]. ``make_split`` draws the instances one at a
+time from ``numpy.random.default_rng(seed)``, so the first m instances of a split
+do not depend on its size. The paper's splits were solved with LKH through the
+``elkai`` package; the exact brute-force solver needs no extra package but is
+practical only to about n = 9.
 """
 from __future__ import annotations
 
@@ -33,6 +34,32 @@ def optimal_tour(coords: np.ndarray) -> tuple[np.ndarray, float]:
     return best, best_len
 
 
+def elkai_tour(coords: np.ndarray) -> np.ndarray:
+    """LKH tour on the distances scaled by 1e6 and truncated to integers."""
+    import elkai
+
+    n = len(coords)
+    dist = [[int(np.linalg.norm(coords[i] - coords[j]) * 1_000_000) for j in range(n)]
+            for i in range(n)]
+    return np.array(elkai.solve_int_matrix(dist))
+
+
+def make_split(n_cities: int, n_samples: int, seed: int, solver: str = "elkai") -> dict:
+    """Random instances in the unit square with their optimal tours, as the paper's generator."""
+    rng = np.random.default_rng(seed)
+    coords, tours, lengths = [], [], []
+    for _ in range(n_samples):
+        c = rng.random((n_cities, 2)).astype(np.float32)
+        tour = elkai_tour(c) if solver == "elkai" else optimal_tour(c)[0]
+        coords.append(c)
+        tours.append(tour.astype(np.int32))
+        # summed one edge at a time in float32, as the paper's generator did
+        lengths.append(float(sum(np.linalg.norm(c[tour[i]] - c[tour[(i + 1) % n_cities]])
+                                 for i in range(n_cities))))
+    return {"coordinates": np.stack(coords), "optimal_tours": np.stack(tours),
+            "optimal_lengths": np.array(lengths)}
+
+
 def tour_heatmap(tour: np.ndarray, n: int) -> torch.Tensor:
     """Symmetric 0/1 edge matrix of the tour."""
     h = torch.zeros(n, n)
@@ -42,24 +69,12 @@ def tour_heatmap(tour: np.ndarray, n: int) -> torch.Tensor:
     return h
 
 
-def random_instances(n_cities: int, n_samples: int, seed: int = 0):
-    """Random uniform instances with exact optimal tours."""
-    rng = np.random.default_rng(seed)
-    coords = rng.random((n_samples, n_cities, 2)).astype(np.float64)
-    tours, heatmaps = [], []
-    for c in coords:
-        tour, _ = optimal_tour(c)
-        tours.append(tour)
-        heatmaps.append(tour_heatmap(tour, n_cities))
-    return (torch.tensor(coords), torch.tensor(np.stack(tours)),
-            torch.stack(heatmaps))
-
-
-def load_split(path: str | Path):
-    """Load a benchmark split. Returns (coords, tours, heatmaps)."""
-    data = pickle.load(open(path, "rb"))
-    coords = torch.tensor(np.asarray(data["coordinates"], dtype=np.float64))
-    tours = torch.tensor(np.asarray(data["optimal_tours"]))
+def load_split(path: str | Path, limit: int | None = None):
+    """First ``limit`` instances of a split: (coords float32 [M, n, 2], heatmaps [M, n, n], lengths [M])."""
+    with open(path, "rb") as f:
+        data = pickle.load(f)
+    m = limit or len(data["coordinates"])
+    coords = torch.tensor(data["coordinates"][:m], dtype=torch.float32)
     n = coords.shape[1]
-    heatmaps = torch.stack([tour_heatmap(t.numpy(), n) for t in tours])
-    return coords, tours, heatmaps
+    heatmaps = torch.stack([tour_heatmap(t, n) for t in data["optimal_tours"][:m]])
+    return coords, heatmaps, np.asarray(data["optimal_lengths"][:m])
