@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "mp-qgnns: scalable message-passing quantum graph neural networks"
+type: software
+license: MIT
+repository-code: "https://github.com/SnehalRaj/mp-qgnns"
+authors:
+  - family-names: Raj
+    given-names: Snehal
+    orcid: "https://orcid.org/0000-0002-4063-3190"
+    affiliation: "LIP6, CNRS, Sorbonne Université; QC Ware"
+  - family-names: Coyle
+    given-names: Brian
+    orcid: "https://orcid.org/0000-0002-3436-8458"
+    affiliation: "University of Edinburgh; Fujitsu Research of Europe"
+  - family-names: Monbroussou
+    given-names: Léo
+    orcid: "https://orcid.org/0009-0005-4898-8155"
+    affiliation: "University of Edinburgh; Terra Quantum"
+  - family-names: Ferreira-Martins
+    given-names: André J.
+    orcid: "https://orcid.org/0000-0002-7359-2305"
+    affiliation: "Technology Innovation Institute; LIP6, CNRS, Sorbonne Université"
+  - family-names: Farias
+    given-names: Renato M. S.
+    orcid: "https://orcid.org/0000-0002-2671-1754"
+    affiliation: "Technology Innovation Institute"
+  - family-names: Kashefi
+    given-names: Elham
+    orcid: "https://orcid.org/0000-0001-6280-9604"
+    affiliation: "LIP6, CNRS, Sorbonne Université; University of Edinburgh"
+preferred-citation:
+  type: article
+  title: "Scalable Message-Passing Quantum Graph Neural Networks in the Weisfeiler-Leman Hierarchy"
+  authors:
+    - family-names: Raj
+      given-names: Snehal
+    - family-names: Coyle
+      given-names: Brian
+    - family-names: Monbroussou
+      given-names: Léo
+    - family-names: Ferreira-Martins
+      given-names: André J.
+    - family-names: Farias
+      given-names: Renato M. S.
+    - family-names: Kashefi
+      given-names: Elham
+  year: 2026
+  journal: "arXiv preprint"
+  identifiers:
+    - type: other
+      value: "arXiv:2606.26873"
+  url: "https://arxiv.org/abs/2606.26873"

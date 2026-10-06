@@ -7,7 +7,7 @@ name = "mp-qgnns"
 version = "1.0.0"
 description = "Scalable message-passing quantum graph neural networks that ascend the Weisfeiler-Leman hierarchy"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = { file = "LICENSE" }
 dependencies = [
     "numpy>=1.24",
