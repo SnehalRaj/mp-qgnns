@@ -12,6 +12,10 @@ jacobian     generic rank of psi -> gamma(psi) on the unit sphere, every (D, k) 
 dla          dimension of the Lie closure of two-mode hopping generators on the weight-w
              subspace of n modes: all-pair hops without Jordan-Wigner signs (qubit
              SingleExcitation gates), all-pair hops with them (fermionic), nearest-neighbour hops.
+fwl          rounds at which 1-WL, set-3-WL and folklore 2-WL first separate the CFI(K3) pair.
+ppgn_probe   PPGN with Maron's input (adjacency and identity channels) and a diagonal /
+             off-diagonal readout, at random weights: largest output difference on the CFI(K3)
+             pair and on C6 against two triangles, over widths, depths and activations.
 Writes results/si_checks.json.
 """
 import argparse
@@ -22,9 +26,12 @@ from math import comb
 
 import networkx as nx
 import numpy as np
+import torch
+import torch.nn as nn
 from networkx.generators.atlas import graph_atlas_g
 
 from common import save
+from mp_qgnns import load_cfi, set_j_wl_histograms
 from mp_qgnns.readout import OneRDM, haar_states, hw_basis
 
 
@@ -189,7 +196,82 @@ def dla():
     return out
 
 
-CHECKS = {"closed_walk": closed_walk, "haar": haar, "hodge": hodge, "jacobian": jacobian, "dla": dla}
+def _first_round(histograms_at):
+    for r in range(1, 50):
+        h0, h1 = histograms_at(r)
+        if h0 != h1:
+            return r
+    return None
+
+
+def _fwl2_histograms(adjs, rounds):
+    n = adjs[0].shape[0]
+    cols = [{(u, v): (int(A[u, v]), u == v) for u in range(n) for v in range(n)} for A in adjs]
+    for _ in range(rounds):
+        sigs = [{(u, v): (c[(u, v)], tuple(sorted((c[(u, w)], c[(w, v)]) for w in range(n))))
+                 for u in range(n) for v in range(n)} for c in cols]
+        order = {s: i for i, s in enumerate(sorted({s for g in sigs for s in g.values()}))}
+        cols = [{k: order[s] for k, s in g.items()} for g in sigs]
+    return [sorted(c.values()) for c in cols]
+
+
+def fwl():
+    a0, a1, n, _ = load_cfi("k3")
+    out = {"set_1_wl": _first_round(lambda r: set_j_wl_histograms([a0, a1], n, 1, max_rounds=r)),
+           "set_3_wl": _first_round(lambda r: set_j_wl_histograms([a0, a1], n, 3, max_rounds=r)),
+           "folklore_2_wl": _first_round(lambda r: _fwl2_histograms([a0, a1], r))}
+    for name, r in out.items():
+        print(f"fwl          CFI(K3): {name} first separates at round {r if r else 'never (50 rounds)'}")
+    return out
+
+
+class _MaronPPGN(nn.Module):
+    def __init__(self, width, depth, act):
+        super().__init__()
+        self.inp = nn.Linear(2, width, dtype=torch.float64)
+
+        def mlp(d_in):
+            return nn.Sequential(nn.Linear(d_in, width, dtype=torch.float64), act(),
+                                 nn.Linear(width, width, dtype=torch.float64))
+
+        self.blocks = nn.ModuleList(nn.ModuleList([mlp(width), mlp(width), mlp(2 * width)]) for _ in range(depth))
+
+    def forward(self, adj):
+        x = self.inp(torch.stack([adj, torch.eye(adj.shape[0], dtype=adj.dtype)], dim=-1))
+        for m1, m2, m3 in self.blocks:
+            x = m3(torch.cat([x, torch.einsum("ijd,jkd->ikd", m1(x), m2(x))], dim=-1))
+        diag = torch.diagonal(x, dim1=0, dim2=1).sum(-1)
+        return torch.cat([diag, x.sum((0, 1)) - diag])
+
+
+def ppgn_probe(tol=1e-10):
+    a0, a1, _, _ = load_cfi("k3")
+    c6 = nx.to_numpy_array(nx.cycle_graph(6))
+    two_k3 = nx.to_numpy_array(nx.disjoint_union(nx.complete_graph(3), nx.complete_graph(3)))
+    pairs = {"cfi_k3": (a0, a1), "c6_vs_2k3": (c6, two_k3)}
+    gaps = {name: [] for name in pairs}
+    for width in (16, 64, 128):
+        for depth in (1, 4, 16):
+            for act in (nn.ReLU, nn.Tanh, nn.GELU):
+                for seed in range(3):
+                    torch.manual_seed(seed)
+                    model = _MaronPPGN(width, depth, act)
+                    with torch.no_grad():
+                        for name, (g0, g1) in pairs.items():
+                            o0, o1 = model(torch.tensor(g0)), model(torch.tensor(g1))
+                            gaps[name].append(float((o0 - o1).abs().max() / (o0.abs().max() + 1e-300)))
+    out = {}
+    for name, g in gaps.items():
+        g = np.array(g)
+        out[name] = {"configs": len(g), "separated": int((g > tol).sum()),
+                     "max_relative_gap": float(g.max()), "median_relative_gap": float(np.median(g))}
+        print(f"ppgn_probe   {name}: separated in {out[name]['separated']}/{len(g)} random networks "
+              f"(relative output gap > {tol:g}); max gap {g.max():.1e}, median {np.median(g):.1e}")
+    return out
+
+
+CHECKS = {"closed_walk": closed_walk, "haar": haar, "hodge": hodge, "jacobian": jacobian, "dla": dla,
+          "fwl": fwl, "ppgn_probe": ppgn_probe}
 
 
 def main():
