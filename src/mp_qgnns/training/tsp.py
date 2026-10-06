@@ -31,7 +31,7 @@ def greedy_tour(edge_probs: np.ndarray) -> np.ndarray:
 def beam_search(edge_probs: np.ndarray, beam_width: int = 5) -> list[np.ndarray]:
     """Complete tours ranked by joint edge probability, best first."""
     n = edge_probs.shape[0]
-    logp = np.log(edge_probs + 1e-12)
+    logp = np.log(np.clip(edge_probs, 1e-10, None))
     beams = [([0], 0.0)]
     for _ in range(n - 1):
         cand = []
@@ -58,7 +58,8 @@ def train(model, coords, heatmaps, *, epochs=200, lr=1e-3):
 def tour_ratio(model, coords, optimal_lengths, beam_width: int = 5) -> float:
     """Mean (decoded tour length / optimal length) over the instances.
 
-    With ``beam_width > 1`` the shortest tour among the beam candidates is taken.
+    The decoded tour is the beam candidate with the highest model score. The
+    coordinates are used only to measure its length, never to choose it.
     """
     model.eval()
     with torch.no_grad():
@@ -67,8 +68,7 @@ def tour_ratio(model, coords, optimal_lengths, beam_width: int = 5) -> float:
     ratios = []
     for i in range(len(coords_np)):
         if beam_width > 1:
-            tours = beam_search(probs[i], beam_width)
-            length = min(tour_length(coords_np[i], t) for t in tours)
+            length = tour_length(coords_np[i], beam_search(probs[i], beam_width)[0])
         else:
             length = tour_length(coords_np[i], greedy_tour(probs[i]))
         ratios.append(length / float(optimal_lengths[i]))
