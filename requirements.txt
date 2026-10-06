@@ -6,6 +6,7 @@ scipy==1.16.0
 torch==2.8.0
 pennylane==0.44.0
 pennylane-lightning==0.44.0
+networkx==3.6.1
 pytest==8.4.1
 # Only for the real QM9 dataset (experiments/run_qm9.py --qm9-root):
 # torch-geometric==2.7.0
