@@ -180,3 +180,37 @@ def tour_ratios(model, coords, lengths, beam_width: int, batch_size: int = 128,
             dist = (pts - pts.roll(-1, dims=1)).norm(dim=-1).sum(dim=-1).cpu().numpy()
             ratios.extend(float(dist[i]) / float(lengths[start + i]) for i in range(B))
     return np.array(ratios)
+
+
+def freeze(model, part: str, zero: bool = False) -> None:
+    """Keep the "quantum" or the "classical" parameters of a TSP model where they are.
+
+    The quantum ones are the trainable layers and the final pyramid. ``zero``
+    also sets the frozen parameters to zero.
+    """
+    for name, p in model.named_parameters():
+        if name.startswith(("trainable_layers", "final_pyramid")) == (part == "quantum"):
+            p.requires_grad = False
+            if zero:
+                p.data.zero_()
+
+
+def fit_and_test(build, train_set, val_set, test_set, cfg: dict, seed: int, *,
+                 patience: int | None = None, log=None) -> dict:
+    """Seed, build, ``fit`` and score on the test split, as the producer's ablation drivers did.
+
+    ``build()`` runs after torch and numpy are seeded, so the seed fixes the
+    initialisation and then the shuffling. ``test_set`` is (coords, heatmaps,
+    optimal lengths); the test BCE and the tours use batches of
+    ``cfg["test_batch_size"]``.
+    """
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    model = build()
+    res = fit(model, train_set, val_set, cfg, patience=patience, log=log)
+    test_loader = make_loader(*test_set[:2], cfg["test_batch_size"], shuffle=False)
+    test_bce = mean_bce(model, test_loader)
+    r = tour_ratios(model, test_set[0], test_set[2], cfg["beam_width"], cfg["test_batch_size"])
+    return {"model": model, "val_bce": res["best_val_bce"], "best_epoch": res["best_epoch"],
+            "epochs_run": res["epochs_run"], "test_bce": test_bce, "tour_mean": float(r.mean()),
+            "tour_std": float(r.std()), "curve": res["curve"]}

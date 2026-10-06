@@ -28,7 +28,7 @@ GROUPS = (("final_pyramid.angles_a", "pyramid_a"), ("final_pyramid.angles_b", "p
 
 
 def gradient_variance(N: int, D: int, k: int, n_inits: int = 200, seed_base: int = 0,
-                      input_seed: int = 42, progress=None) -> dict:
+                      input_seed: int = 42, progress=None, **options) -> dict:
     """Variance over initialisations of the gradient of the mean edge logit.
 
     One instance is drawn from a generator seeded with ``input_seed``.
@@ -37,13 +37,15 @@ def gradient_variance(N: int, D: int, k: int, n_inits: int = 200, seed_base: int
     logits, diagonal included. Each quantum parameter tensor (the compound
     layers and the final pyramid's three angle groups) gets the mean over its
     entries of the variance over initialisations. ``quantum_mean_var`` is the
-    plain mean over those seven tensors, not weighted by their sizes.
+    plain mean over those seven tensors, not weighted by their sizes. Keyword
+    ``options`` are added to the model configuration (``ansatz="ehrlich"`` for
+    Supplementary Table 12).
     """
     coords = torch.rand(1, N, 2, generator=torch.Generator().manual_seed(input_seed))
     grads = defaultdict(list)
     for i in range(n_inits):
         torch.manual_seed(seed_base + i)
-        model = build_tsp_model(N, {**TRAINABILITY_CONFIG, "D": D, "k": k}).eval()
+        model = build_tsp_model(N, {**TRAINABILITY_CONFIG, "D": D, "k": k, **options}).eval()
         model(coords).mean().backward()
         for name, p in model.named_parameters():
             if name.startswith(QUANTUM):

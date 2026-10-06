@@ -225,6 +225,42 @@ j = 1, 2, 3 and seed 43 at j = 1, 2) the best epoch and the validation and test 
 cluster records to every recorded digit. The full run needs a GPU. Each run keeps its best state in `results/checkpoints/`, and `run_qm9.py --eval-checkpoint`
 scores a saved state on the test split of its seed.
 
+## TSP-5 ablations and the readout study
+
+Supplementary Tables 10, 12 and 13 and the main-text GCN comparison come from an earlier TSP-5
+protocol: weight decay 1e-4, batch 32, patience 30, the 50,000-instance train split and the
+10,000-instance test split (`configs.EARLY_TSP5_PROTOCOL`). Generate the larger splits once:
+
+```bash
+python experiments/generate_tsp.py --n-cities 5 --train 50000 --test 10000   # ~2 min, the producer's splits exactly
+```
+
+| Result | Command | Recorded cost |
+|---|---|---|
+| Supp. Table 10, task-level readout | `python experiments/run_readout_task.py --checkpoints DIR` | ~25 min on a laptop from the three checkpoints; 3.7 h with training in the research record |
+| Supp. Table 12, variance column | `python experiments/run_gate_ablation.py --variance` | 4 s |
+| Supp. Table 12, training | `python experiments/run_gate_ablation.py` | 15 runs, 1.8 h in the research record |
+| Supp. Table 13 | `python experiments/run_frozen_ablation.py` | 15 runs, 27 h in the research record |
+| Main text, GCN at matched parameters | `python experiments/run_pareto.py` | 45 runs, 51 h in the research record |
+
+Each script takes `--quick` (a few seconds) and `--seeds`. `run_pareto.py --params` prints the
+parameter count of every grid point. The Ehrlich arm of Table 12 is `ansatz="ehrlich"` of the TSP
+model, a trainable RBS chain along the Ehrlich order; the classical baseline is `models.gcn.TSPGCN`.
+
+Each port was run next to its research driver on one machine, with `torch.compile` off in the
+research code. Two epochs on 256 instances give the same validation and test BCE to the last bit for
+every arm of Tables 12 and 13 and all 15 grid points of the GCN comparison; tour ratios agree to
+1.5e-7, the float32 rounding of the tour lengths. The three research checkpoints of Table 10 load
+into `TSPQGNN` as they are, give bit-identical features, and two head epochs give all 33 cells per
+seed to the last bit. The variance column comes out at 9.9e-4 and 1.9e-5 (ratio 52.6), equal to the
+record. With `torch.compile` on, as in the research runs, outputs move by about 1e-6.
+
+From the checkpoints the heads of Table 10 do not see the random state of the run that wrote them,
+which trained the QGNN first, so the cells agree up to the spread of the head training. In that run
+the Z+ZZ and 1-RDM features read the Ehrlich-ordered block as if it were in increasing integer order,
+and the node correlators use the state after post-quantum scaling, which is not normalised.
+`--physical` computes the true 1-RDM and Z correlators.
+
 ## Repository structure
 
 ```

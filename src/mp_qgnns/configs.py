@@ -149,3 +149,49 @@ QM9_CONFIGS = {
                              2: {42: 0.47463, 43: 0.42084, 44: 0.46082, 45: 0.48771, 46: 0.49915},
                              3: {42: 0.46518, 43: 0.40569, 44: 0.42396, 45: 0.47554, 46: 0.47073}}}},
 }
+
+# Supplementary Tables 10, 12 and 13 and the main-text GCN comparison: the earlier
+# TSP-5 protocol of the producer's drivers run_measurement_comparison.py,
+# run_ablation_experiment.py, run_pyramid_isolation.py and run_pareto_experiment.py.
+# The model is the TSP-5 model of TSP_CONFIGS; the training differs from
+# TSP_PROTOCOL: weight decay 1e-4, batch 32 throughout, patience 30, the
+# 50,000-instance train split and the 10,000-instance test split.
+EARLY_TSP5_PROTOCOL = {
+    "epochs": 300, "lr": 0.005, "weight_decay": 1e-4, "eta_min": 1e-5, "grad_clip": 1.0,
+    "batch_size": 32, "val_batch_size": 32, "test_batch_size": 32, "patience": 30,
+    "n_train": 50000, "n_val": 2000, "n_test": 10000, "beam_width": 100,
+}
+
+# Supplementary Table 10 (results/measurement_comparison/comparison_20260426_141003.json).
+# The QGNN trains for all 300 epochs (no early stopping) and keeps its best
+# validation state; each head then trains on the exact features of the train split.
+READOUT_TASK_PROTOCOL = {
+    "seeds": (42, 456, 1024), "head_hidden": 64, "head_epochs": 100, "head_lr": 1e-3,
+    "head_weight_decay": 1e-4, "head_batch_size": 64, "noise_trials": 5,
+    "shots": (100, 500, 1000, 5000, 10000, 50000, 100000),
+}
+
+# Supplementary Table 12. Training arms (results/ablation_20260312_192307.json);
+# "identity" sets every quantum angle to zero and freezes it. The variance column
+# (results/trainability_scaling/20260331_165902/sweep3_layer_comparison.json,
+# run_trainability_scaling.py) is trainability.gradient_variance at one cell,
+# averaged over the trainable-layer tensors only.
+GATE_ABLATION_SEEDS = (42, 123, 456, 789, 1024)
+GATE_ABLATION_ARMS = {"pyramid": {}, "ehrlich": {"ansatz": "ehrlich"}, "identity": {}}
+GATE_VARIANCE_CELL = {"N": 10, "D": 6, "k": 3, "n_inits": 100}
+
+# Supplementary Table 13 (results/pyramid_isolation_20260411_215619.json).
+# "freeze_quantum" fixes the trainable layers and the final pyramid at their
+# initial values (the table's classical-only row); "freeze_classical" fixes
+# everything else (quantum-only).
+FROZEN_SEEDS = (42, 123, 456, 789, 1024)
+FROZEN_REGIMES = ("full", "freeze_quantum", "freeze_classical")
+
+# Main text, TSP section: the GCN against the QGNN on TSP-5
+# (results/pareto_tsp5_20260411_222639.json). Epochs and learning rate follow
+# the parameter count: (bound, epochs, lr), first bound above the count wins.
+PARETO_SEEDS = (42, 123, 456)
+PARETO_SCHEDULE = ((2000, 200, 0.01), (20000, 300, 0.005), (float("inf"), 500, 0.003))
+PARETO_GCN_GRID = ((8, 1), (16, 1), (24, 2), (32, 2), (48, 2), (64, 2), (64, 3))  # (hidden, depth)
+PARETO_QGNN_GRID = ((1, 1), (1, 2), (1, 3), (2, 1), (3, 1), (2, 2), (2, 3), (3, 2))  # (layers, pyramids)
+PARETO_QGNN = {"readout_hidden": 32, "init_std": 0.3}
