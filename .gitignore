@@ -17,3 +17,6 @@ results/
 
 # TSP splits from experiments/generate_tsp.py
 data/tsp/
+
+# QM9 as downloaded by PyTorch Geometric (experiments/run_qm9.py)
+data/QM9/
