@@ -1,57 +1,52 @@
-"""Reproduce the WL-separation climb for a graph family and model.
+"""CFI separation with the quantum model (Fig. 2a bars, Supplementary Note 3).
 
-    python experiments/run_cfi_climb.py --family k3 --model qgnn
-    python experiments/run_cfi_climb.py --family k4 --model johnson_gin
-    python experiments/run_cfi_climb.py --family prism --model qgnn --quick
+    python experiments/run_cfi_climb.py              # CFI(K3), j = 1, 2, 3, five seeds (~25 s)
+    python experiments/run_cfi_climb.py --family prism --seeds 2   # small sanity pair (~3 s)
 
-A model that ascends the hierarchy scores at chance for j below the family's WL
-threshold and separates (accuracy 1.0) at it, with a near-zero invariance spread.
-The quantum circuit is simulated in the reduced (Hamming-weight-j) basis; at
-n = 40 that subspace has C(40, 4) = 91,390 states, so CFI(K4) is run with the
-classical Johnson-GIN baseline, which has the same set-j-WL distinguishing power.
+The model's message passing is frozen at initialisation and only the Fisher
+readout's affine is trained (training.cfi.evaluate). A model that ascends the
+hierarchy scores at chance for j below the pair's WL threshold and separates the
+pair at it. The test split is not stratified, so "chance" is the majority-class
+share of each seed's test split. Writes results/cfi_climb_<family>.json.
 """
 import argparse
+import time
 
 import torch
 
-from mp_qgnns import EquivariantQGNN, GIN, JohnsonGIN, evaluate, load_cfi, prism_vs_k33
+from common import save
+from mp_qgnns import EquivariantQGNN, evaluate, load_cfi, prism_vs_k33
 
 torch.set_default_dtype(torch.float64)
 
-FAMILIES = {"prism": prism_vs_k33, "k3": lambda: load_cfi("k3"), "k4": lambda: load_cfi("k4")}
-
-
-def _build(model: str, n: int, j: int):
-    if model == "qgnn":
-        if n >= 40:
-            raise SystemExit("qgnn is infeasible to simulate at n=40; use --model johnson_gin")
-        return EquivariantQGNN(n, j)
-    if model == "johnson_gin":
-        return JohnsonGIN(n, j)
-    return GIN(n)
+FAMILIES = {"k3": lambda: load_cfi("k3"), "prism": prism_vs_k33}
 
 
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--family", choices=list(FAMILIES), default="k3")
-    ap.add_argument("--model", choices=["qgnn", "johnson_gin", "gin"], default="qgnn")
     ap.add_argument("--seeds", type=int, default=5)
-    ap.add_argument("--quick", action="store_true", help="2 seeds, fewer relabellings")
+    ap.add_argument("--epochs", type=int, default=300)
     args = ap.parse_args()
 
+    started = time.time()
     a0, a1, n, sep = FAMILIES[args.family]()
-    seeds = tuple(range(2 if args.quick else args.seeds))
-    n_relabel = 50 if args.quick else 100
-    epochs = 120 if args.quick else 200
-
-    print(f"family={args.family} (n={n}, WL threshold j={sep})  model={args.model}  seeds={len(seeds)}")
-    print(f"{'j':>3} {'test acc':>14} {'invariance':>12}")
+    seeds = tuple(range(args.seeds))
+    print(f"family={args.family} (n={n}, WL threshold j={sep})  seeds={len(seeds)}")
+    print(f"{'j':>3} {'params':>8} {'test acc':>16} {'invariance':>11}")
+    rows = []
     for j in range(1, sep + 1):
-        res = evaluate(lambda: _build(args.model, n, j), a0, a1, n, j,
-                       seeds=seeds, n_relabel=n_relabel, epochs=epochs,
-                       inv_relabel=20 if n >= 40 else 50)
-        print(f"{j:>3} {res['test_acc_mean']:>7.3f} +/- {res['test_acc_std']:.3f}"
-              f" {res['invariance_spread_max']:>12.1e}")
+        res = evaluate(lambda j=j: EquivariantQGNN(n, j), a0, a1, n, j, seeds=seeds,
+                       epochs=args.epochs)
+        res["n_params_model"] = sum(p.numel() for p in EquivariantQGNN(n, j).parameters())
+        res["n_params_trained"] = 2
+        rows.append(res)
+        print(f"{j:>3} {res['n_params_model']:>8,} {res['test_acc_mean']:>7.3f} +/- {res['test_acc_std']:.3f}"
+              f" {res['invariance_spread_max']:>11.1e}   per seed {[round(a, 3) for a in res['per_seed_acc']]}")
+    print("params: model parameters, all frozen at initialisation; 2 readout parameters are trained")
+    save(f"cfi_climb_{args.family}", {"family": args.family, "n": n, "wl_threshold": sep,
+                                      "seeds": list(seeds), "epochs": args.epochs, "rows": rows},
+         started)
 
 
 if __name__ == "__main__":
