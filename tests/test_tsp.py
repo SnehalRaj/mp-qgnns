@@ -5,10 +5,10 @@ import pennylane as qml
 import pytest
 import torch
 
-from mp_qgnns.configs import TSP_CONFIGS
+from mp_qgnns.configs import EQUIVARIANCE_ARMS, TSP_CONFIGS
 from mp_qgnns.core.adjacency import EquivariantAdjacencyLayer
 from mp_qgnns.core.circuits import tsp_adjacency_unitary
-from mp_qgnns.models.tsp import EMBEDDING_BASIS, FinalPyramid, build_tsp_model
+from mp_qgnns.models.tsp import EMBEDDING_BASIS, FinalPyramid, build_tsp_model, ehrlich_basis
 from mp_qgnns.training.tsp import beam_search
 
 COORDS = torch.tensor([[[0.10, 0.20], [0.80, 0.30], [0.45, 0.90], [0.25, 0.65], [0.70, 0.75]],
@@ -51,11 +51,22 @@ def test_state_stays_normalised():
     assert torch.allclose(norms, torch.ones(6, dtype=torch.float64), atol=1e-12)
 
 
-def test_embedding_basis_is_a_gray_code():
-    """All 20 weight-3 strings, consecutive ones one swap apart."""
-    assert sorted(EMBEDDING_BASIS) == sorted(
-        "".join("1" if q in s else "0" for q in range(6)) for s in combinations(range(6), 3))
-    for a, b in zip(EMBEDDING_BASIS, EMBEDDING_BASIS[1:]):
+def test_embedding_basis_is_the_producer_order():
+    assert EMBEDDING_BASIS == (
+        "000111", "100011", "010011", "001011", "001101", "100101", "010101",
+        "011001", "101001", "110001", "111000", "110100", "101100", "011100",
+        "011010", "101010", "110010", "100110", "010110", "001110",
+    )
+
+
+@pytest.mark.parametrize("D, k", [(4, 2), (6, 3), (8, 4), (10, 5)])
+def test_embedding_basis_is_a_gray_code(D, k):
+    """All C(D, k) weight-k strings, starting at 0..01..1, consecutive ones one swap apart."""
+    basis = ehrlich_basis(D, k)
+    assert sorted(basis) == sorted(
+        "".join("1" if q in s else "0" for q in range(D)) for s in combinations(range(D), k))
+    assert int(basis[0], 2) == (1 << k) - 1
+    for a, b in zip(basis, basis[1:]):
         assert sum(x != y for x, y in zip(a, b)) == 2
 
 
@@ -125,3 +136,48 @@ def test_adjacency_is_equivariant_and_orthogonal():
     p = torch.tensor([3, 0, 5, 1, 4, 2])
     up = layer(torch.eye(6, dtype=torch.float64).unsqueeze(0), coords[:, p])[0].detach()
     assert torch.allclose(up, u[p][:, p], atol=1e-12)
+
+
+def ablation_model(arm):
+    return build_tsp_model(5, {**TSP_CONFIGS[5], **EQUIVARIANCE_ARMS[arm]})
+
+
+@pytest.mark.parametrize("arm, params", [("equivariant", 5773), ("fixed_order", 5813),
+                                         ("benchmark", 5813)])
+def test_ablation_parameter_counts(arm, params):
+    assert sum(p.numel() for p in ablation_model(arm).parameters()) == params
+
+
+@pytest.mark.parametrize("arm, expected", [
+    ("fixed_order", [[-0.248375, 1.032125, 0.292426, -0.169661, 0.860344,
+                      0.276849, 0.064610, -0.621752, -1.056743, -0.208963],
+                     [-0.004244, 0.296985, 0.109449, 0.165639, -0.097150,
+                      -0.093426, 0.049244, -0.537729, -0.318227, 0.132365]]),
+    ("equivariant", [[-0.140628, 0.033974, -0.051773, -0.010662, -0.221972,
+                      -0.575290, -0.051854, 0.317612, 0.294765, 0.103056],
+                     [-1.005293, -0.596928, -0.241808, -0.052136, -0.352438,
+                      -0.239192, 0.109432, -0.182036, 0.007631, 0.112520]]),
+])
+def test_ablation_arms_match_producer(arm, expected):
+    """Seed-0 logits of the producer's symmetry_broken and r7_equivariant arms (f099de03)."""
+    torch.manual_seed(0)
+    model = ablation_model(arm).eval()
+    with torch.no_grad():
+        logits = model(COORDS)
+    iu = torch.triu_indices(5, 5, offset=1)
+    assert torch.allclose(logits[:, iu[0], iu[1]], torch.tensor(expected), atol=1e-5)
+
+
+def test_only_the_equivariant_arm_is_equivariant():
+    """Relabelling the cities permutes the equivariant arm's logits and changes the others'."""
+    coords = torch.rand(8, 5, 2, generator=torch.Generator().manual_seed(1))
+    perm = torch.tensor([2, 4, 0, 3, 1])
+    gaps = {}
+    for arm in EQUIVARIANCE_ARMS:
+        torch.manual_seed(0)
+        model = ablation_model(arm).eval()
+        with torch.no_grad():
+            base, moved = model(coords), model(coords[:, perm])
+        gaps[arm] = (moved - base[:, perm][:, :, perm]).abs().max().item()
+    assert gaps["equivariant"] < 1e-5
+    assert gaps["fixed_order"] > 0.1 and gaps["benchmark"] > 0.1

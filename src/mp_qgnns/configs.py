@@ -48,3 +48,33 @@ TSP_CONFIGS = {
          "n_train": 10000, "seeds": (43, 44, 45), "beam_width": 500,
          "paper": {"tour_ratio": 1.21528, "params": 23486}},
 }
+
+# Fig. 3 and Supplementary Table 1: the equivariance ablation on TSP-5, from
+# scripts/experiments/run_equivariance_validation.py (learning curves, job 106426).
+# Each arm is the TSP-5 model of TSP_CONFIGS with these options. The producer
+# called the arms r7_equivariant, symmetry_broken and symmetry_aware; the paper
+# plots the first two.
+EQUIVARIANCE_ARMS = {
+    "equivariant": {"equivariant": True, "readout_hidden": 84},
+    "fixed_order": {"adjacency": "fixed"},
+    "benchmark": {},
+}
+EQUIVARIANCE_PROTOCOL = {
+    "train_sizes": (500, 1000, 2000),
+    "seeds": (42, 43, 44),
+    "epochs": 200,
+    "lr": 0.005,
+    "weight_decay": 1e-4,
+    "eta_min": 1e-5,
+    "grad_clip": 1.0,
+    "batch_size": 32,
+    "val_batch_size": 32,
+    "n_val": 2000,
+    "n_test": 200,
+    "test_batch_size": 32,
+    "beam_width": 100,
+    "record_every": 5,
+    # the validation BCE is read at these epochs (0-based), per training-set size
+    "caps": {500: 20, 1000: 60, 2000: 100},
+}
+
