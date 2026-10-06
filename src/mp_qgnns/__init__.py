@@ -22,7 +22,7 @@ from .models.classical import BASELINE_CONFIGS, GIN, PPGN, GraphClassifier, buil
 from .models.qm9 import QM9QGNN
 from .models.tsp import TSPQGNN
 from .training.cfi import FisherReadout, evaluate, evaluate_baseline
-from .trainability import gradient_variance, variance_sweep
+from .trainability import gradient_variance
 
 __all__ = [
     "enumerate_subsets",
@@ -50,5 +50,4 @@ __all__ = [
     "evaluate",
     "evaluate_baseline",
     "gradient_variance",
-    "variance_sweep",
 ]

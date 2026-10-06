@@ -78,3 +78,24 @@ EQUIVARIANCE_PROTOCOL = {
     "caps": {500: 20, 1000: 60, 2000: 100},
 }
 
+# Fig. 4a, Supplementary Fig. 1 and Supplementary Table 8: gradient variance at
+# random initialisation, from scripts/experiments/run_trainability_extended.py
+# (measure_gradient_variance, called by run_fig5a_dk_curves.py and
+# run_fig06b_d_scaling.py). The model is the TSP model without edge mixing,
+# norms or scaling, with these settings at every (D, k, N).
+TRAINABILITY_CONFIG = {
+    "num_layers": 2, "num_pyramids": 2, "readout_hidden": 32, "init_std": 0.3,
+    "adjacency": None, "batch_norm": False, "layer_norm": False, "post_scaling": False,
+}
+TRAINABILITY_PROTOCOL = {"n_inits": 200, "seed_base": 0, "input_seed": 42}
+# (D, k) -> the N of each recorded cell: 27 cells for Fig. 4a and the N sweep,
+# and the D sweep at N = 10.
+TRAINABILITY_CELLS = {
+    (6, 3): (5, 8, 10, 12, 15, 20, 25, 30, 40, 50),
+    (8, 4): (5, 8, 10, 12, 15, 20, 25, 30, 40, 50),
+    (10, 5): (5, 8, 10, 12, 15, 20, 25),
+    (4, 2): (10,),
+    (12, 6): (10,),
+    (14, 7): (10,),
+}
+
