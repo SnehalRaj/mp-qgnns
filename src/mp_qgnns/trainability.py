@@ -38,7 +38,7 @@ def gradient_variance(D: int, k: int, num_layers: int = 3, num_samples: int = 20
             x = layer(x)
         cost = (x[0, 0]) ** 2
         cost.backward()
-        grads.append(float(layers[0].theta.grad[0]))
+        grads.append(float(layers[0].skew_params.grad[0]))
     return float(np.var(grads))
 
 

@@ -36,18 +36,19 @@ class CompoundPyramidLayer(nn.Module):
         super().__init__()
         self.D, self.k = D, k
         self.dim = comb(D, k)
-        self.theta = nn.Parameter(torch.randn(D * (D - 1) // 2) * init_std)
+        self.skew_params = nn.Parameter(torch.randn(D * (D - 1) // 2) * init_std)
         idx = torch.triu_indices(D, D, offset=1)
-        self.register_buffer("_row", idx[0])
-        self.register_buffer("_col", idx[1])
-        self.register_buffer("_eye", torch.eye(D))
+        self.register_buffer("triu_row", idx[0])
+        self.register_buffer("triu_col", idx[1])
+        self.register_buffer("_identity", torch.eye(D))
 
     def orthogonal(self) -> torch.Tensor:
         D = self.D
-        skew = torch.zeros(D, D, device=self.theta.device, dtype=self.theta.dtype)
-        skew[self._row, self._col] = self.theta
+        theta = self.skew_params
+        skew = torch.zeros(D, D, device=theta.device, dtype=theta.dtype)
+        skew[self.triu_row, self.triu_col] = theta
         skew = skew - skew.T
-        eye = self._eye.to(self.theta.dtype)
+        eye = self._identity.to(theta.dtype)
         return torch.linalg.solve(eye + skew, eye - skew)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:

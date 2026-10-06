@@ -1,0 +1,50 @@
+"""Configurations of the paper's TSP runs, one entry per number of cities.
+
+Values are copied from the producer runs: scripts/cluster/run_benchmark_scaled.py
+(DEFAULT_CONFIGS for N = 5, 10; the HPO configs results/hpo/tsp20_hpo_20260414_015248.json,
+tsp30_gold.json and tsp50_gold.json for N = 20, 30, 50), with the batch sizes the
+cluster jobs passed on the command line (256 at N = 30, 128 at N = 50). The
+``paper`` entries are the reported tour ratio and parameter count.
+
+Every run shares TSP_PROTOCOL: Adam on all parameters with cosine annealing to
+eta_min over ``epochs``, gradient norm clipped to 1, early stopping on the
+validation BCE with ``patience``, the best state restored before testing.
+"""
+
+TSP_PROTOCOL = {
+    "patience": 50,
+    "eta_min": 1e-5,
+    "grad_clip": 1.0,
+    "n_val": 2000,
+    "n_test": 2000,
+    "val_batch_size": 64,
+    "test_batch_size": 128,
+    # data seeds of the train, val and test splits (experiments/generate_tsp.py)
+    "split_seeds": {"train": 42, "val": 1042, "test": 2042},
+}
+
+TSP_CONFIGS = {
+    5: {"num_layers": 2, "num_pyramids": 2, "readout_hidden": 64, "init_std": 0.3,
+        "lr": 0.005, "weight_decay": 0.0, "batch_size": 64, "epochs": 300,
+        "n_train": 5000, "seeds": tuple(range(42, 52)), "beam_width": 100,
+        "paper": {"tour_ratio": 1.00628, "params": 5813}},
+    10: {"num_layers": 1, "num_pyramids": 1, "readout_hidden": 128, "init_std": 0.12,
+         "lr": 0.00095, "weight_decay": 3.8e-05, "batch_size": 64, "epochs": 500,
+         "n_train": 10000, "seeds": tuple(range(42, 52)), "beam_width": 100,
+         "paper": {"tour_ratio": 1.03735, "params": 11149}},
+    20: {"num_layers": 1, "num_pyramids": 4, "readout_hidden": 128,
+         "init_std": 0.2065658372538762, "lr": 0.002318805386664753,
+         "weight_decay": 4.575187589479754e-05, "batch_size": 64, "epochs": 800,
+         "n_train": 200000, "seeds": tuple(range(42, 47)), "beam_width": 500,
+         "paper": {"tour_ratio": 1.07299, "params": 11399}},
+    30: {"num_layers": 1, "num_pyramids": 4, "readout_hidden": 128,
+         "init_std": 0.2065658372538762, "lr": 0.002318805386664753,
+         "weight_decay": 4.575187589479754e-05, "batch_size": 256, "epochs": 1000,
+         "n_train": 10000, "seeds": tuple(range(42, 47)), "beam_width": 500,
+         "paper": {"tour_ratio": 1.13043, "params": 11704}},
+    50: {"num_layers": 2, "num_pyramids": 4, "readout_hidden": 256,
+         "init_std": 0.11475305673608792, "lr": 0.004166486589824649,
+         "weight_decay": 8.561905892072425e-05, "batch_size": 128, "epochs": 1200,
+         "n_train": 10000, "seeds": (43, 44, 45), "beam_width": 500,
+         "paper": {"tour_ratio": 1.21528, "params": 23486}},
+}

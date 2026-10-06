@@ -14,3 +14,6 @@ results/
 *.npz
 .DS_Store
 *.pkl
+
+# TSP splits from experiments/generate_tsp.py
+data/tsp/
