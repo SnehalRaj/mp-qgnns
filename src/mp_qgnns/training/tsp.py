@@ -4,7 +4,8 @@ This follows the producer's scripts/cluster/run_benchmark_scaled.py: Adam on all
 parameters, cosine annealing per epoch, gradient norm clipped to 1, a balanced BCE,
 validation after every epoch, early stopping, and the best validation state
 restored at the end. Batches come from torch DataLoaders seeded by the global RNG,
-so a seed fixes the shuffling as in the producer.
+so a seed fixes the shuffling as in the producer. ``fit`` is the variant behind
+Fig. 3 and Fig. 4b: it does not reseed and records a learning curve.
 """
 from __future__ import annotations
 
@@ -58,6 +59,22 @@ def beam_search(log_probs: torch.Tensor, beam_width: int) -> torch.Tensor:
     return tours[torch.arange(B, device=log_probs.device), scores.argmax(dim=-1)]
 
 
+def train_epoch(model, loader, opt, grad_clip: float, device="cpu") -> float:
+    """One pass over ``loader``; returns the mean training BCE."""
+    model.train()
+    total, steps = 0.0, 0
+    for c, t in loader:
+        c, t = c.to(device), t.to(device)
+        opt.zero_grad(set_to_none=True)
+        loss = balanced_bce(model(c), t)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=grad_clip)
+        opt.step()
+        total += loss.item()
+        steps += 1
+    return total / max(steps, 1)
+
+
 def mean_bce(model, loader, device="cpu") -> float:
     model.eval()
     total = 0.0
@@ -86,20 +103,10 @@ def train(model, train_set, val_set, cfg: dict, protocol: dict, seed: int, *,
     best_val, best_state, best_epoch, no_improve, history = float("inf"), None, 0, 0, []
     start = time.time()
     for epoch in range(epochs):
-        model.train()
-        train_loss, steps = 0.0, 0
-        for c, t in train_loader:
-            c, t = c.to(device), t.to(device)
-            opt.zero_grad(set_to_none=True)
-            loss = balanced_bce(model(c), t)
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=protocol["grad_clip"])
-            opt.step()
-            train_loss += loss.item()
-            steps += 1
+        train_bce = train_epoch(model, train_loader, opt, protocol["grad_clip"], device)
         sched.step()
         val = mean_bce(model, val_loader, device)
-        history.append({"epoch": epoch, "train_bce": train_loss / max(steps, 1), "val_bce": val})
+        history.append({"epoch": epoch, "train_bce": train_bce, "val_bce": val})
         if val < best_val:
             best_val, best_epoch, no_improve = val, epoch, 0
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
@@ -115,6 +122,42 @@ def train(model, train_set, val_set, cfg: dict, protocol: dict, seed: int, *,
     model.load_state_dict(best_state)
     return {"val_bce": best_val, "best_epoch": epoch + 1 - no_improve,
             "epochs_run": epoch + 1, "history": history}
+
+
+def fit(model, train_set, val_set, cfg: dict, *, patience: int | None = None,
+        record_every: int = 1, log=None) -> dict:
+    """Adam with cosine annealing over ``cfg["epochs"]``, the best validation state restored.
+
+    The caller seeds: model initialisation and shuffling follow the global RNG
+    from there on. ``patience=None`` trains every epoch. The curve keeps every
+    ``record_every``-th epoch, the last one and the one that stops the run.
+    """
+    epochs = cfg["epochs"]
+    train_loader = make_loader(*train_set, cfg["batch_size"], shuffle=True)
+    val_loader = make_loader(*val_set, cfg["val_batch_size"], shuffle=False)
+    opt = torch.optim.Adam(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
+    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs, eta_min=cfg["eta_min"])
+    best_val, best_state, no_improve, curve = float("inf"), None, 0, []
+    for epoch in range(epochs):
+        train_bce = train_epoch(model, train_loader, opt, cfg["grad_clip"])
+        sched.step()
+        val = mean_bce(model, val_loader)
+        if val < best_val:
+            best_val, no_improve = val, 0
+            best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
+        else:
+            no_improve += 1
+        stop = patience is not None and no_improve >= patience
+        if epoch % record_every == 0 or epoch == epochs - 1 or stop:
+            curve.append({"epoch": epoch, "train_bce": train_bce, "val_bce": val,
+                          "best_val_bce": best_val})
+        if log is not None:
+            log(f"  epoch {epoch:4d}  train {train_bce:.4f}  val {val:.4f}  best {best_val:.4f}")
+        if stop:
+            break
+    model.load_state_dict(best_state)
+    return {"best_val_bce": best_val, "best_epoch": epoch - no_improve, "epochs_run": epoch + 1,
+            "curve": curve, "best_state": best_state}
 
 
 def tour_ratios(model, coords, lengths, beam_width: int, batch_size: int = 128,

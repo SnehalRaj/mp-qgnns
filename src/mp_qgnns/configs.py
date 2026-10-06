@@ -48,3 +48,79 @@ TSP_CONFIGS = {
          "n_train": 10000, "seeds": (43, 44, 45), "beam_width": 500,
          "paper": {"tour_ratio": 1.21528, "params": 23486}},
 }
+
+# Fig. 3 and Supplementary Table 1: the equivariance ablation on TSP-5, from
+# scripts/experiments/run_equivariance_validation.py (learning curves, job 106426).
+# Each arm is the TSP-5 model of TSP_CONFIGS with these options. The producer
+# called the arms r7_equivariant, symmetry_broken and symmetry_aware; the paper
+# plots the first two.
+EQUIVARIANCE_ARMS = {
+    "equivariant": {"equivariant": True, "readout_hidden": 84},
+    "fixed_order": {"adjacency": "fixed"},
+    "benchmark": {},
+}
+EQUIVARIANCE_PROTOCOL = {
+    "train_sizes": (500, 1000, 2000),
+    "seeds": (42, 43, 44),
+    "epochs": 200,
+    "lr": 0.005,
+    "weight_decay": 1e-4,
+    "eta_min": 1e-5,
+    "grad_clip": 1.0,
+    "batch_size": 32,
+    "val_batch_size": 32,
+    "n_val": 2000,
+    "n_test": 200,
+    "test_batch_size": 32,
+    "beam_width": 100,
+    "record_every": 5,
+    # the validation BCE is read at these epochs (0-based), per training-set size
+    "caps": {500: 20, 1000: 60, 2000: 100},
+}
+
+# Fig. 4a, Supplementary Fig. 1 and Supplementary Table 8: gradient variance at
+# random initialisation, from scripts/experiments/run_trainability_extended.py
+# (measure_gradient_variance, called by run_fig5a_dk_curves.py and
+# run_fig06b_d_scaling.py). The model is the TSP model without edge mixing,
+# norms or scaling, with these settings at every (D, k, N).
+TRAINABILITY_CONFIG = {
+    "num_layers": 2, "num_pyramids": 2, "readout_hidden": 32, "init_std": 0.3,
+    "adjacency": None, "batch_norm": False, "layer_norm": False, "post_scaling": False,
+}
+TRAINABILITY_PROTOCOL = {"n_inits": 200, "seed_base": 0, "input_seed": 42}
+# (D, k) -> the N of each recorded cell: 27 cells for Fig. 4a and the N sweep,
+# and the D sweep at N = 10.
+TRAINABILITY_CELLS = {
+    (6, 3): (5, 8, 10, 12, 15, 20, 25, 30, 40, 50),
+    (8, 4): (5, 8, 10, 12, 15, 20, 25, 30, 40, 50),
+    (10, 5): (5, 8, 10, 12, 15, 20, 25),
+    (4, 2): (10,),
+    (12, 6): (10,),
+    (14, 7): (10,),
+}
+
+# Fig. 4b and Supplementary Figs. 2-4: gradient variance over mini-batches under
+# four initialisations, from scripts/experiments/run_dense_transfer.py. The
+# model is the TSP-5 model of TSP_CONFIGS at every N. Real splits exist for
+# ``real_data``; at every other N the producer drew random coordinates with
+# random tours as labels, and so does the port.
+TRANSFER_PROTOCOL = {
+    "ns": (5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 50),
+    "seeds": (42, 43),
+    "source_n": 5,
+    "identity_init_std": 0.01,
+    "lr": 0.005,
+    "weight_decay": 0.0,
+    "eta_min": 1e-5,
+    "grad_clip": 1.0,
+    "batch_size": 32,
+    "val_batch_size": 32,
+    "patience": 50,
+    "source_epochs": 300,
+    "chain_epochs": 200,
+    "n_train": 5000,
+    "n_val": 500,
+    "n_grad": 1000,
+    "grad_batches": 50,
+    "real_data": (5, 10, 20, 30, 50),
+}
