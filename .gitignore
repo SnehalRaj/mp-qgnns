@@ -17,3 +17,6 @@ results/
 
 # TSP splits from experiments/generate_tsp.py
 data/tsp/
+
+# Skolik et al. validation results, downloaded by experiments/skolik_baseline.py
+data/eqc/
