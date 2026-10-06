@@ -5,6 +5,7 @@
     python experiments/run_tsp.py --n-cities 5 --seeds 42    # one paper seed
     python experiments/run_tsp.py --n-cities 5               # all paper seeds
     python experiments/run_tsp.py --n-cities 20 --eval-checkpoint results/checkpoints/tsp20_seed42.pt
+    python experiments/run_tsp.py --n-cities 5 --eval-checkpoint results/checkpoints/tsp5_seed4*.pt --beam-widths 1 5 10 25 50 100
 
 Each seed trains with early stopping, keeps the best validation state (also
 written to results/checkpoints/), and is scored by the tour ratio of the
@@ -42,7 +43,9 @@ def main():
     ap.add_argument("--n-cities", type=int, choices=sorted(TSP_CONFIGS), required=True)
     ap.add_argument("--seeds", type=int, nargs="+", default=None)
     ap.add_argument("--quick", action="store_true", help="500 train / 200 val / 200 test, 3 epochs")
-    ap.add_argument("--eval-checkpoint", type=Path, default=None)
+    ap.add_argument("--eval-checkpoint", type=Path, nargs="+", default=None)
+    ap.add_argument("--beam-widths", type=int, nargs="+", default=None,
+                    help="with --eval-checkpoint: score every checkpoint at each width")
     args = ap.parse_args()
 
     started = time.time()
@@ -58,16 +61,25 @@ def main():
 
     if args.eval_checkpoint:
         test = load_data(n, {"test": sizes["test"]})["test"]
-        ckpt = torch.load(args.eval_checkpoint, map_location=device, weights_only=False)
-        model = build_tsp_model(n, cfg).to(device)
-        model.load_state_dict(ckpt["state_dict"])
-        r = tour_ratios(model, test[0], test[2], cfg["beam_width"], proto["test_batch_size"], device)
-        row = {"checkpoint": str(args.eval_checkpoint), "seed": ckpt.get("seed"),
-               "val_bce": ckpt.get("val_bce"), "epoch": ckpt.get("epoch"),
-               "tour_mean": float(r.mean()), "tour_std": float(r.std())}
-        print(f"TSP-{n} {args.eval_checkpoint.name}: tour ratio {r.mean():.5f} +/- {r.std():.4f} "
-              f"(beam {cfg['beam_width']}, {len(r)} test instances)")
-        save(f"tsp{n}_from_checkpoint", {"n_cities": n, "beam_width": cfg["beam_width"], **row}, started)
+        widths = args.beam_widths or [cfg["beam_width"]]
+        rows = []
+        for path in args.eval_checkpoint:
+            ckpt = torch.load(path, map_location=device, weights_only=False)
+            model = build_tsp_model(n, cfg).to(device)
+            model.load_state_dict(ckpt["state_dict"])
+            for width in widths:
+                r = tour_ratios(model, test[0], test[2], width, proto["test_batch_size"], device)
+                rows.append({"checkpoint": str(path), "seed": ckpt.get("seed"), "beam_width": width,
+                             "val_bce": ckpt.get("val_bce"), "epoch": ckpt.get("epoch"),
+                             "tour_mean": float(r.mean()), "tour_std": float(r.std())})
+                print(f"TSP-{n} {path.name}: beam {width:>4}: tour ratio {r.mean():.5f} +/- {r.std():.4f} "
+                      f"({len(r)} test instances)")
+        if len(args.eval_checkpoint) > 1:
+            for width in widths:
+                m = [row["tour_mean"] for row in rows if row["beam_width"] == width]
+                print(f"beam {width:>4}: mean over {len(m)} checkpoints {np.mean(m):.5f} +/- {np.std(m):.5f}")
+        name = f"tsp{n}_beam_sweep" if args.beam_widths else f"tsp{n}_from_checkpoint"
+        save(name, {"n_cities": n, "beam_widths": widths, "rows": rows}, started)
         return
 
     data = load_data(n, sizes)
