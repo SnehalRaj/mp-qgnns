@@ -25,7 +25,8 @@ only, and symmetric edge features. The model is then permutation equivariant
 (Fig. 3). ``adjacency="fixed"`` applies the edge gates in label order instead
 of the canonical order (the fixed-order arm of Fig. 3). The gradient-variance
 runs (Fig. 4a) vary (D, k) and switch off the edge mixing, both batch norms,
-the layer norm and the scaling.
+the layer norm and the scaling. ``ansatz="ehrlich"`` replaces each compound
+pyramid by an RBS chain along the Ehrlich order (Supplementary Table 12).
 """
 from __future__ import annotations
 
@@ -101,7 +102,7 @@ def hypersphere_angles(v: torch.Tensor) -> torch.Tensor:
 
 @lru_cache(maxsize=None)
 def _sector(n_cities: int, D: int, k: int):
-    """Index tables of the weight-(k + 1) sector on n + D wires, built once per size."""
+    """Basis and index tables of the weight-(k + 1) sector on n + D wires, built once per size."""
     wires = n_cities + D
     basis = np.array(sorted(sum(1 << (wires - 1 - w) for w in s)
                             for s in combinations(range(wires), 1 + k)), dtype=np.int64)
@@ -114,7 +115,7 @@ def _sector(n_cities: int, D: int, k: int):
         i = np.flatnonzero(((basis >> (lo + 1)) & 1 == 0) & ((basis >> lo) & 1 == 1))
         pair_i.append(i)
         pair_j.append(np.searchsorted(basis, basis[i] ^ (3 << lo)))
-    return len(basis), np.searchsorted(basis, block), np.stack(pair_i), np.stack(pair_j)
+    return basis, np.searchsorted(basis, block), np.stack(pair_i), np.stack(pair_j)
 
 
 class FinalPyramid(nn.Module):
@@ -133,7 +134,9 @@ class FinalPyramid(nn.Module):
                  embedding_only: bool = False):
         super().__init__()
         wires = n_cities + D
-        self.dim, block, pair_i, pair_j = _sector(n_cities, D, k)
+        basis, block, pair_i, pair_j = _sector(n_cities, D, k)
+        self.dim = len(basis)
+        self.register_buffer("basis", torch.from_numpy(basis), persistent=False)
         self.register_buffer("block", torch.from_numpy(block), persistent=False)
         self.register_buffer("pair_i", torch.from_numpy(pair_i), persistent=False)
         self.register_buffer("pair_j", torch.from_numpy(pair_j), persistent=False)
@@ -153,8 +156,8 @@ class FinalPyramid(nn.Module):
             self.angles_b = nn.Parameter(torch.randn(count["b"]) * init_std)
             self.angles_c = nn.Parameter(torch.randn(count["c"]) * init_std)
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        """x [B, n, C(D, k)] -> amplitudes of the evolved state on the same block."""
+    def sector(self, x: torch.Tensor) -> torch.Tensor:
+        """x [B, n, C(D, k)] -> the evolved state [B, dim] on the whole sector (``basis`` order)."""
         B = x.shape[0]
         flat = self.block.view(-1)
         psi = x.new_zeros(B, self.dim).scatter(1, flat.expand(B, -1), x.reshape(B, -1))
@@ -164,7 +167,34 @@ class FinalPyramid(nn.Module):
             angles = {"a": self.angles_a, "b": self.angles_b, "c": self.angles_c}
         for p, group, idx in self.gates:
             psi = rbs(psi, self.pair_i[p], self.pair_j[p], angles[group][idx], dim=1)
-        return psi[:, flat].view(B, *self.block.shape)
+        return psi
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        """x [B, n, C(D, k)] -> amplitudes of the evolved state on the same block."""
+        return self.sector(x)[:, self.block.view(-1)].view(x.shape[0], *self.block.shape)
+
+
+class EhrlichLayer(nn.Module):
+    """Trainable RBS chain on the weight-k subspace: gate g mixes Ehrlich states g and g + 1.
+
+    One angle per consecutive pair, C(D, k) - 1 in all. Consecutive states differ
+    by one swap, so each gate is a Givens rotation controlled on the other
+    occupied qubits; the chain generates so(C(D, k)). The producer's HWKLayer.
+    """
+
+    def __init__(self, D: int, k: int, init_std: float):
+        super().__init__()
+        self.angles = nn.Parameter(torch.randn(comb(D, k) - 1) * init_std)
+        self.register_buffer("_index", torch.arange(comb(D, k)), persistent=False)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        ix, dim = self._index, x.dim() - 1
+        for g in range(len(self.angles)):
+            x = rbs(x, ix[g:g + 1], ix[g + 1:g + 2], self.angles[g], dim)
+        return x
+
+
+EVOLUTION = {"pyramid": CompoundPyramidLayer, "ehrlich": EhrlichLayer}
 
 
 class PostQuantumScaling(nn.Module):
@@ -240,12 +270,12 @@ class TSPQGNN(nn.Module):
                  readout_hidden: int, init_std: float, *, D: int = D, k: int = K,
                  adjacency: str | None = "canonical", batch_norm: bool = True,
                  layer_norm: bool = True, post_scaling: bool = True,
-                 equivariant: bool = False):
+                 equivariant: bool = False, ansatz: str = "pyramid"):
         super().__init__()
         if equivariant and adjacency != "canonical":
             raise ValueError("an equivariant model needs the canonical edge order")
         self.n_cities, self.equivariant = n_cities, equivariant
-        self.emb = comb(D, k)
+        self.D, self.k, self.emb = D, k, comb(D, k)
         self.embed_layers = nn.ModuleList(nn.Linear(2, self.emb) for _ in range(num_layers))
         if batch_norm:
             self.embed_norm = nn.BatchNorm1d(self.emb, track_running_stats=False)
@@ -253,7 +283,7 @@ class TSPQGNN(nn.Module):
             self.embed_norm = None
         self.adjacency = ADJACENCY[adjacency](n_cities, 16) if adjacency else None
         self.trainable_layers = nn.ModuleList(
-            nn.ModuleList(CompoundPyramidLayer(D, k, init_std) for _ in range(num_pyramids))
+            nn.ModuleList(EVOLUTION[ansatz](D, k, init_std) for _ in range(num_pyramids))
             for _ in range(num_layers)
         )
         self.final_pyramid = FinalPyramid(n_cities, init_std, D, k, embedding_only=equivariant)
@@ -300,6 +330,16 @@ class TSPQGNN(nn.Module):
                 x = pyramid(x)
         return x
 
+    def final_state(self, coords: torch.Tensor) -> torch.Tensor:
+        """The sector state [B, dim] after scaling and the final pyramid (``final_pyramid.basis`` order).
+
+        With post-quantum scaling on, it is not normalised.
+        """
+        x = self.state(coords)
+        if self.post_quantum_scaling is not None:
+            x = self.post_quantum_scaling(x)
+        return self.final_pyramid.sector(x)
+
     def node_embeddings(self, coords: torch.Tensor) -> torch.Tensor:
         """Normalised city amplitudes [B, n, C(D, k)] after scaling and the final pyramid."""
         x = self.state(coords)
@@ -318,7 +358,8 @@ class TSPQGNN(nn.Module):
         return logits.masked_fill(diag, -1e9)
 
 
-OPTIONS = ("D", "k", "adjacency", "batch_norm", "layer_norm", "post_scaling", "equivariant")
+OPTIONS = ("D", "k", "adjacency", "batch_norm", "layer_norm", "post_scaling", "equivariant",
+           "ansatz")
 
 
 def build_tsp_model(n_cities: int, config: dict) -> TSPQGNN:
