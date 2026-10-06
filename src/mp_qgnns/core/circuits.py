@@ -77,7 +77,7 @@ def pyramid_pairs(D: int) -> list[tuple[int, int]]:
 def rbs_pyramid(angles, wires) -> None:
     """Apply a pyramid of SingleExcitation gates (use inside a QNode)."""
     pairs = pyramid_pairs(len(wires))
-    for theta, (a, b) in zip(angles, pairs):
+    for theta, (a, b) in zip(angles, pairs, strict=True):
         qml.SingleExcitation(theta, wires=[wires[a], wires[b]])
 
 
@@ -106,7 +106,7 @@ def tsp_adjacency_ops(sorted_i, sorted_j, angles) -> list:
     the transpose, i.e. the layer at -theta.
     """
     return [qml.SingleExcitation(float(th), wires=[int(j), int(i)])
-            for i, j, th in zip(sorted_i, sorted_j, angles)]
+            for i, j, th in zip(sorted_i, sorted_j, angles, strict=True)]
 
 
 def tsp_adjacency_unitary(sorted_i, sorted_j, angles, n: int) -> np.ndarray:

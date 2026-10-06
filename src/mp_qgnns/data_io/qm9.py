@@ -90,7 +90,7 @@ def synthetic_molecules(n_max: int, n_samples: int, seed: int = 0):
         node_mask[i, :n] = 1.0
         atom_types[i, :n] = torch.tensor(rng.integers(0, NUM_ATOM_TYPES, n))
         order = rng.permutation(n)
-        for a, b in zip(order[:-1], order[1:]):
+        for a, b in zip(order[:-1], order[1:], strict=True):
             bt = int(rng.integers(1, NUM_BOND_TYPES + 1))
             adj[i, a, b] = adj[i, b, a] = 1.0
             bond_types[i, a, b] = bond_types[i, b, a] = bt

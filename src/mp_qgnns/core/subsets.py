@@ -9,7 +9,6 @@ feature.
 from __future__ import annotations
 
 from itertools import combinations
-from math import comb
 
 import numpy as np
 import scipy.sparse as sp
