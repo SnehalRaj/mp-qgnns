@@ -99,3 +99,28 @@ TRAINABILITY_CELLS = {
     (14, 7): (10,),
 }
 
+# Fig. 4b and Supplementary Figs. 2-4: gradient variance over mini-batches under
+# four initialisations, from scripts/experiments/run_dense_transfer.py. The
+# model is the TSP-5 model of TSP_CONFIGS at every N. Real splits exist for
+# ``real_data``; at every other N the producer drew random coordinates with
+# random tours as labels, and so does the port.
+TRANSFER_PROTOCOL = {
+    "ns": (5, 6, 7, 8, 9, 10, 12, 15, 20, 25, 30, 40, 50),
+    "seeds": (42, 43),
+    "source_n": 5,
+    "identity_init_std": 0.01,
+    "lr": 0.005,
+    "weight_decay": 0.0,
+    "eta_min": 1e-5,
+    "grad_clip": 1.0,
+    "batch_size": 32,
+    "val_batch_size": 32,
+    "patience": 50,
+    "source_epochs": 300,
+    "chain_epochs": 200,
+    "n_train": 5000,
+    "n_val": 500,
+    "n_grad": 1000,
+    "grad_batches": 50,
+    "real_data": (5, 10, 20, 30, 50),
+}
