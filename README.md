@@ -51,7 +51,7 @@ mixing layer couples the registers and a readout returns node and edge features.
 git clone https://github.com/SnehalRaj/mp-qgnns
 cd mp-qgnns
 pip install -e .
-pytest            # 49 tests, ~30 s
+pytest            # 58 tests
 ```
 
 PyTorch Geometric is required only for the real QM9 dataset; everything else runs on numpy, scipy,
@@ -73,7 +73,7 @@ tour ratio versus the number of cities.*
 |---|---|---|
 | **Fig 1** | Framework: message passing, permutation equivariance, WL expressivity, and the two-register architecture | schematic (see Methods) |
 | **Fig 2a** | CFI separation: accuracy rises with j and is perfect at the predicted level (j=3 for CFI(K3), j=4 for CFI(K4)); a 1-WL GIN stays at chance | `python experiments/run_cfi_climb.py --family k3 --model qgnn` |
-| **Fig 2b** | QM9 HOMO-LUMO gap error falls monotonically with j | `python experiments/run_qm9.py --qm9-root data/QM9 --molecules 3000` |
+| **Fig 2b** | QM9 HOMO-LUMO gap error falls monotonically with j | `python experiments/run_qm9.py --setting subset --seeds 42` (one seed of the five-seed subset run; `--setting full` gives the main-text numbers, see QM9 below) |
 | **Fig 2c** | Euclidean TSP tour ratio versus number of cities | `python experiments/generate_tsp.py --n-cities 5`, then `python experiments/run_tsp.py --n-cities 5` (paper configuration and seeds; see TSP below) |
 | **Fig 3** | Equivariance improves data efficiency on TSP-5 | `pytest tests/test_invariance.py` (graph models); for TSP, `python experiments/check_equivariance.py` measures how far the paper's TSP model is from equivariance (its edge mixing is exact; the model as a whole is not) |
 | **Fig 4** | Polynomial gradient variance: no barren plateau | `python experiments/run_trainability.py` |
@@ -110,9 +110,9 @@ seeds, `--model qgnn`):
 
 The certified CFI gadgets (`data/cfi_gadgets.json`) and the synthetic graph pairs and molecules are
 included or generated in code. Larger sets are produced or downloaded rather than shipped:
-`experiments/generate_tsp.py` writes the TSP splits to `data/tsp/`, and `--qm9-root` downloads
-QM9 through PyTorch Geometric on first use. `run_qm9.py` accepts `--synthetic` so that pipeline
-runs without any download.
+`experiments/generate_tsp.py` writes the TSP splits to `data/tsp/`, and `run_qm9.py` downloads
+QM9 through PyTorch Geometric to `data/QM9/` (or `--qm9-root`) on first use. `run_qm9.py` accepts
+`--synthetic` so that pipeline runs without any download.
 
 ## TSP
 
@@ -147,6 +147,43 @@ TSP-10 takes about six hours per seed, and N >= 20 needs a GPU and days per seed
 its best state in `results/checkpoints/`; `run_tsp.py --eval-checkpoint` scores a checkpoint on
 the test split, which is how the paper's N >= 20 numbers were obtained (beam width 500).
 
+## QM9
+
+`models/qm9.py` is the model that produced the paper's QM9 numbers, and `data_io/qm9.py` and
+`training/qm9.py` follow the research driver that trained it. At the same seed the port and the
+research code give identical initial weights, molecule samples, splits and training losses
+(float64, CPU), and a research checkpoint loads as it is.
+
+Each round applies exp(i alpha_r A_J) to the subset amplitudes, with one angle per round, and then
+re-uploads the subset features. The model has 7,039 / 7,135 / 7,231 parameters at j = 1, 2, 3.
+Two of them are the mixing angles; the rest belong to the subset encoders and the head. The count
+grows with j because each subset feature carries the j sorted internal degrees.
+
+`configs.py` holds the two settings as the cluster jobs ran them:
+
+| Setting | Molecules | Atom cap | Epochs | Seeds | Test MAE (eV), j = 1 / 2 / 3 |
+|---|---|---|---|---|---|
+| `full` | 130,000 of 130,831 | 20 | 300 | 42 | 0.460 / 0.282 / 0.236 |
+| `subset` | 3,000 | 18 | 100 | 42-46 | 0.611 / 0.469 / 0.448 (mean) |
+
+Both settings draw the molecules with seed 0 and split them 80/10/10 with the run seed. A molecule
+above the cap keeps its first atoms. PyG lists the hydrogens last, so 21% of the full sample and
+45% of the subset lose between one and nine hydrogens.
+
+The cost is set by the C(n, j) subsets: 18, 153 and 816 in the subset setting, 20, 190 and 1,140 in
+the full one. Times on a laptop CPU (Apple M2, three threads, other jobs running) and, from the
+paper's run records, on a cluster A100:
+
+| Setting | j | Laptop CPU | A100 |
+|---|---|---|---|
+| `subset`, one seed | 1 / 2 / 3 | ~1 min / 10-15 min / ~75 min | 25-34 s each |
+| `full`, one seed | 1 / 2 / 3 | ~6 h / ~2.5 days / 11-24 days | 51 min / 53 min / 1 h 53 min |
+
+The five-seed subset run takes seven to eight hours on the laptop. In five laptop runs (seed 42 at
+j = 1, 2, 3 and seed 43 at j = 1, 2) the best epoch and the validation and test MAE equal the
+cluster records to every recorded digit. The full run needs a GPU. Each run keeps its best state in `results/checkpoints/`, and `run_qm9.py --eval-checkpoint`
+scores a saved state on the test split of its seed.
+
 ## Repository structure
 
 ```
@@ -155,7 +192,7 @@ src/mp_qgnns/
   models/      cfi (EquivariantQGNN, JohnsonGIN, GIN), tsp, qm9
   data_io/     CFI gadgets and synthetic pairs, TSP instances, QM9 molecules
   training/    CFI readout and evaluation, TSP training and decoding, QM9 regression
-  configs.py   the paper's TSP configurations
+  configs.py   the paper's TSP and QM9 configurations
   trainability.py   gradient-variance probe
 experiments/   one script per figure, plus generate_tsp.py and check_equivariance.py
 tests/         exact-WL, invariance, the climb, TSP, QM9, trainability, backend equivalence
