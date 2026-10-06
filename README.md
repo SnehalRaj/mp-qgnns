@@ -5,7 +5,7 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)
 ![PennyLane](https://img.shields.io/badge/PennyLane-0.34+-2a6fdb.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
-![Tests](https://img.shields.io/badge/tests-49%20passing-brightgreen.svg)
+![Tests](https://img.shields.io/badge/tests-65%20passing-brightgreen.svg)
 
 Code for the paper [*Scalable Message-Passing Quantum Graph Neural Networks in the Weisfeiler–Leman Hierarchy*](https://arxiv.org/abs/2606.26873).
 The model performs message passing, is permutation equivariant, and sits at a chosen level of the
@@ -51,7 +51,7 @@ mixing layer couples the registers and a readout returns node and edge features.
 git clone https://github.com/SnehalRaj/mp-qgnns
 cd mp-qgnns
 pip install -e .
-pytest            # 49 tests, ~30 s
+pytest            # 65 tests, ~4 min
 ```
 
 PyTorch Geometric is required only for the real QM9 dataset; everything else runs on numpy, scipy,
@@ -75,8 +75,9 @@ tour ratio versus the number of cities.*
 | **Fig 2a** | CFI separation: accuracy rises with j and is perfect at the predicted level (j=3 for CFI(K3), j=4 for CFI(K4)); a 1-WL GIN stays at chance | `python experiments/run_cfi_climb.py --family k3 --model qgnn` |
 | **Fig 2b** | QM9 HOMO-LUMO gap error falls monotonically with j | `python experiments/run_qm9.py --qm9-root data/QM9 --molecules 3000` |
 | **Fig 2c** | Euclidean TSP tour ratio versus number of cities | `python experiments/generate_tsp.py --n-cities 5`, then `python experiments/run_tsp.py --n-cities 5` (paper configuration and seeds; see TSP below) |
-| **Fig 3** | Equivariance improves data efficiency on TSP-5 | `pytest tests/test_invariance.py` (graph models); for TSP, `python experiments/check_equivariance.py` measures how far the paper's TSP model is from equivariance (its edge mixing is exact; the model as a whole is not) |
-| **Fig 4** | Polynomial gradient variance: no barren plateau | `python experiments/run_trainability.py` |
+| **Fig 3** | Equivariance improves data efficiency on TSP-5 | `python experiments/run_equivariance.py --sizes 500 --seeds 42` (one run per arm; see below) |
+| **Fig 4a** | Polynomial gradient variance: no barren plateau | `python experiments/run_trainability.py --cells 6,3,5 6,3,10` |
+| **Fig 4b** | Gradient variance under four initialisations | `python experiments/run_transfer.py --quick` |
 | **Fig 5** | Measurement-shot cost of each readout strategy | analysis (see Methods) |
 
 Supporting checks:
@@ -117,7 +118,7 @@ runs without any download.
 ## TSP
 
 `models/tsp.py` is the model that produced the paper's TSP numbers, ported from the research code
-with only the options the five runs used. At the same seed the port and the research code give
+with the options the paper's runs used. At the same seed the port and the research code give
 identical initial weights, logits and training losses (float32, CPU), and a research checkpoint
 loads as it is. `configs.py` holds the configuration of each run as the cluster jobs ran it.
 
@@ -147,6 +148,46 @@ TSP-10 takes about six hours per seed, and N >= 20 needs a GPU and days per seed
 its best state in `results/checkpoints/`; `run_tsp.py --eval-checkpoint` scores a checkpoint on
 the test split, which is how the paper's N >= 20 numbers were obtained (beam width 500).
 
+## Equivariance ablation and trainability
+
+The scripts behind Fig. 3, Fig. 4 and Supplementary Figs. 1-4 are ports of the research drivers
+`run_equivariance_validation.py`, `run_trainability_extended.py` and `run_dense_transfer.py`.
+Each port was run next to its driver on one machine. The Fig. 3 learning curves agree to the last
+bit over 200 epochs, the gradient variances are identical, and every number in the Fig. 4b records
+is identical for a three-epoch version of the protocol. Float32 rounding differs between machines.
+Against the cluster records, variances at random weights agree to within 1e-5, but training
+amplifies the rounding: the Fig. 3 cap values move by 0.3 to 0.4 %, the Fig. 4b transfer arms by
+up to 40 %.
+
+**Fig. 3.** `run_equivariance.py` trains three variants of the TSP-5 model
+(`configs.EQUIVARIANCE_ARMS`). `equivariant` (5,773 parameters) has no node cascade on reload, a
+final pyramid on the embedding wires only, and symmetric edge features with readout width 84.
+`fixed_order` (5,813) is the TSP-5 model with its edge gates applied in label order. `benchmark`
+(5,813) is the TSP-5 model itself. The paper plots the first two. Under a relabelling of the
+cities the logits of `equivariant` move by 1.4e-6, those of the other two by 1.8 and 1.6. Each run
+trains for 200 epochs with no early stopping. On a laptop CPU one run at n = 500 takes 4 to 10
+minutes; the 18 runs of the figure take 3 to 4 hours and all 27 about 5.
+
+**Fig. 4a, Supplementary Fig. 1 and Table 8.** `run_trainability.py` measures, at each (D, k, N),
+the variance over 200 initialisations of the gradient of the mean edge logit for one fixed
+instance. The model is the TSP model without edge mixing, norms or scaling, at readout width 32.
+Time per initialisation on the laptop (two threads) runs from 0.03 s at (6, 3, 5) to 11 s at
+(6, 3, 50), 12 s at (10, 5, 25), 106 s at (8, 4, 50) and 141 s at (14, 7, 10); the last two peak
+at 4 GB and 9.5 GB of memory. All 30 recorded cells take about 18 hours, 14 of them for
+(8, 4, 50) and (14, 7, 10). The research driver rebuilt the sector indices in Python for every
+initialisation (10 to 18 s at (8, 4, 20) and (10, 5, 15), against about 1 s of computation); the
+port builds them once per cell.
+
+**Fig. 4b and Supplementary Figs. 2-4.** `run_transfer.py` measures, at fixed weights, the
+variance of the training-loss gradient over 32 mini-batches, for four initialisations: random,
+the TSP-5 model (single-step transfer), the model trained at the previous N (chained transfer),
+and quantum angles of standard deviation 0.01. Only N = 5, 10, 20, 30, 50 have real splits; at
+the other N the instances carry random tours as labels, as in the research run. The chained arm
+is not reproducible: on random tours the chain does not fit, and the two recorded seeds differ
+by up to 3.9e6 times. Training dominates the cost: on the laptop, seed 42 at N = 5 and 6 takes
+an hour, most of it for the source model and the chain at N = 5. On the paper's cluster node one
+seed took 9 hours to N = 20, then 7, 12 and 45 more for N = 25, 30 and 40.
+
 ## Repository structure
 
 ```
@@ -156,7 +197,7 @@ src/mp_qgnns/
   data_io/     CFI gadgets and synthetic pairs, TSP instances, QM9 molecules
   training/    CFI readout and evaluation, TSP training and decoding, QM9 regression
   configs.py   the paper's TSP configurations
-  trainability.py   gradient-variance probe
+  trainability.py   the gradient-variance protocols of Fig. 4
 experiments/   one script per figure, plus generate_tsp.py and check_equivariance.py
 tests/         exact-WL, invariance, the climb, TSP, QM9, trainability, backend equivalence
 data/          cfi_gadgets.json
