@@ -1,0 +1,23 @@
+{
+  "beam_width": 2000,
+  "model_batch_size": 128,
+  "score": "closed-cycle",
+  "selection": "model-score",
+  "starts": "round(i*n/5), i=0,...,4",
+  "edge_score": "log(sigmoid(logits).clamp(min=1e-10)) computed on device",
+  "test_graphs_per_seed": 2000,
+  "selection_split": "val",
+  "source_commit": "e27ca0a4",
+  "source_freezes": [
+    {
+      "file": "frozen_config.json",
+      "commit": "49e7af64",
+      "sha256": "b95871619e5e346d0f2c41e4be9250266cde988376eb40bf3175d993ca647d3e"
+    },
+    {
+      "file": "frozen_config_allsizes.json",
+      "commit": "8dfd3dee",
+      "sha256": "26f294db4ae501a9d4fb7bfdd8b9fd9fee411975425090dbfc4e71f3bd92007d"
+    }
+  ]
+}

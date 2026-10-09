@@ -70,6 +70,8 @@ class in each seed's test split; which class wins is a near tie and can change w
 version. The separation at j = 3 does not. Every script writes a record to `results/<name>.json`
 with its output, the package versions, the git commit and the wall time.
 
+![Benchmark results](figures/fig2_results.png)
+
 ## Reproducing the paper
 
 "Laptop" means minutes to a few hours on one CPU; "GPU" means the run needs the cluster hardware of
@@ -119,11 +121,46 @@ parameter value. The message passing stays at its initialisation; a Fisher reado
 **TSP.** `models/tsp.py` is the model behind the paper's TSP numbers, with the configuration of each
 run in `configs.TSP_CONFIGS`; a research checkpoint loads as it is. The splits are uniform random
 instances in the unit square with LKH tours, drawn with seeds 42 (train), 1042 (validation) and
-2042 (test); `generate_tsp.py` writes them to `data/tsp/` and reproduces the paper's splits exactly.
+2042 (test); `generate_tsp.py` writes the seeded coordinate sequence to `data/tsp/`.
+See the [asset notes](paper_results/tsp_decoder/README.md#assets) for exact source files and hashes.
 Two of the model's parts depend on the city labels (the node gates before each reload and the final
 pyramid over labelled wires), and the edge features are ordered; `check_equivariance.py` prints how
-far the logits move under a relabelling. `run_tsp.py --eval-checkpoint` scores saved models, as for
-the paper's N >= 20 numbers (beam width 500).
+far the logits move under a relabelling. `run_tsp.py --eval-checkpoint` scores saved models.
+The benchmark uses beam width 2,000 from five fixed starts, `round(i*N/5)` for `i = 0,...,4`.
+Final selection adds the closing-edge score and chooses the highest model score across starts.
+Coordinates measure the selected tour's length. The model processes graphs in stored order, in
+batches of 128, because its BatchNorm layers use batch statistics (Supplementary Note 5).
+The separate readout and ablation studies retain their own single-start decoder.
+
+| Cities | Mean tour ratio | SD across seeds | Seeds |
+|---|---:|---:|---:|
+| 5 | 1.0040 | 0.0005 | 10 |
+| 10 | 1.0201 | 0.0007 | 10 |
+| 20 | 1.0330 | 0.0016 | 5 |
+| 30 | 1.0523 | 0.0014 | 5 |
+| 50 | 1.1405 | 0.0168 | 3 |
+
+[Result records](paper_results/tsp_decoder/README.md) contain the per-instance ratios,
+seed summaries, cache manifests and source hashes. Each seed uses 2,000 test graphs.
+Check those records without a model checkpoint:
+
+```bash
+python experiments/tsp_decoder.py verify-records
+```
+
+To replay an existing checkpoint, first cache its predictions, then decode the cache:
+
+```bash
+python experiments/tsp_decoder.py cache --n-cities 50 --split test --final-evaluation \
+  --checkpoint results/checkpoints/tsp50_bench_seed43.pt --data data/tsp/tsp50_test.pkl \
+  --output results/tsp50-seed43-test.npz
+python experiments/tsp_decoder.py evaluate --cache results/tsp50-seed43-test.npz \
+  --final-evaluation --verify-paper --output results/tsp50-seed43-decoded.json
+```
+
+The cache command checks parity with the single-start evaluator. `--verify-paper` compares
+all decoded ratios with the stored paper record. The recorded TSP-50 seed-43 mean is 1.13125419.
+See the [asset notes](paper_results/tsp_decoder/README.md#assets) for checkpoint and dataset availability.
 
 **QM9.** `run_qm9.py` downloads QM9 through PyTorch Geometric on first use. The `full` setting
 samples 130,000 of the 130,831 molecules (seed 0) and keeps at most 20 atoms per molecule; the
@@ -166,11 +203,13 @@ src/mp_qgnns/
   training/     CFI readout, TSP and QM9 training and evaluation
   configs.py    the configuration of every reported run
   readout.py    the 1-RDM and its estimators
+  tsp_decoder.py   five-start decoder and prediction-cache helpers
   tsp_readout.py    readout features and heads for Supp. Table 10
   trainability.py   gradient-variance protocols
 experiments/    one script per result (table above); common.py writes the result records
 tests/          85 tests: circuits against PennyLane, invariance, the climb, parameter counts, pinned outputs
 data/           cfi_gadgets.json
+paper_results/  reported TSP ratios, settings and asset hashes
 ```
 
 ## Citation

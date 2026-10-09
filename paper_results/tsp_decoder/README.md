@@ -1,0 +1,30 @@
+# TSP benchmark records
+
+The reported method uses beam width 2,000 and five starts: `round(i*N/5)`, for `i = 0,...,4`.
+Partial paths accumulate edge log-probabilities. Final selection adds the closing edge and maximises the model score across starts.
+Coordinates enter only the tour-length calculation. Each model forward pass uses an ordered batch of 128 graphs.
+
+`config.json` gives the settings and the original freeze hashes.
+`tspN-test.json` contains the primary method's per-instance ratios and seed means.
+`tspN-val.json` contains its validation seed means; the source records omit validation arrays.
+The SD uses the seed means and the sample denominator (`ddof=1`).
+`manifests/` records the checkpoint, split and prediction-cache hashes, with the original cache parity checks.
+`SHA256SUMS.json` checks every exported JSON file. The export retains source hashes from research commit `e27ca0a4`.
+
+Run `python experiments/tsp_decoder.py verify-records` to check the arrays, means, SDs and file hashes.
+This command verifies stored records. Run `cache` and `evaluate --verify-paper` to test predictions from a checkpoint.
+
+## Assets
+
+The prediction caches and trained checkpoints are outside Git. This checkout does not yet supply a public download for the paper checkpoints.
+The original TSP-30 and TSP-50 split files also require an asset release for a hash-matched replay.
+The manifests give their expected names and SHA-256 hashes.
+Use `cache --reference-manifest paper_results/tsp_decoder/manifests/tsp50/seed43-test.json` to check supplied assets before inference.
+
+`experiments/generate_tsp.py` generates the same seeded coordinate sequence.
+It writes the requested prefix of each split, so its file hash can differ from the larger source file.
+`experiments/run_tsp.py` can train from these splits. Retraining need not reproduce the exact recorded checkpoint.
+
+The TSP-50 seed-43 record has mean ratio `1.131254191189407`.
+Its cache manifest records a single-start parity mean of `1.2045705917882892`.
+These values document the cluster run. They do not certify a fresh replay in this checkout.

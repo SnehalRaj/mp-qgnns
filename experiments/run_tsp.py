@@ -9,7 +9,7 @@
 
 Each seed trains with early stopping, keeps the best validation state (also
 written to results/checkpoints/), and is scored by the tour ratio of the
-beam-search tours on the test split. Writes results/tsp<N>.json.
+five-start, closed-score beam tours on the test split. Writes results/tsp<N>.json.
 """
 import argparse
 import sys
@@ -23,7 +23,8 @@ from common import ROOT, save
 from mp_qgnns.configs import TSP_CONFIGS, TSP_PROTOCOL
 from mp_qgnns.data_io.tsp import load_split
 from mp_qgnns.models.tsp import build_tsp_model
-from mp_qgnns.training.tsp import tour_ratios, train
+from mp_qgnns.training.tsp import train
+from mp_qgnns.tsp_decoder import headline_tour_ratios as tour_ratios
 
 
 def load_data(n, sizes):
@@ -45,7 +46,7 @@ def main():
     ap.add_argument("--quick", action="store_true", help="500 train / 200 val / 200 test, 3 epochs")
     ap.add_argument("--eval-checkpoint", type=Path, nargs="+", default=None)
     ap.add_argument("--beam-widths", type=int, nargs="+", default=None,
-                    help="with --eval-checkpoint: score every checkpoint at each width")
+                    help="with --eval-checkpoint: change width only; retain five starts and closed-tour scoring")
     args = ap.parse_args()
 
     started = time.time()

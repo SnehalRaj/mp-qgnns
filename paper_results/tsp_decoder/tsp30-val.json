@@ -1,0 +1,41 @@
+{
+  "n_cities": 30,
+  "split": "val",
+  "n_graphs": 2000,
+  "beam_width": 2000,
+  "starts": [
+    0,
+    6,
+    12,
+    18,
+    24
+  ],
+  "mean": 1.0523483047102435,
+  "sd_over_seeds": 0.0011965624359716247,
+  "per_seed": {
+    "42": {
+      "mean_ratio": 1.052160355067799,
+      "cache_sha256": "29033622af73280f835baaab3780e84f52280f33be1ee39c5010cf03b7faa962"
+    },
+    "43": {
+      "mean_ratio": 1.0524384966841525,
+      "cache_sha256": "5799a3f7c9782f748c4d8dd8e46bd76dda0d878ea1b3031e07986f952a76654d"
+    },
+    "44": {
+      "mean_ratio": 1.0541112462107523,
+      "cache_sha256": "d77129c9c0772480d9d8647d3fab432340fe5b5d2bdd9cab95930180a061168b"
+    },
+    "45": {
+      "mean_ratio": 1.0507446078529188,
+      "cache_sha256": "aa6d55602b885d439a6a0524733e8e38657df17d612ed0cdebc76a4120754684"
+    },
+    "46": {
+      "mean_ratio": 1.052286817735594,
+      "cache_sha256": "d5767fd5b085189a15f9698a3531d19eab636509e680d9884bc338bb94f9787e"
+    }
+  },
+  "source_file": "results/tsp_decoder/sizes/tsp30/val_sweep.json",
+  "source_file_sha256": "089434021d26efd0c4d18ff217e82a8191adaf5cefb99aee87c8dec42fa8ba4d",
+  "source_commit": "e27ca0a4",
+  "source_frozen_config_sha256": null
+}

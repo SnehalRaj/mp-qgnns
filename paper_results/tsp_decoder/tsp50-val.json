@@ -1,0 +1,33 @@
+{
+  "n_cities": 50,
+  "split": "val",
+  "n_graphs": 2000,
+  "beam_width": 2000,
+  "starts": [
+    0,
+    10,
+    20,
+    30,
+    40
+  ],
+  "mean": 1.140508414048136,
+  "sd_over_seeds": 0.01750709585332049,
+  "per_seed": {
+    "43": {
+      "mean_ratio": 1.130843111041119,
+      "cache_sha256": "9e85605b571f4250b3881fbf75528c551fa28b7961256cdf566e04a39847cfff"
+    },
+    "44": {
+      "mean_ratio": 1.1607175034861685,
+      "cache_sha256": "e21f79c7801797a9ae0d97c945f3079a4f2a3855986b827612b008a4fc3a7737"
+    },
+    "45": {
+      "mean_ratio": 1.1299646276171211,
+      "cache_sha256": "f0e65f35dc3a556043e79a88cb6db9daec74527ff83cac28095bf1ba878a74a5"
+    }
+  },
+  "source_file": "results/tsp_decoder/sizes/tsp50/val_sweep.json",
+  "source_file_sha256": "a5d9329529d20135ba8382fa58bc2ac635af0cd82f642f501f56736ef6916646",
+  "source_commit": "e27ca0a4",
+  "source_frozen_config_sha256": null
+}

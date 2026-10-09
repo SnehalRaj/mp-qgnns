@@ -1,0 +1,101 @@
+{
+  "split": "test",
+  "limit": 2000,
+  "frozen_config_sha256": "b95871619e5e346d0f2c41e4be9250266cde988376eb40bf3175d993ca647d3e",
+  "split_file_sha256": "335f7313c7242791b854b240e78dd04683c6a10f8f1545bfb074c3accd98ba70",
+  "checkpoint": {
+    "path": "tsp50_bench_seed44.pt",
+    "sha256": "6165253016e80f416a31feb203b6b01e2bcf680c4a87d74314255f76000d23dc",
+    "seed": 44,
+    "epoch": 305,
+    "n_params": 23486
+  },
+  "code_commit": "600cd30601a934bb4fdee456771026b4079db651",
+  "batch_size": 128,
+  "batch_bounds": [
+    [
+      0,
+      128
+    ],
+    [
+      128,
+      256
+    ],
+    [
+      256,
+      384
+    ],
+    [
+      384,
+      512
+    ],
+    [
+      512,
+      640
+    ],
+    [
+      640,
+      768
+    ],
+    [
+      768,
+      896
+    ],
+    [
+      896,
+      1024
+    ],
+    [
+      1024,
+      1152
+    ],
+    [
+      1152,
+      1280
+    ],
+    [
+      1280,
+      1408
+    ],
+    [
+      1408,
+      1536
+    ],
+    [
+      1536,
+      1664
+    ],
+    [
+      1664,
+      1792
+    ],
+    [
+      1792,
+      1920
+    ],
+    [
+      1920,
+      2000
+    ]
+  ],
+  "dtype": "float32",
+  "score": "log(sigmoid(logits).clamp(min=1e-10)) computed on device",
+  "device": "cuda",
+  "gpu": "NVIDIA A100 80GB PCIe MIG 3g.40gb",
+  "tf32_matmul": true,
+  "float32_matmul_precision": "high",
+  "software": {
+    "python": "3.12.11",
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  },
+  "parity": {
+    "beam_width": 500,
+    "evaluator_mean": 1.237289898537297,
+    "cache_mean": 1.237289898537297,
+    "ok": true
+  },
+  "npz_sha256": "565425961f97a93c25054907635c043edb6467d708a536dd8f34aa8f3ebea740",
+  "n_cities": 50,
+  "source_manifest_sha256": "f23e274577113294b2f3e15fa1601e476037be66d67530c7e3e49029fa83ba2e"
+}

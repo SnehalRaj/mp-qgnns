@@ -1,0 +1,101 @@
+{
+  "split": "val",
+  "limit": 2000,
+  "frozen_config_sha256": null,
+  "split_file_sha256": "8a16c1ca49299f1350fe9afaf755de1f9e69c22613a0605b47df761b74eee3ad",
+  "checkpoint": {
+    "path": "tsp30_bench_seed43.pt",
+    "sha256": "10f3fb802219292c843614f8789af8af4e8511eb1f2619358b278956336da107",
+    "seed": 43,
+    "epoch": 939,
+    "n_params": 11704
+  },
+  "code_commit": "05b21b37edac0e965331e21ebb82e1e960be28b2",
+  "batch_size": 128,
+  "batch_bounds": [
+    [
+      0,
+      128
+    ],
+    [
+      128,
+      256
+    ],
+    [
+      256,
+      384
+    ],
+    [
+      384,
+      512
+    ],
+    [
+      512,
+      640
+    ],
+    [
+      640,
+      768
+    ],
+    [
+      768,
+      896
+    ],
+    [
+      896,
+      1024
+    ],
+    [
+      1024,
+      1152
+    ],
+    [
+      1152,
+      1280
+    ],
+    [
+      1280,
+      1408
+    ],
+    [
+      1408,
+      1536
+    ],
+    [
+      1536,
+      1664
+    ],
+    [
+      1664,
+      1792
+    ],
+    [
+      1792,
+      1920
+    ],
+    [
+      1920,
+      2000
+    ]
+  ],
+  "dtype": "float32",
+  "score": "log(sigmoid(logits).clamp(min=1e-10)) computed on device",
+  "device": "cuda",
+  "gpu": "NVIDIA A100 80GB PCIe MIG 3g.40gb",
+  "tf32_matmul": true,
+  "float32_matmul_precision": "high",
+  "software": {
+    "python": "3.12.11",
+    "torch": "2.6.0+cu124",
+    "numpy": "2.4.4"
+  },
+  "parity": {
+    "beam_width": 500,
+    "evaluator_mean": 1.1266003357940075,
+    "cache_mean": 1.1266003357940075,
+    "ok": true
+  },
+  "npz_sha256": "5799a3f7c9782f748c4d8dd8e46bd76dda0d878ea1b3031e07986f952a76654d",
+  "n_cities": 30,
+  "source_manifest_sha256": "93fd553d933c942f9bcd426643b061bc2c05d9cad4940fc294ee41a0f893a7d1"
+}
