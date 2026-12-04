@@ -1,0 +1,2497 @@
+{
+  "baseline_config": [
+    6,
+    3,
+    2
+  ],
+  "candidates": [
+    [
+      4,
+      2,
+      1
+    ],
+    [
+      4,
+      2,
+      2
+    ],
+    [
+      5,
+      2,
+      1
+    ],
+    [
+      5,
+      2,
+      2
+    ],
+    [
+      6,
+      3,
+      1
+    ],
+    [
+      6,
+      3,
+      2
+    ],
+    [
+      6,
+      3,
+      3
+    ]
+  ],
+  "caveat": "This is a faithful discrete structure-search MVP, not a reproduction of the paper's transformer policy; the gate count is an RBS-operation proxy, not transpiled hardware depth.",
+  "command": "python experiments/radar_2026_12_04.py search --out results/radar_2026_12_04/search.json",
+  "data": {
+    "n6_test": 200,
+    "n6_train": 120,
+    "n6_validation": 80,
+    "n7_validation": 80,
+    "transfer_n7": 200
+  },
+  "elapsed_seconds": 463.67966771125793,
+  "git_sha": "851537589d61bcce96130b055e5724291e7ea318",
+  "project": "gate_budgeted_structure_search",
+  "records": [
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gap_n6_percent": 1.432833248110077,
+      "gap_transfer_n7_percent": 3.125320970187029,
+      "gate_proxy_n6": 60,
+      "gate_proxy_n7": 72,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6949361763024432
+        },
+        {
+          "epoch": 176,
+          "loss": 0.271857514646752
+        },
+        {
+          "epoch": 350,
+          "loss": 0.1767073903762971
+        }
+      ],
+      "method": "baseline",
+      "seed": 0,
+      "trainable_parameters": 7145
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gap_n6_percent": 1.6066680928509713,
+      "gap_transfer_n7_percent": 3.7194430173079773,
+      "gate_proxy_n6": 90,
+      "gate_proxy_n7": 108,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7032082963386564
+        },
+        {
+          "epoch": 176,
+          "loss": 0.24752243386865713
+        },
+        {
+          "epoch": 350,
+          "loss": 0.16407293868605177
+        }
+      ],
+      "method": "naive_best",
+      "seed": 0,
+      "trainable_parameters": 8733
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gap_n6_percent": 1.6066680928509713,
+      "gap_transfer_n7_percent": 3.7194430173079773,
+      "gate_proxy_n6": 90,
+      "gate_proxy_n7": 108,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7032082963386564
+        },
+        {
+          "epoch": 176,
+          "loss": 0.24752243386865713
+        },
+        {
+          "epoch": 350,
+          "loss": 0.16407293868605177
+        }
+      ],
+      "method": "one_se_compact",
+      "seed": 0,
+      "trainable_parameters": 8733
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gap_n6_percent": 1.6066680928509713,
+      "gap_transfer_n7_percent": 3.7194430173079773,
+      "gate_proxy_n6": 90,
+      "gate_proxy_n7": 108,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7032082963386564
+        },
+        {
+          "epoch": 176,
+          "loss": 0.24752243386865713
+        },
+        {
+          "epoch": 350,
+          "loss": 0.16407293868605177
+        }
+      ],
+      "method": "transfer_aware",
+      "seed": 0,
+      "trainable_parameters": 8733
+    },
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gap_n6_percent": 1.8457426803452748,
+      "gap_transfer_n7_percent": 3.7420685592226333,
+      "gate_proxy_n6": 60,
+      "gate_proxy_n7": 72,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7168177987476584
+        },
+        {
+          "epoch": 176,
+          "loss": 0.2555436195506287
+        },
+        {
+          "epoch": 350,
+          "loss": 0.17788782463511393
+        }
+      ],
+      "method": "baseline",
+      "seed": 1,
+      "trainable_parameters": 7145
+    },
+    {
+      "config": [
+        4,
+        2,
+        2
+      ],
+      "gap_n6_percent": 1.7632594498095067,
+      "gap_transfer_n7_percent": 2.9579308434187768,
+      "gate_proxy_n6": 42,
+      "gate_proxy_n7": 54,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6452086181518418
+        },
+        {
+          "epoch": 176,
+          "loss": 0.284346321449842
+        },
+        {
+          "epoch": 350,
+          "loss": 0.22171455906851953
+        }
+      ],
+      "method": "naive_best",
+      "seed": 1,
+      "trainable_parameters": 2619
+    },
+    {
+      "config": [
+        4,
+        2,
+        2
+      ],
+      "gap_n6_percent": 1.7632594498095067,
+      "gap_transfer_n7_percent": 2.9579308434187768,
+      "gate_proxy_n6": 42,
+      "gate_proxy_n7": 54,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6452086181518418
+        },
+        {
+          "epoch": 176,
+          "loss": 0.284346321449842
+        },
+        {
+          "epoch": 350,
+          "loss": 0.22171455906851953
+        }
+      ],
+      "method": "one_se_compact",
+      "seed": 1,
+      "trainable_parameters": 2619
+    },
+    {
+      "config": [
+        4,
+        2,
+        2
+      ],
+      "gap_n6_percent": 1.7632594498095067,
+      "gap_transfer_n7_percent": 2.9579308434187768,
+      "gate_proxy_n6": 42,
+      "gate_proxy_n7": 54,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6452086181518418
+        },
+        {
+          "epoch": 176,
+          "loss": 0.284346321449842
+        },
+        {
+          "epoch": 350,
+          "loss": 0.22171455906851953
+        }
+      ],
+      "method": "transfer_aware",
+      "seed": 1,
+      "trainable_parameters": 2619
+    },
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gap_n6_percent": 1.342913220223374,
+      "gap_transfer_n7_percent": 2.270239963718712,
+      "gate_proxy_n6": 60,
+      "gate_proxy_n7": 72,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7173012872704742
+        },
+        {
+          "epoch": 176,
+          "loss": 0.2880850737283828
+        },
+        {
+          "epoch": 350,
+          "loss": 0.19972207939388162
+        }
+      ],
+      "method": "baseline",
+      "seed": 2,
+      "trainable_parameters": 7145
+    },
+    {
+      "config": [
+        4,
+        2,
+        2
+      ],
+      "gap_n6_percent": 1.8229924338055703,
+      "gap_transfer_n7_percent": 3.019944868871449,
+      "gate_proxy_n6": 42,
+      "gate_proxy_n7": 54,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6800876590606209
+        },
+        {
+          "epoch": 176,
+          "loss": 0.284580137472164
+        },
+        {
+          "epoch": 350,
+          "loss": 0.2280528846357437
+        }
+      ],
+      "method": "naive_best",
+      "seed": 2,
+      "trainable_parameters": 2619
+    },
+    {
+      "config": [
+        4,
+        2,
+        2
+      ],
+      "gap_n6_percent": 1.8229924338055703,
+      "gap_transfer_n7_percent": 3.019944868871449,
+      "gate_proxy_n6": 42,
+      "gate_proxy_n7": 54,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6800876590606209
+        },
+        {
+          "epoch": 176,
+          "loss": 0.284580137472164
+        },
+        {
+          "epoch": 350,
+          "loss": 0.2280528846357437
+        }
+      ],
+      "method": "one_se_compact",
+      "seed": 2,
+      "trainable_parameters": 2619
+    },
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gap_n6_percent": 1.342913220223374,
+      "gap_transfer_n7_percent": 2.270239963718712,
+      "gate_proxy_n6": 60,
+      "gate_proxy_n7": 72,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7173012872704742
+        },
+        {
+          "epoch": 176,
+          "loss": 0.2880850737283828
+        },
+        {
+          "epoch": 350,
+          "loss": 0.19972207939388162
+        }
+      ],
+      "method": "transfer_aware",
+      "seed": 2,
+      "trainable_parameters": 7145
+    },
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gap_n6_percent": 1.9898783590723834,
+      "gap_transfer_n7_percent": 3.223381027999883,
+      "gate_proxy_n6": 60,
+      "gate_proxy_n7": 72,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7100684080318207
+        },
+        {
+          "epoch": 176,
+          "loss": 0.2883150209956618
+        },
+        {
+          "epoch": 350,
+          "loss": 0.19361003699598325
+        }
+      ],
+      "method": "baseline",
+      "seed": 3,
+      "trainable_parameters": 7145
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gap_n6_percent": 1.5272233503614618,
+      "gap_transfer_n7_percent": 4.3322253306852465,
+      "gate_proxy_n6": 90,
+      "gate_proxy_n7": 108,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6990124753426485
+        },
+        {
+          "epoch": 176,
+          "loss": 0.23303985282401404
+        },
+        {
+          "epoch": 350,
+          "loss": 0.15342946549490552
+        }
+      ],
+      "method": "naive_best",
+      "seed": 3,
+      "trainable_parameters": 8733
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gap_n6_percent": 1.5272233503614618,
+      "gap_transfer_n7_percent": 4.3322253306852465,
+      "gate_proxy_n6": 90,
+      "gate_proxy_n7": 108,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6990124753426485
+        },
+        {
+          "epoch": 176,
+          "loss": 0.23303985282401404
+        },
+        {
+          "epoch": 350,
+          "loss": 0.15342946549490552
+        }
+      ],
+      "method": "one_se_compact",
+      "seed": 3,
+      "trainable_parameters": 8733
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gap_n6_percent": 1.5272233503614618,
+      "gap_transfer_n7_percent": 4.3322253306852465,
+      "gate_proxy_n6": 90,
+      "gate_proxy_n7": 108,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6990124753426485
+        },
+        {
+          "epoch": 176,
+          "loss": 0.23303985282401404
+        },
+        {
+          "epoch": 350,
+          "loss": 0.15342946549490552
+        }
+      ],
+      "method": "transfer_aware",
+      "seed": 3,
+      "trainable_parameters": 8733
+    },
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gap_n6_percent": 1.6758108566753194,
+      "gap_transfer_n7_percent": 2.947350219381706,
+      "gate_proxy_n6": 60,
+      "gate_proxy_n7": 72,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6887447990367654
+        },
+        {
+          "epoch": 176,
+          "loss": 0.25761391088173025
+        },
+        {
+          "epoch": 350,
+          "loss": 0.1747433943760547
+        }
+      ],
+      "method": "baseline",
+      "seed": 4,
+      "trainable_parameters": 7145
+    },
+    {
+      "config": [
+        4,
+        2,
+        2
+      ],
+      "gap_n6_percent": 1.6723001681907101,
+      "gap_transfer_n7_percent": 3.0706871044680506,
+      "gate_proxy_n6": 42,
+      "gate_proxy_n7": 54,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7012302018466146
+        },
+        {
+          "epoch": 176,
+          "loss": 0.31426450745547513
+        },
+        {
+          "epoch": 350,
+          "loss": 0.23669917245483713
+        }
+      ],
+      "method": "naive_best",
+      "seed": 4,
+      "trainable_parameters": 2619
+    },
+    {
+      "config": [
+        4,
+        2,
+        2
+      ],
+      "gap_n6_percent": 1.6723001681907101,
+      "gap_transfer_n7_percent": 3.0706871044680506,
+      "gate_proxy_n6": 42,
+      "gate_proxy_n7": 54,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7012302018466146
+        },
+        {
+          "epoch": 176,
+          "loss": 0.31426450745547513
+        },
+        {
+          "epoch": 350,
+          "loss": 0.23669917245483713
+        }
+      ],
+      "method": "one_se_compact",
+      "seed": 4,
+      "trainable_parameters": 2619
+    },
+    {
+      "config": [
+        5,
+        2,
+        2
+      ],
+      "gap_n6_percent": 1.4307125562988965,
+      "gap_transfer_n7_percent": 3.340255034910622,
+      "gate_proxy_n6": 50,
+      "gate_proxy_n7": 62,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6754223603169135
+        },
+        {
+          "epoch": 176,
+          "loss": 0.2726234491154652
+        },
+        {
+          "epoch": 350,
+          "loss": 0.19118142607320293
+        }
+      ],
+      "method": "transfer_aware",
+      "seed": 4,
+      "trainable_parameters": 3915
+    },
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gap_n6_percent": 2.2340997892079217,
+      "gap_transfer_n7_percent": 3.7145113511450667,
+      "gate_proxy_n6": 60,
+      "gate_proxy_n7": 72,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7131874183843353
+        },
+        {
+          "epoch": 176,
+          "loss": 0.2927495922378653
+        },
+        {
+          "epoch": 350,
+          "loss": 0.2066316880066236
+        }
+      ],
+      "method": "baseline",
+      "seed": 5,
+      "trainable_parameters": 7145
+    },
+    {
+      "config": [
+        5,
+        2,
+        2
+      ],
+      "gap_n6_percent": 1.6106174000593665,
+      "gap_transfer_n7_percent": 3.9429098392091078,
+      "gate_proxy_n6": 50,
+      "gate_proxy_n7": 62,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6790368623800525
+        },
+        {
+          "epoch": 176,
+          "loss": 0.31327226078346004
+        },
+        {
+          "epoch": 350,
+          "loss": 0.22384874971313468
+        }
+      ],
+      "method": "naive_best",
+      "seed": 5,
+      "trainable_parameters": 3915
+    },
+    {
+      "config": [
+        5,
+        2,
+        2
+      ],
+      "gap_n6_percent": 1.6106174000593665,
+      "gap_transfer_n7_percent": 3.9429098392091078,
+      "gate_proxy_n6": 50,
+      "gate_proxy_n7": 62,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6790368623800525
+        },
+        {
+          "epoch": 176,
+          "loss": 0.31327226078346004
+        },
+        {
+          "epoch": 350,
+          "loss": 0.22384874971313468
+        }
+      ],
+      "method": "one_se_compact",
+      "seed": 5,
+      "trainable_parameters": 3915
+    },
+    {
+      "config": [
+        5,
+        2,
+        2
+      ],
+      "gap_n6_percent": 1.6106174000593665,
+      "gap_transfer_n7_percent": 3.9429098392091078,
+      "gate_proxy_n6": 50,
+      "gate_proxy_n7": 62,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6790368623800525
+        },
+        {
+          "epoch": 176,
+          "loss": 0.31327226078346004
+        },
+        {
+          "epoch": 350,
+          "loss": 0.22384874971313468
+        }
+      ],
+      "method": "transfer_aware",
+      "seed": 5,
+      "trainable_parameters": 3915
+    },
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gap_n6_percent": 1.8578765589243984,
+      "gap_transfer_n7_percent": 2.5206520998560578,
+      "gate_proxy_n6": 60,
+      "gate_proxy_n7": 72,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6842408910950709
+        },
+        {
+          "epoch": 176,
+          "loss": 0.2994555314857224
+        },
+        {
+          "epoch": 350,
+          "loss": 0.20127233778374432
+        }
+      ],
+      "method": "baseline",
+      "seed": 6,
+      "trainable_parameters": 7145
+    },
+    {
+      "config": [
+        5,
+        2,
+        2
+      ],
+      "gap_n6_percent": 1.7220008794223585,
+      "gap_transfer_n7_percent": 2.4649774919065726,
+      "gate_proxy_n6": 50,
+      "gate_proxy_n7": 62,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.675070815954046
+        },
+        {
+          "epoch": 176,
+          "loss": 0.3016947269548856
+        },
+        {
+          "epoch": 350,
+          "loss": 0.22150818721641127
+        }
+      ],
+      "method": "naive_best",
+      "seed": 6,
+      "trainable_parameters": 3915
+    },
+    {
+      "config": [
+        5,
+        2,
+        2
+      ],
+      "gap_n6_percent": 1.7220008794223585,
+      "gap_transfer_n7_percent": 2.4649774919065726,
+      "gate_proxy_n6": 50,
+      "gate_proxy_n7": 62,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.675070815954046
+        },
+        {
+          "epoch": 176,
+          "loss": 0.3016947269548856
+        },
+        {
+          "epoch": 350,
+          "loss": 0.22150818721641127
+        }
+      ],
+      "method": "one_se_compact",
+      "seed": 6,
+      "trainable_parameters": 3915
+    },
+    {
+      "config": [
+        5,
+        2,
+        2
+      ],
+      "gap_n6_percent": 1.7220008794223585,
+      "gap_transfer_n7_percent": 2.4649774919065726,
+      "gate_proxy_n6": 50,
+      "gate_proxy_n7": 62,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.675070815954046
+        },
+        {
+          "epoch": 176,
+          "loss": 0.3016947269548856
+        },
+        {
+          "epoch": 350,
+          "loss": 0.22150818721641127
+        }
+      ],
+      "method": "transfer_aware",
+      "seed": 6,
+      "trainable_parameters": 3915
+    },
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gap_n6_percent": 1.0331078628862844,
+      "gap_transfer_n7_percent": 2.459808742597991,
+      "gate_proxy_n6": 60,
+      "gate_proxy_n7": 72,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7040493630017801
+        },
+        {
+          "epoch": 176,
+          "loss": 0.27834560636396777
+        },
+        {
+          "epoch": 350,
+          "loss": 0.18801572438643577
+        }
+      ],
+      "method": "baseline",
+      "seed": 7,
+      "trainable_parameters": 7145
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gap_n6_percent": 1.7998734409340411,
+      "gap_transfer_n7_percent": 4.019368904719589,
+      "gate_proxy_n6": 90,
+      "gate_proxy_n7": 108,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7023577939614755
+        },
+        {
+          "epoch": 176,
+          "loss": 0.2693043230455473
+        },
+        {
+          "epoch": 350,
+          "loss": 0.18708054510549624
+        }
+      ],
+      "method": "naive_best",
+      "seed": 7,
+      "trainable_parameters": 8733
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gap_n6_percent": 1.7998734409340411,
+      "gap_transfer_n7_percent": 4.019368904719589,
+      "gate_proxy_n6": 90,
+      "gate_proxy_n7": 108,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7023577939614755
+        },
+        {
+          "epoch": 176,
+          "loss": 0.2693043230455473
+        },
+        {
+          "epoch": 350,
+          "loss": 0.18708054510549624
+        }
+      ],
+      "method": "one_se_compact",
+      "seed": 7,
+      "trainable_parameters": 8733
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gap_n6_percent": 1.7998734409340411,
+      "gap_transfer_n7_percent": 4.019368904719589,
+      "gate_proxy_n6": 90,
+      "gate_proxy_n7": 108,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7023577939614755
+        },
+        {
+          "epoch": 176,
+          "loss": 0.2693043230455473
+        },
+        {
+          "epoch": 350,
+          "loss": 0.18708054510549624
+        }
+      ],
+      "method": "transfer_aware",
+      "seed": 7,
+      "trainable_parameters": 8733
+    }
+  ],
+  "retrain_epochs": 350,
+  "search_epochs": 180,
+  "search_records": [
+    {
+      "config": [
+        4,
+        2,
+        1
+      ],
+      "gate_proxy_n6": 21,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6899119270573929
+        },
+        {
+          "epoch": 91,
+          "loss": 0.42499870960224495
+        },
+        {
+          "epoch": 180,
+          "loss": 0.3588066419350035
+        }
+      ],
+      "seed": 0,
+      "validation_gap_percent": 4.015670608103972,
+      "validation_gap_se_points": 0.7241320172696204,
+      "validation_transfer_gap_percent": 4.8927626636585675
+    },
+    {
+      "config": [
+        4,
+        2,
+        2
+      ],
+      "gate_proxy_n6": 42,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7103156255957447
+        },
+        {
+          "epoch": 91,
+          "loss": 0.39272818123199477
+        },
+        {
+          "epoch": 180,
+          "loss": 0.28597965348176835
+        }
+      ],
+      "seed": 0,
+      "validation_gap_percent": 2.1715135533172614,
+      "validation_gap_se_points": 0.5866410987044243,
+      "validation_transfer_gap_percent": 3.7003791212365744
+    },
+    {
+      "config": [
+        5,
+        2,
+        1
+      ],
+      "gate_proxy_n6": 25,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7293357741052365
+        },
+        {
+          "epoch": 91,
+          "loss": 0.44155768064442386
+        },
+        {
+          "epoch": 180,
+          "loss": 0.3849153478467757
+        }
+      ],
+      "seed": 0,
+      "validation_gap_percent": 2.9470194142818595,
+      "validation_gap_se_points": 0.5608468421361901,
+      "validation_transfer_gap_percent": 6.286459084651996
+    },
+    {
+      "config": [
+        5,
+        2,
+        2
+      ],
+      "gate_proxy_n6": 50,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7084414599851296
+        },
+        {
+          "epoch": 91,
+          "loss": 0.39688437635587526
+        },
+        {
+          "epoch": 180,
+          "loss": 0.2842384906456816
+        }
+      ],
+      "seed": 0,
+      "validation_gap_percent": 2.187828523800661,
+      "validation_gap_se_points": 0.5368975211617361,
+      "validation_transfer_gap_percent": 4.2587341358853115
+    },
+    {
+      "config": [
+        6,
+        3,
+        1
+      ],
+      "gate_proxy_n6": 30,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7107924530257904
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4484844233338997
+        },
+        {
+          "epoch": 180,
+          "loss": 0.3923663859293338
+        }
+      ],
+      "seed": 0,
+      "validation_gap_percent": 4.509638436652219,
+      "validation_gap_se_points": 0.7416602843264753,
+      "validation_transfer_gap_percent": 4.6484219442601615
+    },
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gate_proxy_n6": 60,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6744266856540713
+        },
+        {
+          "epoch": 91,
+          "loss": 0.3612547582941746
+        },
+        {
+          "epoch": 180,
+          "loss": 0.2596054029780384
+        }
+      ],
+      "seed": 0,
+      "validation_gap_percent": 1.6260128605407376,
+      "validation_gap_se_points": 0.3442817745927773,
+      "validation_transfer_gap_percent": 2.8583460553931905
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gate_proxy_n6": 90,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6651905513485679
+        },
+        {
+          "epoch": 91,
+          "loss": 0.3476327181797195
+        },
+        {
+          "epoch": 180,
+          "loss": 0.22150773931225226
+        }
+      ],
+      "seed": 0,
+      "validation_gap_percent": 1.1913851487606264,
+      "validation_gap_se_points": 0.2931826703643086,
+      "validation_transfer_gap_percent": 4.66870633166121
+    },
+    {
+      "config": [
+        4,
+        2,
+        1
+      ],
+      "gate_proxy_n6": 21,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6614489258912676
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4377260112647339
+        },
+        {
+          "epoch": 180,
+          "loss": 0.38922520174421027
+        }
+      ],
+      "seed": 1,
+      "validation_gap_percent": 3.4309035345013728,
+      "validation_gap_se_points": 0.6181497655852711,
+      "validation_transfer_gap_percent": 5.678079423168336
+    },
+    {
+      "config": [
+        4,
+        2,
+        2
+      ],
+      "gate_proxy_n6": 42,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7062246555955435
+        },
+        {
+          "epoch": 91,
+          "loss": 0.416796616425479
+        },
+        {
+          "epoch": 180,
+          "loss": 0.30212328725951654
+        }
+      ],
+      "seed": 1,
+      "validation_gap_percent": 1.3530566007142308,
+      "validation_gap_se_points": 0.3373473758745371,
+      "validation_transfer_gap_percent": 3.3942798268058683
+    },
+    {
+      "config": [
+        5,
+        2,
+        1
+      ],
+      "gate_proxy_n6": 25,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7528831099062844
+        },
+        {
+          "epoch": 91,
+          "loss": 0.49732056464770075
+        },
+        {
+          "epoch": 180,
+          "loss": 0.4196176901934748
+        }
+      ],
+      "seed": 1,
+      "validation_gap_percent": 4.194843313543339,
+      "validation_gap_se_points": 0.6254134009612217,
+      "validation_transfer_gap_percent": 5.623080432782368
+    },
+    {
+      "config": [
+        5,
+        2,
+        2
+      ],
+      "gate_proxy_n6": 50,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6942606784665639
+        },
+        {
+          "epoch": 91,
+          "loss": 0.3985624502392999
+        },
+        {
+          "epoch": 180,
+          "loss": 0.29197915794410584
+        }
+      ],
+      "seed": 1,
+      "validation_gap_percent": 2.6671516122515726,
+      "validation_gap_se_points": 0.5738672920207083,
+      "validation_transfer_gap_percent": 3.6953990627741407
+    },
+    {
+      "config": [
+        6,
+        3,
+        1
+      ],
+      "gate_proxy_n6": 30,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6582233058678588
+        },
+        {
+          "epoch": 91,
+          "loss": 0.42006624221581507
+        },
+        {
+          "epoch": 180,
+          "loss": 0.3561578303697648
+        }
+      ],
+      "seed": 1,
+      "validation_gap_percent": 3.0773994897233425,
+      "validation_gap_se_points": 0.5230336359817003,
+      "validation_transfer_gap_percent": 6.508336189050112
+    },
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gate_proxy_n6": 60,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7023465693233502
+        },
+        {
+          "epoch": 91,
+          "loss": 0.39654888406420596
+        },
+        {
+          "epoch": 180,
+          "loss": 0.2755966065783601
+        }
+      ],
+      "seed": 1,
+      "validation_gap_percent": 1.465141226624267,
+      "validation_gap_se_points": 0.38156790733066215,
+      "validation_transfer_gap_percent": 4.641641570152055
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gate_proxy_n6": 90,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7132429030223282
+        },
+        {
+          "epoch": 91,
+          "loss": 0.34411535204841903
+        },
+        {
+          "epoch": 180,
+          "loss": 0.22577039759103598
+        }
+      ],
+      "seed": 1,
+      "validation_gap_percent": 1.8400395983434459,
+      "validation_gap_se_points": 0.5063501131229464,
+      "validation_transfer_gap_percent": 4.802790071625895
+    },
+    {
+      "config": [
+        4,
+        2,
+        1
+      ],
+      "gate_proxy_n6": 21,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6628129869961837
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4226909941162945
+        },
+        {
+          "epoch": 180,
+          "loss": 0.37155533860444623
+        }
+      ],
+      "seed": 2,
+      "validation_gap_percent": 3.413977170013416,
+      "validation_gap_se_points": 0.6663825069247626,
+      "validation_transfer_gap_percent": 6.879964159210106
+    },
+    {
+      "config": [
+        4,
+        2,
+        2
+      ],
+      "gate_proxy_n6": 42,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7359133652373566
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4081332954709591
+        },
+        {
+          "epoch": 180,
+          "loss": 0.29963914442296524
+        }
+      ],
+      "seed": 2,
+      "validation_gap_percent": 1.4149760820638901,
+      "validation_gap_se_points": 0.34981473059398943,
+      "validation_transfer_gap_percent": 2.4423990736644363
+    },
+    {
+      "config": [
+        5,
+        2,
+        1
+      ],
+      "gate_proxy_n6": 25,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6467270191389571
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4125298082668995
+        },
+        {
+          "epoch": 180,
+          "loss": 0.3466005932482421
+        }
+      ],
+      "seed": 2,
+      "validation_gap_percent": 3.951815942505843,
+      "validation_gap_se_points": 0.7279382845516209,
+      "validation_transfer_gap_percent": 4.493711069786777
+    },
+    {
+      "config": [
+        5,
+        2,
+        2
+      ],
+      "gate_proxy_n6": 50,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7471842973246364
+        },
+        {
+          "epoch": 91,
+          "loss": 0.3798819445022415
+        },
+        {
+          "epoch": 180,
+          "loss": 0.27316949341064706
+        }
+      ],
+      "seed": 2,
+      "validation_gap_percent": 2.021165762101096,
+      "validation_gap_se_points": 0.4522124132077154,
+      "validation_transfer_gap_percent": 4.149235874080359
+    },
+    {
+      "config": [
+        6,
+        3,
+        1
+      ],
+      "gate_proxy_n6": 30,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7118746199202592
+        },
+        {
+          "epoch": 91,
+          "loss": 0.43953123566834834
+        },
+        {
+          "epoch": 180,
+          "loss": 0.34638735137410365
+        }
+      ],
+      "seed": 2,
+      "validation_gap_percent": 3.9471427921837776,
+      "validation_gap_se_points": 0.7063252791256867,
+      "validation_transfer_gap_percent": 4.354643048911666
+    },
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gate_proxy_n6": 60,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7021072752522413
+        },
+        {
+          "epoch": 91,
+          "loss": 0.37915479850810396
+        },
+        {
+          "epoch": 180,
+          "loss": 0.27160511404636717
+        }
+      ],
+      "seed": 2,
+      "validation_gap_percent": 1.5766261017336802,
+      "validation_gap_se_points": 0.3917152808967268,
+      "validation_transfer_gap_percent": 1.7370465766502807
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gate_proxy_n6": 90,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.763514332386251
+        },
+        {
+          "epoch": 91,
+          "loss": 0.3602615091699413
+        },
+        {
+          "epoch": 180,
+          "loss": 0.2629408105953475
+        }
+      ],
+      "seed": 2,
+      "validation_gap_percent": 2.227376465316966,
+      "validation_gap_se_points": 0.4629180064234435,
+      "validation_transfer_gap_percent": 3.8484620899934097
+    },
+    {
+      "config": [
+        4,
+        2,
+        1
+      ],
+      "gate_proxy_n6": 21,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.669564699630381
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4415970434110582
+        },
+        {
+          "epoch": 180,
+          "loss": 0.3775859770777886
+        }
+      ],
+      "seed": 3,
+      "validation_gap_percent": 4.385462111772309,
+      "validation_gap_se_points": 0.7442031929244192,
+      "validation_transfer_gap_percent": 6.187295220140632
+    },
+    {
+      "config": [
+        4,
+        2,
+        2
+      ],
+      "gate_proxy_n6": 42,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6725730763178674
+        },
+        {
+          "epoch": 91,
+          "loss": 0.3541764891170042
+        },
+        {
+          "epoch": 180,
+          "loss": 0.2667574827696193
+        }
+      ],
+      "seed": 3,
+      "validation_gap_percent": 1.7702953783582887,
+      "validation_gap_se_points": 0.5792675097039183,
+      "validation_transfer_gap_percent": 2.7287575568127886
+    },
+    {
+      "config": [
+        5,
+        2,
+        1
+      ],
+      "gate_proxy_n6": 25,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6901053468799849
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4572444022565518
+        },
+        {
+          "epoch": 180,
+          "loss": 0.40223217238205194
+        }
+      ],
+      "seed": 3,
+      "validation_gap_percent": 5.070723476644257,
+      "validation_gap_se_points": 0.8774929510070757,
+      "validation_transfer_gap_percent": 6.15223239243472
+    },
+    {
+      "config": [
+        5,
+        2,
+        2
+      ],
+      "gate_proxy_n6": 50,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7108739607402242
+        },
+        {
+          "epoch": 91,
+          "loss": 0.3942561690575054
+        },
+        {
+          "epoch": 180,
+          "loss": 0.27211434061076273
+        }
+      ],
+      "seed": 3,
+      "validation_gap_percent": 1.8512876006768098,
+      "validation_gap_se_points": 0.3805017577132769,
+      "validation_transfer_gap_percent": 4.233619901833707
+    },
+    {
+      "config": [
+        6,
+        3,
+        1
+      ],
+      "gate_proxy_n6": 30,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6744913532047513
+        },
+        {
+          "epoch": 91,
+          "loss": 0.40755769010299303
+        },
+        {
+          "epoch": 180,
+          "loss": 0.3483452086004679
+        }
+      ],
+      "seed": 3,
+      "validation_gap_percent": 3.4838517910273037,
+      "validation_gap_se_points": 0.6482669174191122,
+      "validation_transfer_gap_percent": 5.015570207701536
+    },
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gate_proxy_n6": 60,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6816619189026073
+        },
+        {
+          "epoch": 91,
+          "loss": 0.39631682786991734
+        },
+        {
+          "epoch": 180,
+          "loss": 0.2832556536730469
+        }
+      ],
+      "seed": 3,
+      "validation_gap_percent": 2.192671558868775,
+      "validation_gap_se_points": 0.518368484129398,
+      "validation_transfer_gap_percent": 4.385040583238431
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gate_proxy_n6": 90,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7054552145755261
+        },
+        {
+          "epoch": 91,
+          "loss": 0.34363037154494463
+        },
+        {
+          "epoch": 180,
+          "loss": 0.23519613319830202
+        }
+      ],
+      "seed": 3,
+      "validation_gap_percent": 1.146542145432372,
+      "validation_gap_se_points": 0.3334395578346981,
+      "validation_transfer_gap_percent": 2.194227078745614
+    },
+    {
+      "config": [
+        4,
+        2,
+        1
+      ],
+      "gate_proxy_n6": 21,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6729686561291924
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4235083518678914
+        },
+        {
+          "epoch": 180,
+          "loss": 0.374783990352113
+        }
+      ],
+      "seed": 4,
+      "validation_gap_percent": 2.8965464175995326,
+      "validation_gap_se_points": 0.5875501169590175,
+      "validation_transfer_gap_percent": 6.7622498887787374
+    },
+    {
+      "config": [
+        4,
+        2,
+        2
+      ],
+      "gate_proxy_n6": 42,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6688972439723212
+        },
+        {
+          "epoch": 91,
+          "loss": 0.3658379183876234
+        },
+        {
+          "epoch": 180,
+          "loss": 0.2794296170564616
+        }
+      ],
+      "seed": 4,
+      "validation_gap_percent": 1.7954083386033215,
+      "validation_gap_se_points": 0.438193116293217,
+      "validation_transfer_gap_percent": 3.0170994344335345
+    },
+    {
+      "config": [
+        5,
+        2,
+        1
+      ],
+      "gate_proxy_n6": 25,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6827457418640734
+        },
+        {
+          "epoch": 91,
+          "loss": 0.45746448765370823
+        },
+        {
+          "epoch": 180,
+          "loss": 0.36985847487393914
+        }
+      ],
+      "seed": 4,
+      "validation_gap_percent": 3.479416375619282,
+      "validation_gap_se_points": 0.5669831307860019,
+      "validation_transfer_gap_percent": 5.977883472016887
+    },
+    {
+      "config": [
+        5,
+        2,
+        2
+      ],
+      "gate_proxy_n6": 50,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7143049687336661
+        },
+        {
+          "epoch": 91,
+          "loss": 0.3773798954961673
+        },
+        {
+          "epoch": 180,
+          "loss": 0.24918091454223262
+        }
+      ],
+      "seed": 4,
+      "validation_gap_percent": 1.8145367227585973,
+      "validation_gap_se_points": 0.41072374444012766,
+      "validation_transfer_gap_percent": 2.598210846909943
+    },
+    {
+      "config": [
+        6,
+        3,
+        1
+      ],
+      "gate_proxy_n6": 30,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6731274427765325
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4474351338814055
+        },
+        {
+          "epoch": 180,
+          "loss": 0.40605659467935457
+        }
+      ],
+      "seed": 4,
+      "validation_gap_percent": 3.28623894133242,
+      "validation_gap_se_points": 0.5674293660119555,
+      "validation_transfer_gap_percent": 4.449700773645304
+    },
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gate_proxy_n6": 60,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6558700893371457
+        },
+        {
+          "epoch": 91,
+          "loss": 0.3676279295053485
+        },
+        {
+          "epoch": 180,
+          "loss": 0.25431692506211606
+        }
+      ],
+      "seed": 4,
+      "validation_gap_percent": 1.8333770966451723,
+      "validation_gap_se_points": 0.3883151879599467,
+      "validation_transfer_gap_percent": 3.493685766356669
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gate_proxy_n6": 90,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6958190397662499
+        },
+        {
+          "epoch": 91,
+          "loss": 0.3554385240693366
+        },
+        {
+          "epoch": 180,
+          "loss": 0.24322566408295526
+        }
+      ],
+      "seed": 4,
+      "validation_gap_percent": 2.7985494185735815,
+      "validation_gap_se_points": 0.6131986184432364,
+      "validation_transfer_gap_percent": 5.192165794186709
+    },
+    {
+      "config": [
+        4,
+        2,
+        1
+      ],
+      "gate_proxy_n6": 21,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6994959366825068
+        },
+        {
+          "epoch": 91,
+          "loss": 0.42420256477532803
+        },
+        {
+          "epoch": 180,
+          "loss": 0.3701517920831614
+        }
+      ],
+      "seed": 5,
+      "validation_gap_percent": 2.8736545313621686,
+      "validation_gap_se_points": 0.620777807047344,
+      "validation_transfer_gap_percent": 6.695395298427131
+    },
+    {
+      "config": [
+        4,
+        2,
+        2
+      ],
+      "gate_proxy_n6": 42,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7120594524113089
+        },
+        {
+          "epoch": 91,
+          "loss": 0.3881290785985053
+        },
+        {
+          "epoch": 180,
+          "loss": 0.29744748685347705
+        }
+      ],
+      "seed": 5,
+      "validation_gap_percent": 2.1764913402992248,
+      "validation_gap_se_points": 0.4201422808404124,
+      "validation_transfer_gap_percent": 3.4136533603084773
+    },
+    {
+      "config": [
+        5,
+        2,
+        1
+      ],
+      "gate_proxy_n6": 25,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6923079570919956
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4205595619958645
+        },
+        {
+          "epoch": 180,
+          "loss": 0.3636832082812472
+        }
+      ],
+      "seed": 5,
+      "validation_gap_percent": 3.3375736154992897,
+      "validation_gap_se_points": 0.6504189092071271,
+      "validation_transfer_gap_percent": 4.597256449958453
+    },
+    {
+      "config": [
+        5,
+        2,
+        2
+      ],
+      "gate_proxy_n6": 50,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7445863086199165
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4168639248954121
+        },
+        {
+          "epoch": 180,
+          "loss": 0.2865519496611472
+        }
+      ],
+      "seed": 5,
+      "validation_gap_percent": 1.6291102254763157,
+      "validation_gap_se_points": 0.38303643968418705,
+      "validation_transfer_gap_percent": 3.840040721978899
+    },
+    {
+      "config": [
+        6,
+        3,
+        1
+      ],
+      "gate_proxy_n6": 30,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7358702090905711
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4736347507178611
+        },
+        {
+          "epoch": 180,
+          "loss": 0.40756483827769974
+        }
+      ],
+      "seed": 5,
+      "validation_gap_percent": 4.172535695185431,
+      "validation_gap_se_points": 0.5878070584090911,
+      "validation_transfer_gap_percent": 6.4666530213373985
+    },
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gate_proxy_n6": 60,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6711209516706788
+        },
+        {
+          "epoch": 91,
+          "loss": 0.3636530385669267
+        },
+        {
+          "epoch": 180,
+          "loss": 0.24556852980310523
+        }
+      ],
+      "seed": 5,
+      "validation_gap_percent": 2.267136343200815,
+      "validation_gap_se_points": 0.6129475900954918,
+      "validation_transfer_gap_percent": 4.01726653171246
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gate_proxy_n6": 90,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7171029684872902
+        },
+        {
+          "epoch": 91,
+          "loss": 0.37041647190160304
+        },
+        {
+          "epoch": 180,
+          "loss": 0.2567040715591019
+        }
+      ],
+      "seed": 5,
+      "validation_gap_percent": 1.9235325029114625,
+      "validation_gap_se_points": 0.4968088414129118,
+      "validation_transfer_gap_percent": 4.488864187211439
+    },
+    {
+      "config": [
+        4,
+        2,
+        1
+      ],
+      "gate_proxy_n6": 21,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6655337581019521
+        },
+        {
+          "epoch": 91,
+          "loss": 0.44190443670592117
+        },
+        {
+          "epoch": 180,
+          "loss": 0.38084434609211754
+        }
+      ],
+      "seed": 6,
+      "validation_gap_percent": 3.8726330593310987,
+      "validation_gap_se_points": 0.6847238408361255,
+      "validation_transfer_gap_percent": 4.7121472604158665
+    },
+    {
+      "config": [
+        4,
+        2,
+        2
+      ],
+      "gate_proxy_n6": 42,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7376966703775015
+        },
+        {
+          "epoch": 91,
+          "loss": 0.396543463126856
+        },
+        {
+          "epoch": 180,
+          "loss": 0.28425342057728076
+        }
+      ],
+      "seed": 6,
+      "validation_gap_percent": 3.034355122179333,
+      "validation_gap_se_points": 0.7657528053577562,
+      "validation_transfer_gap_percent": 2.8915531271822115
+    },
+    {
+      "config": [
+        5,
+        2,
+        1
+      ],
+      "gate_proxy_n6": 25,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7169298679481482
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4643117177687188
+        },
+        {
+          "epoch": 180,
+          "loss": 0.40794342701664316
+        }
+      ],
+      "seed": 6,
+      "validation_gap_percent": 3.802068296729,
+      "validation_gap_se_points": 0.572659675653517,
+      "validation_transfer_gap_percent": 6.254468518285372
+    },
+    {
+      "config": [
+        5,
+        2,
+        2
+      ],
+      "gate_proxy_n6": 50,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6809952393187363
+        },
+        {
+          "epoch": 91,
+          "loss": 0.37919193273354834
+        },
+        {
+          "epoch": 180,
+          "loss": 0.28986685991288247
+        }
+      ],
+      "seed": 6,
+      "validation_gap_percent": 1.4569403818478488,
+      "validation_gap_se_points": 0.43980211907582,
+      "validation_transfer_gap_percent": 3.0326493313588943
+    },
+    {
+      "config": [
+        6,
+        3,
+        1
+      ],
+      "gate_proxy_n6": 30,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6761502471894411
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4307830702163353
+        },
+        {
+          "epoch": 180,
+          "loss": 0.36211766026667935
+        }
+      ],
+      "seed": 6,
+      "validation_gap_percent": 3.5380006756974947,
+      "validation_gap_se_points": 0.6447627186324292,
+      "validation_transfer_gap_percent": 4.743039129990123
+    },
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gate_proxy_n6": 60,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6712418192422482
+        },
+        {
+          "epoch": 91,
+          "loss": 0.36831228890218226
+        },
+        {
+          "epoch": 180,
+          "loss": 0.2558370583399335
+        }
+      ],
+      "seed": 6,
+      "validation_gap_percent": 1.671133497170496,
+      "validation_gap_se_points": 0.3754453753336962,
+      "validation_transfer_gap_percent": 4.244891447883181
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gate_proxy_n6": 90,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7179373826454373
+        },
+        {
+          "epoch": 91,
+          "loss": 0.36132959384273355
+        },
+        {
+          "epoch": 180,
+          "loss": 0.23979259171996922
+        }
+      ],
+      "seed": 6,
+      "validation_gap_percent": 1.906148523342921,
+      "validation_gap_se_points": 0.3947086681348679,
+      "validation_transfer_gap_percent": 4.473456126452913
+    },
+    {
+      "config": [
+        4,
+        2,
+        1
+      ],
+      "gate_proxy_n6": 21,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7411862062422478
+        },
+        {
+          "epoch": 91,
+          "loss": 0.5215088157513578
+        },
+        {
+          "epoch": 180,
+          "loss": 0.3708020280558205
+        }
+      ],
+      "seed": 7,
+      "validation_gap_percent": 2.8662692946378243,
+      "validation_gap_se_points": 0.5212344039186243,
+      "validation_transfer_gap_percent": 5.743039377192427
+    },
+    {
+      "config": [
+        4,
+        2,
+        2
+      ],
+      "gate_proxy_n6": 42,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6902613151031483
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4068998146561178
+        },
+        {
+          "epoch": 180,
+          "loss": 0.31695151380984393
+        }
+      ],
+      "seed": 7,
+      "validation_gap_percent": 2.1863962909049572,
+      "validation_gap_se_points": 0.49498679558778674,
+      "validation_transfer_gap_percent": 3.355903322583176
+    },
+    {
+      "config": [
+        5,
+        2,
+        1
+      ],
+      "gate_proxy_n6": 25,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7024768749449587
+        },
+        {
+          "epoch": 91,
+          "loss": 0.46418213248045714
+        },
+        {
+          "epoch": 180,
+          "loss": 0.4001170189213464
+        }
+      ],
+      "seed": 7,
+      "validation_gap_percent": 4.112367852852916,
+      "validation_gap_se_points": 0.5992270887443938,
+      "validation_transfer_gap_percent": 5.751815133420912
+    },
+    {
+      "config": [
+        5,
+        2,
+        2
+      ],
+      "gate_proxy_n6": 50,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7406165062005133
+        },
+        {
+          "epoch": 91,
+          "loss": 0.3866225255716352
+        },
+        {
+          "epoch": 180,
+          "loss": 0.3003202211632525
+        }
+      ],
+      "seed": 7,
+      "validation_gap_percent": 2.1807198068713562,
+      "validation_gap_se_points": 0.5476238556844606,
+      "validation_transfer_gap_percent": 5.240334681590464
+    },
+    {
+      "config": [
+        6,
+        3,
+        1
+      ],
+      "gate_proxy_n6": 30,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7208690606954118
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4643841569477084
+        },
+        {
+          "epoch": 180,
+          "loss": 0.408783900154213
+        }
+      ],
+      "seed": 7,
+      "validation_gap_percent": 4.332226967498043,
+      "validation_gap_se_points": 0.7538768810183315,
+      "validation_transfer_gap_percent": 5.362962778952451
+    },
+    {
+      "config": [
+        6,
+        3,
+        2
+      ],
+      "gate_proxy_n6": 60,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.7198930259575029
+        },
+        {
+          "epoch": 91,
+          "loss": 0.4303594579541142
+        },
+        {
+          "epoch": 180,
+          "loss": 0.2915832244352829
+        }
+      ],
+      "seed": 7,
+      "validation_gap_percent": 1.9291879929709266,
+      "validation_gap_se_points": 0.5029199504394041,
+      "validation_transfer_gap_percent": 3.6287765021858265
+    },
+    {
+      "config": [
+        6,
+        3,
+        3
+      ],
+      "gate_proxy_n6": 90,
+      "loss_trace": [
+        {
+          "epoch": 1,
+          "loss": 0.6727613837745176
+        },
+        {
+          "epoch": 91,
+          "loss": 0.3490181178833488
+        },
+        {
+          "epoch": 180,
+          "loss": 0.24057354524494912
+        }
+      ],
+      "seed": 7,
+      "validation_gap_percent": 1.3364896033295937,
+      "validation_gap_se_points": 0.34055190318709766,
+      "validation_transfer_gap_percent": 3.3071647107884683
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "summary": {
+    "decision": "STOP",
+    "distinct_selected_structures": 4,
+    "median": {
+      "baseline": {
+        "gap_n6_percent": 1.760776768510297,
+        "gap_transfer_n7_percent": 3.0363355947843673,
+        "gate_proxy_n6": 60.0
+      },
+      "naive_best": {
+        "gap_n6_percent": 1.6971505238065343,
+        "gap_transfer_n7_percent": 3.395065060888014,
+        "gate_proxy_n6": 50.0
+      },
+      "one_se_compact": {
+        "gap_n6_percent": 1.6971505238065343,
+        "gap_transfer_n7_percent": 3.395065060888014,
+        "gate_proxy_n6": 50.0
+      },
+      "transfer_aware": {
+        "gap_n6_percent": 1.608642746455169,
+        "gap_transfer_n7_percent": 3.5298490261092996,
+        "gate_proxy_n6": 55.0
+      }
+    },
+    "median_compact_gate_fraction": 0.9166666666666667,
+    "paired_transfer_nonlosses": 3,
+    "revision": "naive validation winner -> one-standard-error cheapest replay top -> transfer-aware selection after the first extended pass improved TSP-6 but worsened TSP-7",
+    "selected_configs": [
+      [
+        6,
+        3,
+        3
+      ],
+      [
+        4,
+        2,
+        2
+      ],
+      [
+        6,
+        3,
+        2
+      ],
+      [
+        6,
+        3,
+        3
+      ],
+      [
+        5,
+        2,
+        2
+      ],
+      [
+        5,
+        2,
+        2
+      ],
+      [
+        5,
+        2,
+        2
+      ],
+      [
+        6,
+        3,
+        3
+      ]
+    ],
+    "selected_in_size_delta_points": -0.15213402205512816,
+    "selected_transfer_delta_points": 0.4935134313249323
+  }
+}
