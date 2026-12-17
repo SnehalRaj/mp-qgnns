@@ -1,11 +1,11 @@
 """Gradient variance of the TSP model (Fig. 4, Supplementary Note 6).
 
 ``gradient_variance`` is the protocol of Fig. 4a, Supplementary Fig. 1 and
-Supplementary Table 8 (the producer's run_trainability_extended.py). The
-variance is taken over random initialisations, for one fixed instance.
+Supplementary Table 8, as in the authors' research code. The variance is taken
+over random initialisations, for one fixed instance.
 
 ``batch_variance`` and ``transfer_weights`` serve Fig. 4b and Supplementary
-Figs. 2-4 (the producer's run_dense_transfer.py). There the variance is taken
+Figs. 2-4, as in the authors' research code. There the variance is taken
 over 32-instance mini-batches of the training loss, at one set of weights.
 """
 from __future__ import annotations

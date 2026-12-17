@@ -9,8 +9,8 @@ Per seed: build the TSP-5 model, load its checkpoint or train it for all 300
 epochs of configs.EARLY_TSP5_PROTOCOL (best validation state kept, written to
 results/checkpoints/readout_task/), read the four feature sets of tsp_readout from the train
 and test splits, fit one head per set and sweep the shot budget. The seed also
-fixes the heads and the noise, in the order of the producer's
-run_measurement_comparison.py. --physical uses the true 1-RDM and Z correlators
+fixes the heads and the noise, in the order of the authors' research code.
+--physical uses the true 1-RDM and Z correlators
 instead of the run's reordered ones (see tsp_readout). Writes
 results/readout_task.json.
 """

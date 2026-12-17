@@ -22,7 +22,7 @@ def test_parameter_count_matches_paper(n):
 
 
 def test_forward_matches_producer():
-    """TSP-5 logits at seed 0, from the producer's ConfigurableQGCNEfficient (f099de03).
+    """TSP-5 logits at seed 0, from the TSP model of the authors' research code.
 
     The port reproduced them bit for bit in float32; the tolerance covers platforms.
     """
@@ -159,7 +159,7 @@ def test_ablation_parameter_counts(arm, params):
                       -0.239192, 0.109432, -0.182036, 0.007631, 0.112520]]),
 ])
 def test_ablation_arms_match_producer(arm, expected):
-    """Seed-0 logits of the producer's symmetry_broken and r7_equivariant arms (f099de03)."""
+    """Seed-0 logits of the symmetry_broken and r7_equivariant arms of the authors' research code."""
     torch.manual_seed(0)
     model = ablation_model(arm).eval()
     with torch.no_grad():

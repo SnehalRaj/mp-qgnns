@@ -1,6 +1,6 @@
 """Training and evaluation for the QM9 regression model.
 
-This follows run_pair in the research driver scripts/cluster/run_qm9_clean_jsweep.py:
+This follows the QM9 training loop of the authors' research code:
 the target is standardised with the mean and standard deviation of the training
 split, the loss is L1 on the standardised target, Adam with weight decay runs on
 all parameters with cosine annealing per epoch, minibatches are drawn by

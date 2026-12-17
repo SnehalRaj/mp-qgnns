@@ -5,12 +5,11 @@ per-atom types, per-bond types, and a node mask. Each j-subset of atoms carries
 the iso-type of its induced subgraph together with histograms of the atom and
 bond types it contains.
 
-The sampling, collation and split follow the research code that produced the
-paper's numbers (src/qgnn/data/qm9.py and scripts/cluster/run_qm9_clean_jsweep.py):
-a uniform subset drawn with seed 0, molecules larger than the atom cap truncated
-(not dropped), and an 80/10/10 random permutation drawn with the run seed. QM9 is
-read through PyTorch Geometric; ``synthetic_molecules`` exercises the package
-without the download.
+The sampling, collation and split follow the authors' research code that produced
+the paper's numbers: a uniform subset drawn with seed 0, molecules larger than the
+atom cap truncated (not dropped), and an 80/10/10 random permutation drawn with
+the run seed. QM9 is read through PyTorch Geometric; ``synthetic_molecules``
+exercises the package without the download.
 """
 from __future__ import annotations
 

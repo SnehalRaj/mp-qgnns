@@ -9,17 +9,29 @@ Coordinates enter only the tour-length calculation. Each model forward pass uses
 `tspN-val.json` contains its validation seed means; the source records omit validation arrays.
 The SD uses the seed means and the sample denominator (`ddof=1`).
 `manifests/` records the checkpoint, split and prediction-cache hashes, with the original cache parity checks.
-`SHA256SUMS.json` checks every exported JSON file. The export retains source hashes from research commit `e27ca0a4`.
+`SHA256SUMS.json` checks every exported JSON file. The export keeps the source hashes of the authors' research code.
 
 Run `python experiments/tsp_decoder.py verify-records` to check the arrays, means, SDs and file hashes.
 This command verifies stored records. Run `cache` and `evaluate --verify-paper` to test predictions from a checkpoint.
 
 ## Assets
 
-The prediction caches and trained checkpoints are outside Git. This checkout does not yet supply a public download for the paper checkpoints.
-The original TSP-30 and TSP-50 split files also require an asset release for a hash-matched replay.
+The trained checkpoints, the prediction caches and the original TSP-30 and TSP-50 split files are not in this repository.
+They are available from the authors on request until the archive DOI exists.
 The manifests give their expected names and SHA-256 hashes.
+
+These commands need the trained checkpoints:
+
+| Command | What it needs |
+|---|---|
+| `tsp_decoder.py cache --checkpoint <file>`, then `evaluate --verify-paper` | a paper checkpoint, to replay a recorded seed |
+| `run_tsp.py --eval-checkpoint <file>` | a checkpoint; one you train with `run_tsp.py` also works |
+| `run_readout_task.py --checkpoints <dir>` | the three TSP-5 checkpoints of Supp. Table 10; without the flag the script trains them (3.7 h) |
+| `run_qm9.py --eval-checkpoint <file>`, `check_equivariance.py --checkpoint <file>` | a checkpoint; one you train yourself also works |
+
+A hash-matched replay at TSP-30 or TSP-50 also needs the original split file.
 Use `cache --reference-manifest paper_results/tsp_decoder/manifests/tsp50/seed43-test.json` to check supplied assets before inference.
+`verify-records` and every other command need none of these files.
 
 `experiments/generate_tsp.py` generates the same seeded coordinate sequence.
 It writes the requested prefix of each split, so its file hash can differ from the larger source file.

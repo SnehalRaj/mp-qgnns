@@ -1,4 +1,4 @@
-"""The TSP-5 studies of Supplementary Tables 10, 12, 13 and the GCN comparison, against the producer (f099de03)."""
+"""The TSP-5 studies of Supplementary Tables 10, 12, 13 and the GCN comparison, against the authors' research code."""
 import numpy as np
 import pytest
 import torch
@@ -41,7 +41,7 @@ def test_ablation_parameter_counts(options, total, trainable):
 
 
 def test_pareto_parameter_counts():
-    """The grid of results/pareto_tsp5_20260411_222639.csv."""
+    """The parameter grid of the authors' GCN comparison run."""
     gcn = [count(TSPGCN(h, d)) for h, d in PARETO_GCN_GRID]
     qgnn = [count(build_tsp_model(5, {**TSP_CONFIGS[5], **PARETO_QGNN, "num_layers": L, "num_pyramids": P}))
             for L, P in PARETO_QGNN_GRID]
@@ -100,7 +100,7 @@ def test_gcn_matches_producer():
 
 
 def test_readout_features_match_producer():
-    """Features of a seed-0 TSP-5 model, from the producer's run_measurement_comparison.py."""
+    """Features of a seed-0 TSP-5 model, from the authors' research code."""
     torch.manual_seed(0)
     model = build_tsp_model(5, TSP_CONFIGS[5])
     f = features(model, sector_states(model, COORDS, 32))

@@ -1,8 +1,7 @@
 """Quantum graph neural network for molecular property regression (QM9).
 
-The model behind the paper's QM9 numbers, ported from the research code
-(src/qgnn/models/qm9.py, QM9EquivariantQGNN). Each round mixes the subset axis
-by U_r = exp(i*alpha_r*A_J), re-uploads the iso-type features, masks and
+The model behind the paper's QM9 numbers, ported from the authors' research
+code. Each round mixes the subset axis by U_r = exp(i*alpha_r*A_J), re-uploads the iso-type features, masks and
 renormalises. The mixing is the message-passing step on the Johnson lift and
 has the circuit form in ``core.circuits.mixing_unitary`` (tests/test_qm9.py).
 

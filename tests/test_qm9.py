@@ -1,7 +1,6 @@
 """QM9 model, sampling, split and training loop, without the dataset.
 
-Pinned values come from the research code at f099de03 (QM9EquivariantQGNN and
-run_pair in scripts/cluster/run_qm9_clean_jsweep.py).
+Pinned values come from the QM9 model and training loop of the authors' research code.
 """
 from types import SimpleNamespace
 

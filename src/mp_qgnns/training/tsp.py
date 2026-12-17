@@ -1,6 +1,6 @@
 """Training, beam-search decoding and tour-ratio evaluation for the TSP model.
 
-This follows the producer's scripts/cluster/run_benchmark_scaled.py: Adam on all
+This follows the TSP training script of the authors' research code: Adam on all
 parameters, cosine annealing per epoch, gradient norm clipped to 1, a balanced BCE,
 validation after every epoch, early stopping, and the best validation state
 restored at the end. Batches come from torch DataLoaders seeded by the global RNG,

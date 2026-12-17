@@ -1,11 +1,10 @@
 """Configurations of the paper's TSP and QM9 runs.
 
-TSP_CONFIGS has one entry per number of cities, copied from the producer runs:
-scripts/cluster/run_benchmark_scaled.py (DEFAULT_CONFIGS for N = 5, 10; the HPO
-configs results/hpo/tsp20_hpo_20260414_015248.json, tsp30_gold.json and
-tsp50_gold.json for N = 20, 30, 50), with the batch sizes the cluster jobs passed
-on the command line (256 at N = 30, 128 at N = 50). The ``paper`` entries are the
-reported tour ratio and parameter count.
+TSP_CONFIGS has one entry per number of cities, copied from the runs of the
+authors' research code: its default settings for N = 5, 10, the settings from its
+hyperparameter search for N = 20, 30, 50, and the batch sizes the cluster runs
+passed on the command line (256 at N = 30, 128 at N = 50). The ``paper`` entries
+are the reported tour ratio and parameter count.
 
 Every TSP run shares TSP_PROTOCOL: Adam on all parameters with cosine annealing to
 eta_min over ``epochs``, gradient norm clipped to 1, early stopping on the
@@ -50,8 +49,8 @@ TSP_CONFIGS = {
          "paper": {"tour_ratio": 1.1405458945275233, "seed_sd": 0.016781684604633782, "params": 23486}},
 }
 
-# Fig. 3 and Supplementary Table 1: the equivariance ablation on TSP-5, from
-# scripts/experiments/run_equivariance_validation.py (learning curves, job 106426).
+# Fig. 3 and Supplementary Table 1: the equivariance ablation on TSP-5, from the
+# learning-curve run of the authors' research code.
 # Each arm is the TSP-5 model of TSP_CONFIGS with these options. The producer
 # called the arms r7_equivariant, symmetry_broken and symmetry_aware; the paper
 # plots the first two.
@@ -80,10 +79,9 @@ EQUIVARIANCE_PROTOCOL = {
 }
 
 # Fig. 4a, Supplementary Fig. 1 and Supplementary Table 8: gradient variance at
-# random initialisation, from scripts/experiments/run_trainability_extended.py
-# (measure_gradient_variance, called by run_fig5a_dk_curves.py and
-# run_fig06b_d_scaling.py). The model is the TSP model without edge mixing,
-# norms or scaling, with these settings at every (D, k, N).
+# random initialisation, as the authors' research code measured it. The model is
+# the TSP model without edge mixing, norms or scaling, with these settings at
+# every (D, k, N).
 TRAINABILITY_CONFIG = {
     "num_layers": 2, "num_pyramids": 2, "readout_hidden": 32, "init_std": 0.3,
     "adjacency": None, "batch_norm": False, "layer_norm": False, "post_scaling": False,
@@ -101,7 +99,7 @@ TRAINABILITY_CELLS = {
 }
 
 # Fig. 4b and Supplementary Figs. 2-4: gradient variance over mini-batches under
-# four initialisations, from scripts/experiments/run_dense_transfer.py. The
+# four initialisations, as the authors' research code measured it. The
 # model is the TSP-5 model of TSP_CONFIGS at every N. Real splits exist for
 # ``real_data``; at every other N the producer drew random coordinates with
 # random tours as labels, and so does the port.
@@ -126,9 +124,8 @@ TRANSFER_PROTOCOL = {
     "real_data": (5, 10, 20, 30, 50),
 }
 
-# QM9: the producer is scripts/cluster/run_qm9_clean_jsweep.py with the arguments of
-# slurm/qm9_clean_full130k.sh (job 91554, the main-text numbers) and
-# slurm/qm9_clean_gap_5seed.sh (job 91422, the five-seed subset). The ``paper``
+# QM9: the settings of the two QM9 runs of the authors' research code, the full
+# sample (the main-text numbers) and the five-seed subset. The ``paper``
 # entries are the recorded test MAE in eV per (j, seed) and the parameter counts.
 QM9_PROTOCOL = {
     "target": 4,            # HOMO-LUMO gap, eV
@@ -150,9 +147,19 @@ QM9_CONFIGS = {
                              3: {42: 0.46518, 43: 0.40569, 44: 0.42396, 45: 0.47554, 46: 0.47073}}}},
 }
 
+# Fig. 2(b) and Supplementary Table 3: the classical 1-GNN of Morris et al. (AAAI 2019,
+# their examples/1-qm9.py) on the same target, with its own protocol: every molecule
+# with more than ``min_nodes`` atoms, a 10/10/80 test/val/train permutation drawn with
+# the seed, the target standardised on val + train, Adam with ReduceLROnPlateau on the
+# validation MAE, and the best validation state restored before testing. One seed.
+MORRIS_QM9 = {
+    "target": 4, "min_nodes": 6, "epochs": 300, "batch_size": 64, "lr": 1e-3,
+    "plateau_factor": 0.7, "plateau_patience": 5, "min_lr": 1e-5, "seeds": (42,),
+    "paper": {"params": 849569, "test_mae": {42: 0.12129}},
+}
+
 # Supplementary Tables 10, 12 and 13 and the main-text GCN comparison: the earlier
-# TSP-5 protocol of the producer's drivers run_measurement_comparison.py,
-# run_ablation_experiment.py, run_pyramid_isolation.py and run_pareto_experiment.py.
+# TSP-5 protocol of the authors' research code for these four studies.
 # The model is the TSP-5 model of TSP_CONFIGS; the training differs from
 # TSP_PROTOCOL: weight decay 1e-4, batch 32 throughout, patience 30, the
 # 50,000-instance train split and the 10,000-instance test split.
@@ -162,7 +169,7 @@ EARLY_TSP5_PROTOCOL = {
     "n_train": 50000, "n_val": 2000, "n_test": 10000, "beam_width": 100,
 }
 
-# Supplementary Table 10 (results/measurement_comparison/comparison_20260426_141003.json).
+# Supplementary Table 10 (the authors' run of 2026-04-26).
 # The QGNN trains for all 300 epochs (no early stopping) and keeps its best
 # validation state; each head then trains on the exact features of the train split.
 READOUT_TASK_PROTOCOL = {
@@ -171,16 +178,15 @@ READOUT_TASK_PROTOCOL = {
     "shots": (100, 500, 1000, 5000, 10000, 50000, 100000),
 }
 
-# Supplementary Table 12. Training arms (results/ablation_20260312_192307.json);
+# Supplementary Table 12. Training arms (the authors' run of 2026-03-12);
 # "identity" sets every quantum angle to zero and freezes it. The variance column
-# (results/trainability_scaling/20260331_165902/sweep3_layer_comparison.json,
-# run_trainability_scaling.py) is trainability.gradient_variance at one cell,
+# (the authors' run of 2026-03-31) is trainability.gradient_variance at one cell,
 # averaged over the trainable-layer tensors only.
 GATE_ABLATION_SEEDS = (42, 123, 456, 789, 1024)
 GATE_ABLATION_ARMS = {"pyramid": {}, "ehrlich": {"ansatz": "ehrlich"}, "identity": {}}
 GATE_VARIANCE_CELL = {"N": 10, "D": 6, "k": 3, "n_inits": 100}
 
-# Supplementary Table 13 (results/pyramid_isolation_20260411_215619.json).
+# Supplementary Table 13 (the authors' run of 2026-04-11).
 # "freeze_quantum" fixes the trainable layers and the final pyramid at their
 # initial values (the table's classical-only row); "freeze_classical" fixes
 # everything else (quantum-only).
@@ -188,7 +194,7 @@ FROZEN_SEEDS = (42, 123, 456, 789, 1024)
 FROZEN_REGIMES = ("full", "freeze_quantum", "freeze_classical")
 
 # Main text, TSP section: the GCN against the QGNN on TSP-5
-# (results/pareto_tsp5_20260411_222639.json). Epochs and learning rate follow
+# (the authors' run of 2026-04-11). Epochs and learning rate follow
 # the parameter count: (bound, epochs, lr), first bound above the count wins.
 PARETO_SEEDS = (42, 123, 456)
 PARETO_SCHEDULE = ((2000, 200, 0.01), (20000, 300, 0.005), (float("inf"), 500, 0.003))

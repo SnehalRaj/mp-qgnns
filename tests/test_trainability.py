@@ -7,7 +7,7 @@ from mp_qgnns.trainability import a_gates, batch_variance, gradient_variance, tr
 
 
 def test_gradient_variance_matches_producer():
-    """(D, k, N) = (6, 3, 5), 10 initialisations, from the producer's measure_gradient_variance (f099de03)."""
+    """(D, k, N) = (6, 3, 5), 10 initialisations, from the authors' research code."""
     row = gradient_variance(5, 6, 3, n_inits=10)
     expected = {
         "trainable_layers.0.0.skew_params": 0.0010641134576871991,

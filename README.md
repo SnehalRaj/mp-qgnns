@@ -9,8 +9,12 @@ Code for the paper [*Scalable Message-Passing Quantum Graph Neural Networks in t
 It contains the models, training protocols and analysis behind every number in the paper and its
 Supplementary Information, with the configuration of each reported run, and a script per result.
 
-The quantum models are simulated in PyTorch in the reduced (fixed particle-number) basis. Every
-quantum operation is checked against its PennyLane circuit. Every model and protocol was ported
+The quantum models are simulated in PyTorch in the reduced (fixed particle-number) basis. The tests
+check these circuit parts against PennyLane: the Johnson mixing exp(i alpha A_J) of the CFI and QM9
+models (`test_backend_equiv.py`, `test_qm9.py`), the compound-matrix action of an RBS pyramid on the
+weight-k subspace, which the TSP evolution layers use (`test_compound_backend.py`), and the TSP
+edge mixing and final pyramid (`test_tsp.py`). The TSP coordinate loader, the fixed node cascade
+and the Ehrlich chain of Supp. Table 12 have no PennyLane test. Every model and protocol was ported
 from the research code that produced the paper's numbers and checked against it: at the same seed
 the two give the same parameters, the same outputs and the same training losses.
 
@@ -25,10 +29,23 @@ mixing layer couples the registers, and a readout returns node and edge features
 
 - Python 3.11 or 3.12. Tested on macOS 15.6 (Apple M2, arm64); the test suite also runs on Linux
   (Ubuntu, x86-64) in continuous integration.
-- The versions in `requirements.txt`: numpy 2.3.1, scipy 1.16.0, torch 2.8.0, pennylane 0.44.0,
-  pennylane-lightning 0.44.0, networkx 3.6.1, pytest 8.4.1. `pyproject.toml` gives lower bounds; CI
-  also tests the newest releases.
-- Optional: `torch-geometric` 2.7.0 for the QM9 dataset, `elkai` 2.0.1 for TSP splits with LKH tours.
+- The versions in `requirements.txt`: numpy 2.3.1, scipy 1.16.0, torch 2.8.0, pennylane 0.44.1,
+  pennylane-lightning 0.44.0, networkx 3.6.1, pytest 8.4.1, and diastatic-malt 2.15.2 and gast
+  0.7.0, which PennyLane imports. `pyproject.toml` gives lower bounds; CI also tests the newest
+  releases.
+- Optional: `torch-geometric` 2.7.0 for the QM9 dataset and the Morris baseline, `elkai` 2.0.1 for
+  TSP splits with LKH tours.
+- The pins above are the tested versions. The paper's runs used the versions below, as far as
+  the run records show:
+
+  | Runs | Versions on record |
+  |---|---|
+  | TSP decoder caches behind Fig. 2(c) and Supp. Table 5 | Python 3.12.11, torch 2.6.0+cu124, numpy 2.4.4 (in each file of `paper_results/tsp_decoder/manifests/`) |
+  | GPU cluster environment, recorded in October 2026 | Python 3.12.11, torch 2.6.0+cu124, numpy 2.4.4, scipy 1.17.1, pennylane 0.44.1, pennylane-lightning 0.44.0, networkx 3.6.1, torch-geometric 2.7.0 |
+  | TSP and QM9 trainings (July 2026) | torch 2.6.0+cu124; the other versions were not recorded |
+  | CFI(K3) climb behind Fig. 2(a) | torch 2.6.0+cu124 on CPU, float64; the other versions were not recorded |
+  | Morris baseline, Fig. 4(b) data, Supp. Tables 10, 12 and 13, GCN comparison | not recorded |
+  | BREC table (Supp. Table 2) | Python 3.12.8, torch 2.8.0, numpy 2.3.1, scipy 1.16.0 |
 - No special hardware. Everything in the demo and most scripts run on a laptop CPU. The large TSP
   and QM9 trainings of the paper ran on one NVIDIA A100 (or a MIG slice of one); the table below
   says which.
@@ -48,7 +65,7 @@ machine). `pip install -e .` alone also works and pulls the newest compatible re
 ## Demo
 
 ```bash
-pytest                                    # 85 tests, ~40 s
+pytest                                    # 105 tests, ~40 s
 python experiments/run_cfi_climb.py       # CFI(K3) separation, ~25 s
 python experiments/run_readout.py         # 1-RDM recovery against shots, <1 s
 ```
@@ -70,7 +87,127 @@ class in each seed's test split; which class wins is a near tie and can change w
 version. The separation at j = 3 does not. Every script writes a record to `results/<name>.json`
 with its output, the package versions, the git commit and the wall time.
 
+`run_readout.py` reproduces Supp. Fig. 5. Each row gives the Frobenius error of the estimated
+1-RDM. `floor` is the norm of its off-diagonal part, which Z and ZZ shots cannot recover. `Z+ZZ`
+and `amp` are simulated shots; `HF` and `shadow` are the analytic shot-noise errors of Hartree-Fock
+measurement and matchgate shadows. It prints:
+
+<details>
+<summary>Expected output of <code>run_readout.py</code></summary>
+
+```
+  D  k   shots    floor     Z+ZZ      amp       HF   shadow
+  6  3     100   0.6213   0.6329   0.9230   0.9165   1.5199
+  6  3     300   0.6213   0.6251   0.9443   0.5292   0.8775
+  6  3    1000   0.6213   0.6224   0.9467   0.2898   0.4806
+  6  3    3000   0.6213   0.6217   0.9536   0.1673   0.2775
+  6  3   10000   0.6213   0.6214   0.9538   0.0917   0.1520
+  6  3   30000   0.6213   0.6213   0.9546   0.0529   0.0877
+  6  3  100000   0.6213   0.6213   0.9547   0.0290   0.0481
+  8  4     100   0.4759   0.4925   0.8137   1.3416   2.3238
+  8  4     300   0.4759   0.4833   0.8751   0.7746   1.3416
+  8  4    1000   0.4759   0.4780   0.9179   0.4243   0.7348
+  8  4    3000   0.4759   0.4766   0.9352   0.2449   0.4243
+  8  4   10000   0.4759   0.4761   0.9442   0.1342   0.2324
+  8  4   30000   0.4759   0.4760   0.9461   0.0775   0.1342
+  8  4  100000   0.4759   0.4759   0.9467   0.0424   0.0735
+ 10  5     100   0.3149   0.3515   0.5420   1.8166   3.2326
+ 10  5     300   0.3149   0.3280   0.6515   1.0488   1.8664
+ 10  5    1000   0.3149   0.3190   0.7784   0.5745   1.0223
+ 10  5    3000   0.3149   0.3162   0.8424   0.3317   0.5902
+ 10  5   10000   0.3149   0.3153   0.8716   0.1817   0.3233
+ 10  5   30000   0.3149   0.3151   0.8826   0.1049   0.1866
+ 10  5  100000   0.3149   0.3150   0.8866   0.0574   0.1022
+```
+
+</details>
+
 ![Benchmark results](figures/fig2_results.png)
+
+## Use on your own graphs
+
+The three models take dense PyTorch tensors, one graph per batch row.
+
+| Model | Input | Output |
+|---|---|---|
+| CFI: `EquivariantQGNN(n, j)` | adjacency `[B, n, n]`, float64, symmetric, 0/1 | `.embed(adj)`: graph embeddings, `[B, 160]` at the default settings |
+| QM9: `QM9QGNN(n, j)` | adjacency `[B, n, n]`, float64; atom types `[B, n]`, long, 0-4 for H, C, N, O, F; bond types `[B, n, n]`, long, 0 for no bond and 1-4 for single, double, triple, aromatic; node mask `[B, n]`, bool, false on padding | one value per graph, `[B]` |
+| TSP: `build_tsp_model(n, TSP_CONFIGS[5])` | city coordinates `[B, n, 2]`, float32, in the unit square | edge logits `[B, n, n]` |
+
+The CFI model computes its features from the adjacency alone. It has no padding mask, so every
+graph in a batch must have n vertices. The QM9 model takes no node features other than the five
+atom types, and pads smaller molecules with the mask. The TSP model reads only the coordinates.
+
+CFI: `evaluate` runs the paper's protocol on any pair of graphs. It trains the readout on
+relabelled copies of the two graphs and reports the test accuracy. This pair separates at j = 3:
+
+```python
+import numpy as np
+import torch
+from mp_qgnns import EquivariantQGNN, evaluate
+
+def adjacency(n, edges):
+    a = np.zeros((n, n))
+    for u, v in edges:
+        a[u, v] = a[v, u] = 1.0
+    return a
+
+g0 = adjacency(6, [(0, 1), (1, 2), (0, 2), (3, 4), (4, 5), (3, 5), (0, 3), (1, 4), (2, 5)])  # prism
+g1 = adjacency(6, [(a, b) for a in (0, 1, 2) for b in (3, 4, 5)])                            # K_{3,3}
+
+emb = EquivariantQGNN(6, 3).embed(torch.tensor(np.stack([g0, g1])))   # [2, 160] graph embeddings
+for j in (2, 3):
+    res = evaluate(lambda j=j: EquivariantQGNN(6, j), g0, g1, 6, j, seeds=(0, 1))
+    print(f"j={j}: test accuracy {res['test_acc_mean']:.3f}")       # j=2: chance (0.438); j=3: 1.000
+```
+
+`evaluate_baseline("gin", BASELINE_CONFIGS["gin"][0], g0, g1)` runs a classical baseline on the
+same pair.
+
+QM9: two molecules without hydrogens, padded to four atoms:
+
+```python
+import torch
+from mp_qgnns import QM9QGNN
+
+n = 4                                             # atoms per molecule after padding
+molecules = [([1, 1, 3], [(0, 1), (1, 2)]),       # ethanol without hydrogens: C-C-O
+             ([1, 2], [(0, 1)])]                  # methylamine without hydrogens: C-N
+adj = torch.zeros(len(molecules), n, n, dtype=torch.float64)
+bonds = torch.zeros(len(molecules), n, n, dtype=torch.long)
+atoms = torch.zeros(len(molecules), n, dtype=torch.long)
+mask = torch.zeros(len(molecules), n, dtype=torch.bool)
+for b, (types, edges) in enumerate(molecules):
+    atoms[b, :len(types)] = torch.tensor(types)
+    mask[b, :len(types)] = True
+    for u, v in edges:
+        adj[b, u, v] = adj[b, v, u] = 1.0
+        bonds[b, u, v] = bonds[b, v, u] = 1       # single bonds
+model = QM9QGNN(n, j=2)
+print(model(adj, atoms, bonds, mask))             # one value per molecule, shape [2]
+```
+
+To train it, stack your molecules and targets into `(adj, atoms, bonds, mask, y)` tuples and call
+`training.qm9.train(model, train_set, val_set, {**QM9_PROTOCOL, "epochs": 100})`.
+
+TSP: the TSP-5 settings at seven cities, decoded with the paper's five-start beam search:
+
+```python
+import torch
+from mp_qgnns.configs import TSP_CONFIGS
+from mp_qgnns.models.tsp import build_tsp_model
+from mp_qgnns.tsp_decoder import closed_cycle
+
+coords = torch.rand(16, 7, 2)                     # 16 instances of 7 cities in the unit square
+model = build_tsp_model(7, TSP_CONFIGS[5]).eval() # the TSP-5 settings, at 7 cities
+with torch.no_grad():
+    log_probs = torch.log(torch.sigmoid(model(coords)).clamp(min=1e-10))   # [16, 7, 7]
+tours, scores = closed_cycle(log_probs, beam_width=100)                    # [16, 7]
+```
+
+To train it, turn each optimal tour into a 0/1 edge target with `data_io.tsp.tour_heatmap(tour, n)`
+and call `training.tsp.fit(model, (coords, targets), (val_coords, val_targets), {**TSP_PROTOCOL,
+**TSP_CONFIGS[5]})`. `data_io.tsp.optimal_tour` solves instances of up to nine cities exactly.
 
 ## Reproducing the paper
 
@@ -79,12 +216,15 @@ the paper. Times are from the paper's run records or from runs of these scripts 
 
 | Result | Command | Where, time |
 |---|---|---|
+| Supp. Note 3: the CFI(K3) and CFI(K4) pairs | `build_cfi_gadgets.py` | laptop, <1 s |
 | Fig. 2(a), Supp. Note 3: CFI(K3) climb | `run_cfi_climb.py` | laptop, 25 s |
 | Fig. 2(a) GIN line, Supp. Note 3 PPGN | `run_cfi_baselines.py` | laptop, 1 min |
 | Supp. Table 2: BREC | `run_brec.py --brec-file <BREC>/Non-GNNs/brec_nonGNN.npy --max-j 4` | laptop, 30 s |
 | Supp. Note 3: exact WL rounds, PPGN probe | `run_si_checks.py --only fwl ppgn_probe` | laptop, 15 s |
 | Fig. 2(b), Supp. Table 3: QM9, five-seed subset | `run_qm9.py --setting subset` | laptop, 7-8 h (A100: 7 min) |
-| Fig. 2(b), Supp. Table 3: QM9, full sample | `run_qm9.py --setting full` | GPU, 3.6 h on an A100 |
+| Fig. 2(b), Supp. Table 3: QM9, 130,000 of the 130,831 molecules | `run_qm9.py --setting full` | GPU, 3.6 h on an A100 |
+| Fig. 2(b), Supp. Table 3: Morris 1-GNN baseline | `run_qm9_morris.py` (needs `torch-geometric`; `--quick`: 15 s, 50 s with the first QM9 download) | GPU, 82 min on an A100 for one seed |
+| Supp. Table 4: TSP hyperparameters | none: `configs.TSP_CONFIGS` holds them | - |
 | Fig. 2(c), Supp. Table 5: TSP | `generate_tsp.py --n-cities N`, then `run_tsp.py --n-cities N` | N = 5 laptop, 2 h for 10 seeds; N = 10 laptop, ~6 h per seed; N >= 20 GPU, 2-4 days per seed |
 | Fig. 2(c) grey bars (Skolik et al.) | `skolik_baseline.py` | laptop, 1 s |
 | Fig. 3, Supp. Table 1: equivariance ablation | `run_equivariance.py` | laptop, 3-4 h |
@@ -105,7 +245,8 @@ and the long ones `--quick` (seconds) and `--resume`.
 Run against the research code on the same machine, the ports give identical results: the CFI climb
 and its baselines per seed, the 21 cells of Supp. Fig. 5, the QM9 subset runs (best epoch,
 validation and test MAE), the Fig. 3 learning curves over 200 epochs, the gradient variances of
-Fig. 4(a) and Table 12, and two-epoch versions of every other study. Between machines, float32
+Fig. 4(a) and Table 12, the Morris baseline (8 epochs on 2,000 molecules, two seeds), and
+two-epoch versions of every other study. Between machines, float32
 rounding in long trainings moves results within the seed spread.
 
 ### Notes on the studies
@@ -116,7 +257,9 @@ MLP embeds each j-subset from the isomorphism type of its induced subgraph, and 
 renormalise. `A_J` commutes with vertex relabelling, so the model is permutation invariant at every
 parameter value. The message passing stays at its initialisation; a Fisher readout is fitted on top.
 `data/cfi_gadgets.json` holds the CFI(K3) pair (two 9-cycles against an 18-cycle) and, for
-`run_wl_ground_truth.py`, a CFI(K4) pair that the paper does not use.
+`run_wl_ground_truth.py`, a CFI(K4) pair that the paper does not use. `build_cfi_gadgets.py`
+builds both pairs from the Cai-Fürer-Immerman construction and checks that the result equals the
+shipped file byte for byte, with the same vertex labels.
 
 **TSP.** `models/tsp.py` is the model behind the paper's TSP numbers, with the configuration of each
 run in `configs.TSP_CONFIGS`; a research checkpoint loads as it is. The splits are uniform random
@@ -160,12 +303,26 @@ python experiments/tsp_decoder.py evaluate --cache results/tsp50-seed43-test.npz
 
 The cache command checks parity with the single-start evaluator. `--verify-paper` compares
 all decoded ratios with the stored paper record. The recorded TSP-50 seed-43 mean is 1.13125419.
-See the [asset notes](paper_results/tsp_decoder/README.md#assets) for checkpoint and dataset availability.
+The trained checkpoints and the original TSP-30 and TSP-50 split files are not in this repository.
+They are available from the authors on request until the archive DOI exists. The replay above
+needs them, and so do the `--checkpoints` and `--eval-checkpoint` options of the other scripts;
+the [asset notes](paper_results/tsp_decoder/README.md#assets) list each command and the file
+hashes. Every other command runs without them.
 
 **QM9.** `run_qm9.py` downloads QM9 through PyTorch Geometric on first use. The `full` setting
 samples 130,000 of the 130,831 molecules (seed 0) and keeps at most 20 atoms per molecule; the
 `subset` setting samples 3,000 and keeps at most 18. Both split 80/10/10 with the run seed and
 standardise the target on the training split. `--synthetic` runs the pipeline without the dataset.
+With RDKit installed, PyTorch Geometric builds QM9 from the raw files instead of downloading its
+processed copy, and with RDKit 2025.09 that build failed in our tests. If the first download fails,
+uninstall RDKit or use an environment without it.
+The paper's text calls the `full` sample the full dataset of 130,831 molecules; the run behind its
+numbers used the 130,000-molecule sample.
+
+`run_qm9_morris.py` is the classical 1-GNN of Morris et al. (AAAI 2019) with its own protocol
+(`configs.MORRIS_QM9`): every molecule with more than six atoms (130,808 in PyTorch Geometric
+2.7.0), bond lengths added to the edge features, a 10/10/80 test/validation/train split and 300
+epochs. The paper's value (0.121 eV, 849,569 parameters) is one seed.
 
 **Fig. 3 and Fig. 4.** `run_equivariance.py` trains the arms of `configs.EQUIVARIANCE_ARMS`; the
 paper plots `equivariant` and `fixed_order`. `run_trainability.py` measures, at each (D, k, N), the
@@ -187,9 +344,10 @@ git ignores except for `data/cfi_gadgets.json` (12 KB).
 
 | Data | Source | How |
 |---|---|---|
-| CFI(K3) and CFI(K4) pairs | Cai-Fürer-Immerman construction | included, `data/cfi_gadgets.json` |
+| CFI(K3) and CFI(K4) pairs | Cai-Fürer-Immerman construction | included, `data/cfi_gadgets.json`; `build_cfi_gadgets.py` rebuilds it |
 | TSP instances and tours | uniform random, LKH tours | `generate_tsp.py --n-cities N` (`pip install elkai`); brute force with `--solver exact` up to N = 9 |
-| QM9 | PyTorch Geometric | downloaded by `run_qm9.py` to `data/QM9/` |
+| QM9 | PyTorch Geometric | downloaded by `run_qm9.py` or `run_qm9_morris.py` to `data/QM9/` |
+| Trained checkpoints, original TSP-30 and TSP-50 split files | the authors | on request until the archive DOI exists; see the [asset notes](paper_results/tsp_decoder/README.md#assets) |
 | BREC pairs | [GraphPKU/BREC](https://github.com/GraphPKU/BREC) | clone it and pass `Non-GNNs/brec_nonGNN.npy` to `run_brec.py` |
 | EQC tour ratios of Skolik et al. | [askolik/eqc_for_nco](https://github.com/askolik/eqc_for_nco) | downloaded by `skolik_baseline.py` to `data/eqc/` |
 
@@ -207,7 +365,7 @@ src/mp_qgnns/
   tsp_readout.py    readout features and heads for Supp. Table 10
   trainability.py   gradient-variance protocols
 experiments/    one script per result (table above); common.py writes the result records
-tests/          85 tests: circuits against PennyLane, invariance, the climb, parameter counts, pinned outputs
+tests/          105 tests: circuits against PennyLane, invariance, the climb, parameter counts, pinned outputs
 data/           cfi_gadgets.json
 paper_results/  reported TSP ratios, settings and asset hashes
 ```
