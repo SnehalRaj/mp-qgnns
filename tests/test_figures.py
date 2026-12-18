@@ -11,7 +11,6 @@ ROOT = Path(__file__).resolve().parents[1]
 @pytest.mark.parametrize("script, args, outputs", [
     ("plot_fig2", [], ["fig2"]),
     ("plot_fig3", [], ["fig3"]),
-    ("plot_fig3", ["--all-epochs"], ["fig3_all_epochs"]),
     ("plot_fig4", [], ["fig4"]),
     ("plot_fig4", ["--estimator-labels"], ["fig4_estimator_labels"]),
     ("plot_supp_fig1", [], ["supp_fig1"]),

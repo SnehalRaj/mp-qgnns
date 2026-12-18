@@ -1,23 +1,22 @@
 """Fig. 3: validation BCE against epoch for the equivariant and fixed-order arms.
 
-    python figures/plot_fig3.py                      # the paper's panels: epochs 0-25, 0-50, 0-100
-    python figures/plot_fig3.py --all-epochs         # all 200 recorded epochs
+    python figures/plot_fig3.py                      # the paper's panels
     python figures/plot_fig3.py --records results    # from your own run_equivariance.py record
 
 Reads equivariance.json (the paper's record is in paper_results/figures/fig3/).
-Lines are seed means; bands are +/- one population SD (divisor n) across
-seeds, as in the paper. The script also prints Supp. Table 1 (validation BCE at
-the cap epochs, mean +/- sample SD, divisor n - 1), whether the equivariant
-arm is lower at every recorded epoch, and the test metrics of the record.
-With --all-epochs a dotted line marks the cap epoch of each size. Writes fig3.pdf
-and fig3.png (fig3_all_epochs.* with --all-epochs).
+Each panel shows all 200 epochs; the record has every fifth epoch and the last
+(0, 5, ..., 195, 199). Lines are seed means; bands are +/- one population SD
+(divisor n) across seeds, as in the paper. A dotted line marks the cap epoch of
+each size. The script also prints Supp. Table 1 (validation BCE at the cap
+epochs, mean +/- sample SD, divisor n - 1), whether the equivariant arm is
+lower at every recorded epoch, and the test metrics of the record. Writes
+fig3.pdf and fig3.png.
 """
 import numpy as np
 
 from figstyle import BLUE, RED, SHIPPED, load, parser, plt, save
 
 SIZES = (500, 1000, 2000)
-X_MAX = {500: 25, 1000: 50, 2000: 100}   # the epoch range of each published panel
 CAPS = {500: 20, 1000: 60, 2000: 100}    # the cap epochs of Supp. Table 1
 ARMS = (("equivariant", BLUE, "Equivariant"), ("fixed_order", RED, "Non-equivariant"))
 
@@ -70,9 +69,7 @@ def report(runs):
 
 
 def main():
-    ap = parser(__doc__, SHIPPED / "fig3")
-    ap.add_argument("--all-epochs", action="store_true", help="draw all 200 recorded epochs")
-    args = ap.parse_args()
+    args = parser(__doc__, SHIPPED / "fig3").parse_args()
     runs = load(args.records, "equivariance.json")["runs"]
     report(runs)
 
@@ -81,21 +78,18 @@ def main():
     for ax, n, tag in zip(axes, SIZES, "abc"):
         for arm, colour, label in ARMS:
             epochs, vals, _ = curves(runs, arm, n)
-            keep = epochs <= (epochs[-1] if args.all_epochs else X_MAX[n])
-            mean, sd = vals.mean(axis=0)[keep], vals.std(axis=0)[keep]
-            ax.plot(epochs[keep], mean, color=colour, lw=1.0, label=label)
-            ax.fill_between(epochs[keep], mean - sd, mean + sd, color=colour, alpha=0.18, lw=0)
-        if args.all_epochs:
-            ax.axvline(CAPS[n], color="grey", ls=":", lw=0.8)
-        right = 200 if args.all_epochs else X_MAX[n]
-        ax.set_xlim(0, right)
-        ax.set_xticks([0, right // 2, right])
+            mean, sd = vals.mean(axis=0), vals.std(axis=0)
+            ax.plot(epochs, mean, color=colour, lw=1.0, label=label)
+            ax.fill_between(epochs, mean - sd, mean + sd, color=colour, alpha=0.18, lw=0)
+        ax.axvline(CAPS[n], color="grey", ls=":", lw=0.8)
+        ax.set_xlim(0, 200)
+        ax.set_xticks([0, 100, 200])
         ax.set_title(f"({tag}) $n={n}$", loc="left", fontsize=7.5)
         ax.set_xlabel("Epoch")
     axes[0].set_ylabel("Validation BCE")
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(0.5, -0.22))
-    save(fig, args.out, "fig3_all_epochs" if args.all_epochs else "fig3")
+    save(fig, args.out, "fig3")
 
 
 if __name__ == "__main__":
