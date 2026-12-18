@@ -5,6 +5,7 @@
     python experiments/run_qm9.py --setting subset               # 3,000 molecules, five seeds
     python experiments/run_qm9.py --setting full                 # 130,000 molecules: the main-text numbers
     python experiments/run_qm9.py --setting full --eval-checkpoint results/checkpoints/qm9_full_j3_seed42.pt
+    python experiments/run_qm9.py --setting full --mean-predictor-only   # the baseline, no training
 
 QM9 is read from --qm9-root (default data/QM9); PyTorch Geometric downloads it on
 first use. Each (j, seed) trains for the configured epochs, keeps the best
@@ -81,7 +82,7 @@ def compare(setting, rows, js):
             cell = next(x for x in record["rows"] if x["label"] == f"j = {j}")["cells"]["Test MAE (eV)"]
             paper = [cell["per_seed"][str(row["seed"])] for row in r]
             spread = seed_sd(list(cell["per_seed"].values()), 1)
-            out.append({"label": f"j = {j}, test MAE (eV), {len(r)} seeds",
+            out.append({"label": f"j = {j}, test MAE (eV), seeds {[row['seed'] for row in r]}",
                         "paper": {"mean": float(np.mean(paper)), "sd": seed_sd(paper, 1), "n": len(paper)},
                         "ours": [row["test_mae"] for row in r], "ddof": 1, "tol": 2 * spread})
         else:
@@ -110,6 +111,8 @@ def main():
                     help="300 generated molecules of up to 9 atoms, 3 epochs")
     ap.add_argument("--threads", type=int, default=None, help="torch CPU threads")
     ap.add_argument("--eval-checkpoint", type=Path, default=None)
+    ap.add_argument("--mean-predictor-only", action="store_true",
+                    help="score only the training-mean predictor on each seed's split; no training")
     ap.add_argument("--overwrite", action="store_true", help="replace an existing record of the same name")
     ap.add_argument("--deterministic", action="store_true",
                     help="deterministic torch kernels, no TF32, one CPU thread")
@@ -139,6 +142,18 @@ def main():
         cfg["epochs"] = args.epochs
     seeds = args.seeds or (cfg["seeds"][:1] if args.synthetic else cfg["seeds"])
     record = cfg["paper"]["test_mae"]
+
+    if args.mean_predictor_only:
+        rows = []
+        for seed in seeds:
+            data = splits(tensors, seed, device)
+            mean = float(data["train"][4].mean())
+            rows.append({"seed": seed, "train_mean": mean, "n_test": len(data["test"][4]),
+                         "mean_predictor_test_mae": float((data["test"][4] - mean).abs().mean())})
+            print(f"  seed {seed}: training mean {mean:.4f} eV, test MAE of the mean predictor "
+                  f"{rows[-1]['mean_predictor_test_mae']:.5f} eV ({rows[-1]['n_test']} test molecules)")
+        save(f"{name}_mean_predictor", {"setting": args.setting, "max_nodes": max_nodes, "runs": rows}, started)
+        return
 
     if args.eval_checkpoint:
         ckpt = torch.load(args.eval_checkpoint, map_location=device, weights_only=False)
