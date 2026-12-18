@@ -1,4 +1,4 @@
-"""Forward-and-backward time of the gradient-variance model (Supplementary Tables 6 and 7).
+"""Build + forward + backward time of one gradient-variance initialisation (Supp. Tables 6 and 7).
 
     python experiments/time_forward.py                       # the seven cells of Tables 6 and 7, ~1 min
     python experiments/time_forward.py --cells 6,3,5 6,3,10  # chosen (D, k, N) cells
@@ -35,7 +35,8 @@ from common import save
 from mp_qgnns.configs import TRAINABILITY_CONFIG, TRAINABILITY_PROTOCOL
 from mp_qgnns.models.tsp import build_tsp_model
 
-# (D, k, N) -> seconds per pass in the paper (Supp. Table 6: (6, 3); Table 7: N = 20).
+# (D, k, N) -> seconds per initialisation in the paper's build+fwd+bwd column, research code
+# (Supp. Table 6: (6, 3); Table 7: N = 20).
 PAPER = {(6, 3, 5): 0.07, (6, 3, 10): 0.12, (6, 3, 20): 1.0, (6, 3, 30): 7.1, (6, 3, 50): 114,
          (8, 4, 20): 8.4, (10, 5, 20): 116}
 

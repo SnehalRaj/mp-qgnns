@@ -268,7 +268,7 @@ the paper. Times are from the paper's run records or from runs of these scripts 
 | Fig. 4(a), Supp. Fig. 1, Supp. Table 8 | `run_trainability.py` | laptop, ~18 h for all 30 cells |
 | Fig. 4(b), Supp. Figs. 2-4 | `run_transfer.py --paper` | laptop to N = 20; GPU beyond (one seed: 9 h to N = 20, ~75 h to N = 50) |
 | Fig. 4 and Supp. Note 6: fitted exponents, R² values, shot counts | `fit_trainability.py` | laptop, 1 s |
-| Supp. Tables 6 and 7: forward-and-backward time | `time_forward.py` | laptop, 1 min |
+| Supp. Tables 6 and 7: build + forward + backward time per initialisation | `time_forward.py` (times this repository's model; see below) | laptop, 1 min |
 | Supp. Notes 2, 6, 8 and Table 11: numerical checks | `run_si_checks.py` | laptop, 1 min |
 | Supp. Fig. 5: 1-RDM recovery | `run_readout.py` | laptop, <1 s |
 | Supp. Table 10: readout on the task | `run_readout_task.py --checkpoints <dir>` | laptop, 25 min from checkpoints; 3.7 h with training |
@@ -277,8 +277,12 @@ the paper. Times are from the paper's run records or from runs of these scripts 
 | Main text: GCN at matched parameters | `run_pareto.py` | laptop, 51 h |
 | Methods M3, Supp. Table 14: gate counts | `count_gates.py` | laptop, <1 s |
 
-Supp. Table 9 is analytic and has no script. `time_forward.py` times one initialisation of the
-gradient-variance protocol, as in Supp. Tables 6 and 7, with the model of this repository. The
+Supp. Table 9 is analytic and has no script. The build + forward + backward column of Supp.
+Tables 6 and 7 is the wall time of one initialisation of the gradient-variance study in the
+authors' research code: it builds the model and runs one forward and backward pass, on one CPU
+core. `time_forward.py` times the same steps with the model of this repository. That model caches
+its index tables; the research model rebuilds them at every initialisation. So the script's times
+are shorter: on an Apple M2 they were about 3 to 33 times shorter than the paper's column. The
 GPU-hour column of Supp. Table 6 comes from the cluster job records. The figure scripts run as
 `python figures/<script>`; all other commands are `python experiments/<script>`.
 
