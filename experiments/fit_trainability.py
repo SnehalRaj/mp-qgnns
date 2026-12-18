@@ -169,16 +169,25 @@ def compute(records: Path = RECORDS) -> list[dict]:
     _, q_random, _ = seed_mean(tf, quantum("random"))
     _, q_transfer, _ = seed_mean(tf, quantum("transfer"))
     ratio = q_transfer / q_random
-    where = "Main text (Trainability); Supp. Fig. 3 text"
-    row(where, "transfer / random quantum variance, N = 5", f"{ratio[0]:.0f}", "")
-    row(where, "transfer / random quantum variance, N > 5", _range(ratio[1:]),
-        "main text: one to two orders of magnitude; SI: one to three orders",
+    where = "Main text (Trainability); Supp. Note 6"
+    row(where, "transfer / random quantum variance, N = 5", f"{ratio[0]:.0f}", "51")
+    row(where, "transfer / random quantum variance, N > 5", _range(ratio[1:]), "160 to 570",
         f"N = {ns[1]}-{ns[-1]}")
-    ns20, per_seed = per_size(tf, lambda e: e[REGIMES["transfer"]]["_global"]["var_mean"]
-                              / e[REGIMES["random"]]["_global"]["var_mean"])
+    row(where, "transfer / random quantum variance, every N", _range(ratio),
+        "one to three orders of magnitude", f"N = {ns[0]}-{ns[-1]}")
+
+    def all_params(regime):
+        return per_size(tf, lambda e: e[REGIMES[regime]]["_global"]["var_mean"]
+                        / e[REGIMES["random"]]["_global"]["var_mean"])
+
+    where = "Supp. Note 6 (closing remark)"
+    ns20, per_seed = all_params("transfer")
     small = [r for n, rs in zip(ns20, per_seed) if n <= 20 for r in rs]
-    row("Supp. Note 6 (closing remark)", "transfer / random, all parameters, per seed",
-        _range(small), "10 to 240", "N = 5-20")
+    row(where, "transfer / random, all parameters, per seed", _range(small), "10 to 240", "N = 5-20")
+    ns_c, per_seed = all_params("chain")
+    both = [int(n) for n, rs in zip(ns_c, per_seed) if len(rs) > 1 and min(rs) > 1]
+    row(where, "N where chain / random > 1 in both seeds, all parameters", ", ".join(map(str, both)),
+        "5 and 6 only")
 
     where = "Supp. Note 6, Supp. Fig. 2"
     group_slope = {}
@@ -195,13 +204,15 @@ def compute(records: Path = RECORDS) -> list[dict]:
     row(where, "exponent, city-city pyramid (pyramid_a)", f"{group_slope['pyramid_a']:.2f}", "-2.8")
     row(where, "exponent, compound layers", f"{group_slope['trainable_layers']:.2f}", "-0.9")
     row(where, "exponent, adjacency MLP", f"{group_slope['adjacency']:.2f}",
-        "+0.5 (legend: -2.8 to +0.5)")
+        "+0.4 (legend: -2.8 to +0.4)")
 
     where = "Supp. Note 6, Supp. Fig. 3"
-    for regime, paper in (("random", "-2.5"), ("identity", "-2.6"), ("transfer", "-2.4")):
+    for regime, paper in (("random", "-2.4"), ("identity", "-2.6"), ("transfer", "-2.4")):
         _, mean, _ = seed_mean(tf, quantum(regime))
         row(where, f"quantum exponent in N+D, {regime}", f"{power_fit(npd, mean)[0]:.2f}", paper,
             f"N = {ns[0]}-{ns[-1]}")
+    row(where, "quantum exponent in N+D, transfer, fit range of Fig. 4b", f"{fits['transfer'][0]:.2f}", "-2.9",
+        f"N = {ns[1]}-{ns[-1]}")
     row(where, "quantum variance, random, N = 5 and 50", f"{q_random[0]:.1e}, {q_random[-1]:.1e}",
         "1.4e-4, 5.5e-6")
     _, c_random, _ = seed_mean(tf, quantum("random", CLASSICAL_GROUPS))
@@ -211,18 +222,14 @@ def compute(records: Path = RECORDS) -> list[dict]:
     row(where, "classical exponent in N+D, random", f"{power_fit(npd, c_random)[0]:.2f}", "flat")
     below = [int(n) for n, q, c in zip(ns, q_random, c_random) if q < c]
     row(where, "N where quantum < classical (random)", ", ".join(map(str, below)),
-        "the two cross between N = 30 and N = 40")
-    sq, iq, _ = power_fit(npd, q_random)
-    sc, ic, _ = power_fit(npd, c_random)
-    row(where, "N where the two fitted lines cross", f"{np.exp((ic - iq) / (sq - sc)) - D_TSP:.0f}",
-        "between 30 and 40")
+        "25, 40 and 50; above at every other N")
 
     where = "Supp. Note 6, Supp. Fig. 4"
     budget = {}
     for regime in REGIMES:
         for per in ("param", "step"):
             budget[regime, per] = seed_mean(tf, shots(regime, per))[1]
-    for per, paper in (("param", "2.4 to 2.6"), ("step", "4.0 to 4.2")):
+    for per, paper in (("param", "2.4 to 2.6"), ("step", "4.0 to 4.2; text: random 4.1")):
         exps = [power_fit(npd, budget[r, per])[0] for r in ("random", "transfer", "identity")]
         row(where, f"shot exponents per {per}: random, transfer, identity",
             ", ".join(f"{e:.2f}" for e in exps), paper, f"N = {ns[0]}-{ns[-1]}")
@@ -231,12 +238,11 @@ def compute(records: Path = RECORDS) -> list[dict]:
         "1.4e9, 4.7e11")
     row(where, "shots per step, transfer, N+D = 56", f"{budget['transfer', 'step'][-1]:.1e}", "2.9e9")
     cheaper = budget["random", "step"] / budget["transfer", "step"]
-    row(where, "random / transfer shots, N = 5", f"{cheaper[0]:.0f}", "")
-    row(where, "random / transfer shots, N > 5", _range(cheaper[1:]),
-        "160 to 680, 'at every size'", f"N = {ns[1]}-{ns[-1]}")
-    factor = np.maximum(budget["identity", "step"] / step, step / budget["identity", "step"])
-    row(where, "largest factor between identity and random", f"{factor.max():.2f}",
-        "within a factor of three")
+    row(where, "random / transfer shots, N = 5", f"{cheaper[0]:.0f}", "56")
+    row(where, "random / transfer shots, N > 5", _range(cheaper[1:]), "160 to 680",
+        f"N = {ns[1]}-{ns[-1]}")
+    row(where, "identity / random shots per step", _range(budget["identity", "step"] / step, "{:.2f}"),
+        "0.33 to 0.94", f"N = {ns[0]}-{ns[-1]}")
     chain = budget["chain", "step"]
     below = [int(n) for n, c, r in zip(ns, chain, step) if c < r]
     above = [int(n) for i, n in enumerate(ns)
@@ -259,8 +265,8 @@ def main():
         if r["where"] != where:
             where = r["where"]
             print(f"\n{where}")
-            print(f"  {'quantity':<52} {'records':<26} {'paper':<34} fit range")
-        print(f"  {r['quantity']:<52} {r['value']:<26} {r['paper']:<34} {r['range']}")
+            print(f"  {'quantity':<57} {'records':<26} {'paper':<38} fit range")
+        print(f"  {r['quantity']:<57} {r['value']:<26} {r['paper']:<38} {r['range']}")
     from common import save
     records = args.records.resolve()
     shown = records.relative_to(ROOT) if records.is_relative_to(ROOT) else records
