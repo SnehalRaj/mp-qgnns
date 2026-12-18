@@ -9,15 +9,23 @@ The sampling, collation and split follow the authors' research code that produce
 the paper's numbers: a uniform subset drawn with seed 0, molecules larger than the
 atom cap truncated (not dropped), and an 80/10/10 random permutation drawn with
 the run seed. QM9 is read through PyTorch Geometric; ``synthetic_molecules``
-exercises the package without the download.
+exercises the package without the download. ``fetch_qm9`` downloads PyTorch
+Geometric's pre-processed QM9 file and checks its SHA-256 before PyTorch Geometric
+reads it.
 """
 from __future__ import annotations
 
+import importlib.util
+import warnings
+import zipfile
 from itertools import combinations
+from pathlib import Path
 
 import numpy as np
 import torch
 import torch.nn.functional as F
+
+from .downloads import check_sha256, fetch
 
 NUM_ATOM_TYPES = 5   # H, C, N, O, F: the first five columns of PyG's x
 NUM_BOND_TYPES = 4   # single, double, triple, aromatic; 0 = no bond
@@ -90,15 +98,38 @@ def subset_indices(n_total: int, n_subset: int, seed: int = 0) -> np.ndarray:
     return idx
 
 
+def fetch_qm9(root: str | Path) -> None:
+    """Put the pinned ``qm9_v3.pt`` in ``root/raw`` and check its SHA-256.
+
+    Without rdkit, torch_geometric.datasets.QM9 reads this file, so a mismatch stops
+    the run before the file is unpickled. With rdkit installed, PyTorch Geometric
+    reads other raw files, which this check does not cover.
+    """
+    if importlib.util.find_spec("rdkit") is not None:
+        warnings.warn("rdkit is installed, so PyTorch Geometric builds QM9 from its raw SDF "
+                      "files; the SHA-256 check covers only the pre-processed file qm9_v3.pt.",
+                      stacklevel=2)
+        return
+    raw = Path(root) / "raw" / "qm9_v3.pt"
+    if not raw.exists():
+        archive = fetch("qm9_v3.zip", raw.parent)
+        with zipfile.ZipFile(archive) as z:
+            z.extract("qm9_v3.pt", raw.parent)
+        archive.unlink()
+    check_sha256(raw, "qm9_v3.pt")
+
+
 def load_qm9(root: str, n_subset: int, max_nodes_cap: int, seed: int = 0):
     """The paper's QM9 sample: ``(molecules, max_nodes)``.
 
     ``molecules`` is the PyG dataset restricted to ``subset_indices``; ``max_nodes``
     is the largest molecule in it, capped at ``max_nodes_cap``. Requires
-    ``torch_geometric``; QM9 is downloaded to ``root`` on first use.
+    ``torch_geometric``; QM9 is downloaded to ``root`` on first use, and its SHA-256
+    is checked (``fetch_qm9``).
     """
     from torch_geometric.datasets import QM9
 
+    fetch_qm9(root)
     full = QM9(root=root)
     molecules = full[subset_indices(len(full), n_subset, seed).tolist()]
     largest = max(int(g.num_nodes) for g in molecules)
