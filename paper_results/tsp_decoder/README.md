@@ -16,7 +16,7 @@ This command verifies stored records. Run `cache` and `evaluate --verify-paper` 
 
 ## Assets
 
-The trained checkpoints, the prediction caches and the original TSP-30 and TSP-50 split files are not in this repository.
+The trained checkpoints and the prediction caches are not in this repository.
 They are available from the authors on request until the archive DOI exists.
 The manifests give their expected names and SHA-256 hashes.
 
@@ -29,12 +29,23 @@ These commands need the trained checkpoints:
 | `run_readout_task.py --checkpoints <dir>` | the three TSP-5 checkpoints of Supp. Table 10; without the flag the script trains them (3.7 h) |
 | `run_qm9.py --eval-checkpoint <file>`, `check_equivariance.py --checkpoint <file>` | a checkpoint; one you train yourself also works |
 
-A hash-matched replay at TSP-30 or TSP-50 also needs the original split file.
+A hash-matched replay also needs the original split file.
+`python experiments/generate_tsp.py --paper-sizes --splits val test` rebuilds the val and test files of all five N, TSP-30 and TSP-50 included.
+It compares each file with the `split_file_sha256` of the manifests and prints PASS or FAIL.
+A PASS means that the file equals the original file byte for byte.
+The command needs elkai 2.0.1 and numpy 2. It takes about an hour on one laptop core, most of it at N = 50.
 Use `cache --reference-manifest paper_results/tsp_decoder/manifests/tsp50/seed43-test.json` to check supplied assets before inference.
 `verify-records` and every other command need none of these files.
 
-`experiments/generate_tsp.py` generates the same seeded coordinate sequence.
-It writes the requested prefix of each split, so its file hash can differ from the larger source file.
+The original files hold 2,000 val instances at N = 5 and 10, 5,000 at N = 20, 30 and 50, and 10,000 test instances at every N.
+The decoder scores the first 2,000 instances of each file.
+Without `--paper-sizes`, `generate_tsp.py` writes 2,000 val and 2,000 test instances.
+These are the first instances of the original files, but the files are shorter, so their hashes differ.
+`experiments/check_tsp_splits.py` checks the test files against the manifests.
+At N ≤ 10 it also compares the reference lengths with an exact Held-Karp solver.
+Its PASS or FAIL covers the 2,000 scored instances; a note reports the whole file.
+At N = 5 and 10 every scored reference tour is optimal.
+In the whole TSP-10 test file, one reference tour (instance 6545, not scored) is 0.15% longer than the optimum.
 `experiments/run_tsp.py` can train from these splits. Retraining need not reproduce the exact recorded checkpoint.
 
 The TSP-50 seed-43 record has mean ratio `1.131254191189407`.
