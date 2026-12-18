@@ -1,7 +1,6 @@
 """Fig. 4: gradient variance against qubit count N + D.
 
     python figures/plot_fig4.py                       # the paper's panels
-    python figures/plot_fig4.py --estimator-labels    # y-axis labels that name the two estimators
     python figures/plot_fig4.py --records results     # from your own full runs
 
 Panel (a) reads trainability.json (run_trainability.py): the variance across 200
@@ -12,9 +11,9 @@ curve. Panel (b) reads transfer.json (run_transfer.py): the variance across
 mini-batches of the balanced-BCE gradient at the initial weights, mean over the
 quantum groups weighted by their parameter counts, under four initialisations.
 Points are seed means with +/- one population SD; the lines are the power-law
-fits of experiments/fit_trainability.py (none for chained transfer). The paper's
-records are in paper_results/figures/fig4/. Writes fig4.pdf and fig4.png
-(fig4_estimator_labels.* with --estimator-labels).
+fits of experiments/fit_trainability.py (none for chained transfer). Each y-axis
+label names the estimator of its panel. The paper's records are in
+paper_results/figures/fig4/. Writes fig4.pdf and fig4.png.
 """
 import sys
 
@@ -28,9 +27,8 @@ import fit_trainability as fit  # noqa: E402
 FAMILIES = (((6, 3), BLUE, "o"), ((8, 4), GREEN, "s"), ((10, 5), ORANGE, "^"))
 REGIMES = (("random", "Random init", RED, "s", 0), ("identity", r"Identity ($\theta=0$)", ORANGE, "^", 0),
            ("transfer", "Transfer from TSP-5", GREEN, "v", 1))
-LABELS = {False: (r"Gradient variance $\mathrm{Var}_\theta[\partial_\theta\mathcal{L}]$",) * 2,
-          True: ("Variance over 200 initialisations\nof the mean-logit gradient",
-                 "Variance over 32 mini-batches\nof the BCE gradient")}
+LABELS = ("Variance over 200 initialisations\nof the mean edge-logit gradient",
+          "Variance over 32 mini-batches\nof the balanced-BCE gradient")
 
 
 def panel_a(ax, trainability):
@@ -63,21 +61,18 @@ def panel_b(ax, transfer):
 
 
 def main():
-    ap = parser(__doc__, SHIPPED / "fig4")
-    ap.add_argument("--estimator-labels", action="store_true",
-                    help="label each y-axis with its own estimator")
-    args = ap.parse_args()
+    args = parser(__doc__, SHIPPED / "fig4").parse_args()
     fig, axes = plt.subplots(1, 2, figsize=(7.6, 3.0), gridspec_kw={"wspace": 0.35})
     panel_a(axes[0], fit.load("trainability", args.records))
     panel_b(axes[1], fit.load("transfer", args.records))
-    for ax, tag, label in zip(axes, "ab", LABELS[args.estimator_labels]):
+    for ax, tag, label in zip(axes, "ab", LABELS):
         ax.set_title(f"({tag})", loc="left", fontweight="bold")
         ax.set_xlabel("Number of qubits $N+D$")
         ax.set_ylabel(label)
         ax.set_xlim(10, 60)
         ax.set_xticks([11, 16, 20, 30, 40, 50, 56])
         ax.legend(loc="lower left", frameon=False, labelspacing=0.35)
-    save(fig, args.out, "fig4_estimator_labels" if args.estimator_labels else "fig4")
+    save(fig, args.out, "fig4")
 
 
 if __name__ == "__main__":
