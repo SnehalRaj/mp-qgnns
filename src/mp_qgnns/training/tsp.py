@@ -6,6 +6,11 @@ validation after every epoch, early stopping, and the best validation state
 restored at the end. Batches come from torch DataLoaders seeded by the global RNG,
 so a seed fixes the shuffling as in the producer. ``fit`` is the variant behind
 Fig. 3 and Fig. 4b: it does not reseed and records a learning curve.
+
+``train`` and ``fit`` return the number of epochs run and the reason the run
+ended (``training.runs``): early stop, epoch budget, time limit (``time_limit_s``,
+checked at the end of each epoch) or manual stop (Ctrl-C after at least one
+epoch; the best state is restored and returned).
 """
 from __future__ import annotations
 
@@ -15,6 +20,8 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader, TensorDataset
+
+from .runs import EARLY_STOP, EPOCH_BUDGET, MANUAL_STOP, TIME_LIMIT
 
 
 def balanced_bce(logits: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
@@ -85,11 +92,13 @@ def mean_bce(model, loader, device="cpu") -> float:
 
 
 def train(model, train_set, val_set, cfg: dict, protocol: dict, seed: int, *,
-          device="cpu", checkpoint=None, log=print) -> dict:
+          device="cpu", checkpoint=None, log=print, time_limit_s: float | None = None) -> dict:
     """Train with early stopping on the validation BCE; restores the best state.
 
     ``train_set`` and ``val_set`` are (coords, heatmaps). If ``checkpoint`` is a
-    path, the best state is written there on every improvement.
+    path, the best state is written there on every improvement. ``best_epoch`` in
+    the result counts from 1, as in the research code's benchmark records; the
+    log and the checkpoint count from 0.
     """
     epochs, patience = cfg["epochs"], protocol["patience"]
     cuda = torch.device(device).type == "cuda"
@@ -101,63 +110,87 @@ def train(model, train_set, val_set, cfg: dict, protocol: dict, seed: int, *,
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs, eta_min=protocol["eta_min"])
 
     best_val, best_state, best_epoch, no_improve, history = float("inf"), None, 0, 0, []
-    start = time.time()
-    for epoch in range(epochs):
-        train_bce = train_epoch(model, train_loader, opt, protocol["grad_clip"], device)
-        sched.step()
-        val = mean_bce(model, val_loader, device)
-        history.append({"epoch": epoch, "train_bce": train_bce, "val_bce": val})
-        if val < best_val:
-            best_val, best_epoch, no_improve = val, epoch, 0
-            best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
-            if checkpoint is not None:
-                torch.save({"state_dict": best_state, "epoch": best_epoch, "val_bce": best_val,
-                            "seed": seed}, checkpoint)
-        else:
-            no_improve += 1
-        log(f"  epoch {epoch:4d}  train {history[-1]['train_bce']:.4f}  val {val:.4f}  "
-            f"best {best_val:.4f}@{best_epoch}  {(time.time() - start) / (epoch + 1):.1f} s/epoch")
-        if no_improve >= patience:
-            break
+    start, end_reason = time.time(), EPOCH_BUDGET
+    try:
+        for epoch in range(epochs):
+            train_bce = train_epoch(model, train_loader, opt, protocol["grad_clip"], device)
+            sched.step()
+            val = mean_bce(model, val_loader, device)
+            history.append({"epoch": epoch, "train_bce": train_bce, "val_bce": val})
+            if val < best_val:
+                best_val, best_epoch, no_improve = val, epoch, 0
+                best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+                if checkpoint is not None:
+                    torch.save({"state_dict": best_state, "epoch": best_epoch, "val_bce": best_val,
+                                "seed": seed}, checkpoint)
+            else:
+                no_improve += 1
+            log(f"  epoch {epoch:4d}  train {history[-1]['train_bce']:.4f}  val {val:.4f}  "
+                f"best {best_val:.4f}@{best_epoch}  {(time.time() - start) / (epoch + 1):.1f} s/epoch")
+            if no_improve >= patience:
+                end_reason = EARLY_STOP
+                break
+            if time_limit_s is not None and epoch < epochs - 1 and time.time() - start >= time_limit_s:
+                end_reason = TIME_LIMIT
+                break
+    except KeyboardInterrupt:
+        if best_state is None:
+            raise
+        end_reason = MANUAL_STOP
+        log(f"  stopped by the user after {len(history)} epochs; best state restored")
     model.load_state_dict(best_state)
-    return {"val_bce": best_val, "best_epoch": epoch + 1 - no_improve,
-            "epochs_run": epoch + 1, "history": history}
+    return {"val_bce": best_val, "best_epoch": best_epoch + 1, "epochs_run": len(history),
+            "end_reason": end_reason, "history": history}
 
 
 def fit(model, train_set, val_set, cfg: dict, *, patience: int | None = None,
-        record_every: int = 1, log=None) -> dict:
+        record_every: int = 1, log=None, time_limit_s: float | None = None) -> dict:
     """Adam with cosine annealing over ``cfg["epochs"]``, the best validation state restored.
 
     The caller seeds: model initialisation and shuffling follow the global RNG
     from there on. ``patience=None`` trains every epoch. The curve keeps every
     ``record_every``-th epoch, the last one and the one that stops the run.
+    ``best_epoch`` counts from 0.
     """
     epochs = cfg["epochs"]
     train_loader = make_loader(*train_set, cfg["batch_size"], shuffle=True)
     val_loader = make_loader(*val_set, cfg["val_batch_size"], shuffle=False)
     opt = torch.optim.Adam(model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"])
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=epochs, eta_min=cfg["eta_min"])
-    best_val, best_state, no_improve, curve = float("inf"), None, 0, []
-    for epoch in range(epochs):
-        train_bce = train_epoch(model, train_loader, opt, cfg["grad_clip"])
-        sched.step()
-        val = mean_bce(model, val_loader)
-        if val < best_val:
-            best_val, no_improve = val, 0
-            best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
-        else:
-            no_improve += 1
-        stop = patience is not None and no_improve >= patience
-        if epoch % record_every == 0 or epoch == epochs - 1 or stop:
-            curve.append({"epoch": epoch, "train_bce": train_bce, "val_bce": val,
-                          "best_val_bce": best_val})
-        if log is not None:
-            log(f"  epoch {epoch:4d}  train {train_bce:.4f}  val {val:.4f}  best {best_val:.4f}")
-        if stop:
-            break
+    best_val, best_state, best_epoch, no_improve, curve = float("inf"), None, 0, 0, []
+    start, end_reason, done = time.time(), EPOCH_BUDGET, 0
+    try:
+        for epoch in range(epochs):
+            train_bce = train_epoch(model, train_loader, opt, cfg["grad_clip"])
+            sched.step()
+            val = mean_bce(model, val_loader)
+            if val < best_val:
+                best_val, best_epoch, no_improve = val, epoch, 0
+                best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
+            else:
+                no_improve += 1
+            done = epoch + 1
+            stop = patience is not None and no_improve >= patience
+            timed_out = (time_limit_s is not None and epoch < epochs - 1
+                         and time.time() - start >= time_limit_s)
+            if epoch % record_every == 0 or epoch == epochs - 1 or stop or timed_out:
+                curve.append({"epoch": epoch, "train_bce": train_bce, "val_bce": val,
+                              "best_val_bce": best_val})
+            if log is not None:
+                log(f"  epoch {epoch:4d}  train {train_bce:.4f}  val {val:.4f}  best {best_val:.4f}")
+            if stop:
+                end_reason = EARLY_STOP
+                break
+            if timed_out:
+                end_reason = TIME_LIMIT
+                break
+    except KeyboardInterrupt:
+        if best_state is None:
+            raise
+        end_reason = MANUAL_STOP
     model.load_state_dict(best_state)
-    return {"best_val_bce": best_val, "best_epoch": epoch - no_improve, "epochs_run": epoch + 1,
-            "curve": curve, "best_state": best_state}
+    return {"best_val_bce": best_val, "best_epoch": best_epoch, "epochs_run": done,
+            "end_reason": end_reason, "curve": curve, "best_state": best_state}
 
 
 def tour_ratios(model, coords, lengths, beam_width: int, batch_size: int = 128,
@@ -212,5 +245,6 @@ def fit_and_test(build, train_set, val_set, test_set, cfg: dict, seed: int, *,
     test_bce = mean_bce(model, test_loader)
     r = tour_ratios(model, test_set[0], test_set[2], cfg["beam_width"], cfg["test_batch_size"])
     return {"model": model, "val_bce": res["best_val_bce"], "best_epoch": res["best_epoch"],
-            "epochs_run": res["epochs_run"], "test_bce": test_bce, "tour_mean": float(r.mean()),
+            "epochs_run": res["epochs_run"], "end_reason": res["end_reason"],
+            "test_bce": test_bce, "tour_mean": float(r.mean()),
             "tour_std": float(r.std()), "curve": res["curve"]}

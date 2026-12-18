@@ -17,6 +17,7 @@ import torch.nn as nn
 
 from ..data_io.cfi import relabel, relabelled_dataset
 from ..models.classical import build_baseline
+from .runs import EARLY_STOP, EPOCH_BUDGET
 
 
 class FisherReadout(nn.Module):
@@ -157,11 +158,13 @@ def _split(adj0, adj1, n_relabel, seed):
 
 
 def _train_end_to_end(model, tr, va, te, *, epochs, lr, patience, batch_size):
+    """Test accuracy at the best validation state, the epochs run and the end reason."""
     opt = torch.optim.Adam(model.parameters(), lr=lr)
     loss_fn = nn.BCEWithLogitsLoss()
     (Xtr, ytr), (Xva, yva), (Xte, yte) = tr, va, te
-    best_va, best, stale = -1.0, None, 0
+    best_va, best, stale, done, end_reason = -1.0, None, 0, 0, EPOCH_BUDGET
     for _ in range(epochs):
+        done += 1
         model.train()
         idx = torch.randperm(len(Xtr))
         for b in range(0, len(Xtr), batch_size):
@@ -177,10 +180,11 @@ def _train_end_to_end(model, tr, va, te, *, epochs, lr, patience, batch_size):
         else:
             stale += 1
             if stale >= patience:
+                end_reason = EARLY_STOP
                 break
     model.load_state_dict(best)
     with torch.no_grad():
-        return ((model(Xte) > 0).double() == yte).double().mean().item()
+        return ((model(Xte) > 0).double() == yte).double().mean().item(), done, end_reason
 
 
 def evaluate_baseline(name: str, cfg: dict, adj0, adj1, *, seeds=(0, 1, 2, 3, 4),
@@ -189,14 +193,15 @@ def evaluate_baseline(name: str, cfg: dict, adj0, adj1, *, seeds=(0, 1, 2, 3, 4)
 
     Adam on all weights, BCE, early stopping on validation accuracy.
     """
-    accs, n_params = [], None
+    accs, epochs_run, end_reasons, n_params = [], [], [], None
     for s in seeds:
         tr, va, te = _split(adj0, adj1, n_relabel, s)
         model = build_baseline(name, **cfg)
         n_params = sum(p.numel() for p in model.parameters())
-        accs.append(_train_end_to_end(model, tr, va, te, epochs=epochs, lr=lr,
-                                      patience=patience, batch_size=batch_size))
+        acc, done, end = _train_end_to_end(model, tr, va, te, epochs=epochs, lr=lr,
+                                           patience=patience, batch_size=batch_size)
+        accs.append(acc); epochs_run.append(done); end_reasons.append(end)
     accs = np.array(accs)
     return {"model": name, "cfg": cfg, "n_params": n_params,
             "test_acc_mean": float(accs.mean()), "test_acc_std": float(accs.std()),
-            "per_seed_acc": accs.tolist()}
+            "per_seed_acc": accs.tolist(), "epochs_run": epochs_run, "end_reason": end_reasons}
