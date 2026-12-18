@@ -24,6 +24,72 @@ jobs:
           pip install -e . --no-deps
       - name: Test
         run: python -m pytest -q
+      - name: Check the table records
+        run: python experiments/summarise_records.py --check
+
+  locked:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python-version: "3.11"
+            lock: requirements-lock-py311.txt
+          - python-version: "3.12"
+            lock: requirements-lock-py312.txt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install the locked environment
+        run: |
+          pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r ${{ matrix.lock }}
+          pip install -e . --no-deps
+          pip check
+      - name: Test
+        run: for f in tests/test_*.py; do python -m pytest "$f" -q || exit 1; done
+
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install the locked environment and elkai
+        run: |
+          pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-lock-py312.txt
+          pip install -e . --no-deps
+          pip install elkai==2.0.1
+      - name: Coordinates of every paper split
+        run: python experiments/check_tsp_splits.py --coordinates-only --n-cities 5 10 20 30 50 --splits test val
+      - name: Split files and exact reference lengths at N = 5 and 10
+        run: python experiments/check_tsp_splits.py --n-cities 5 10 --splits test val
+      - name: The test that needs elkai
+        run: python -m pytest tests/test_tsp_splits.py -q
+
+  paper-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install the pinned environment
+        run: |
+          pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt
+          pip install -e . --no-deps
+      - name: Download the BREC pairs (pinned commit, SHA-256 checked)
+        run: python -c "from mp_qgnns.data_io.downloads import fetch; fetch('brec_nonGNN.npy', 'data/brec')"
+      - name: Rerun the laptop checks against the paper
+        run: python experiments/check_paper.py --brec-file data/brec/brec_nonGNN.npy
 
   latest:
     runs-on: ubuntu-latest
