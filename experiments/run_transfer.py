@@ -4,6 +4,7 @@
     python experiments/run_transfer.py --quick               # N = 5, 6, three-epoch training
     python experiments/run_transfer.py --seeds 42 --ns 5 6   # the record's first two points
     python experiments/run_transfer.py                       # seeds 42, 43 at every N of the record
+    python experiments/run_transfer.py --paper               # the paper's run: 42 at every N, 43 to N = 25
 
 For each seed a TSP-5 model is trained first (the source: up to 300 epochs,
 patience 50, on 5,000 instances). Then at each N, 1,000 gradient instances
@@ -31,10 +32,15 @@ failed fit, and the two recorded seeds differ by up to 3.9e6 times at the
 same N. The figures draw it without a fit. The other three arms do not
 depend on the chain.
 
-Writes results/transfer.json after every N, one list of entries per seed with
-the producer's keys (curve_a_random, curve_b_from5, curve_c_chain,
-curve_d_identity), and the source and chain weights to results/checkpoints/.
---resume continues from them.
+Writes results/transfer.json (--paper: transfer_paper.json) after every N, one
+list of entries per seed with the producer's keys (curve_a_random,
+curve_b_from5, curve_c_chain, curve_d_identity), and the source and chain
+weights to results/checkpoints/. --resume continues from them. A run of other
+seeds or N, or a run while that record exists, writes
+results/transfer-<UTC time>.json instead, unless it resumes or has --overwrite.
+Each source and chain fit records its epochs and why it ended. At the end the
+script prints the quantum variance of Fig. 4(b) next to the paper's record for
+the same seed and N.
 """
 import argparse
 import json
@@ -50,9 +56,53 @@ from mp_qgnns.configs import TRANSFER_PROTOCOL, TSP_CONFIGS
 from mp_qgnns.data_io.tsp import load_split
 from mp_qgnns.models.tsp import build_tsp_model
 from mp_qgnns.trainability import a_gates, batch_variance, transfer_weights
+from mp_qgnns.training.runs import MANUAL_STOP, record_name, set_deterministic
 from mp_qgnns.training.tsp import fit
+from summarise_records import load_record, print_comparison
 
 REGIMES = ("curve_a_random", "curve_b_from5", "curve_c_chain", "curve_d_identity")
+QUANTUM_GROUPS = ("trainable_layers", "pyramid_a", "pyramid_b", "pyramid_c")
+TOLERANCE = """expected agreement with the paper (Supplementary Note 6, Fig. 4b):
+  The check compares the quantum variance (the Fig. 4b metric) per seed and N.
+  random, identity: no training is involved; with the paper's TSP splits a CPU
+    run gives the record up to a relative difference of 1e-3.
+  from5: depends on the trained TSP-5 source, so it changes with the hardware
+    and library versions; the script prints the difference without a verdict.
+  chain: does not reproduce (see above); no verdict."""
+RELATIVE = {"curve_a_random": 1e-3, "curve_d_identity": 1e-3}
+
+
+def quantum_variance(stats):
+    """The Fig. 4(b) metric: var_mean of the quantum groups, weighted by their parameter counts."""
+    groups = [stats[g] for g in QUANTUM_GROUPS if stats.get(g, {}).get("n_params")]
+    total = sum(g["n_params"] for g in groups)
+    return sum(g["var_mean"] * g["n_params"] for g in groups) / total
+
+
+def paper_plan(ns):
+    """The paper's run: seed 42 at every N, seed 43 at N <= 25."""
+    return {42: list(ns), 43: [n for n in ns if n <= 25]}
+
+
+def compare(results, regimes=REGIMES):
+    record = load_record("supp_note_06_transfer")
+    rows = {r["key"]["N"]: r["cells"] for r in record["rows"]}
+    out = []
+    for seed, entries in results.items():
+        for e in entries:
+            for regime in regimes:
+                cell = rows.get(e["N"], {}).get(f"{regime} quantum", {})
+                paper = cell.get("per_seed", {}).get(seed)
+                if paper is None:
+                    continue
+                rel = RELATIVE.get(regime)
+                out.append({"label": f"seed {seed}, N = {e['N']}, {regime.split('_')[2]}",
+                            "paper": {"value": paper}, "ours": quantum_variance(e[regime]),
+                            "tol": None if rel is None else rel * paper})
+    if out:
+        return print_comparison("Fig. 4(b) quantum gradient variance, per seed", out,
+                                "relative difference 1e-3 for random and identity; none for from5 and chain")
+    return None
 
 
 def build(n, init_std=None):
@@ -92,7 +142,8 @@ def train_at(model, n, epochs, proto):
     return fit(model, train, val, {**proto, "epochs": epochs}, patience=proto["patience"])
 
 
-def run_seed(seed, ns, proto, entries, prefix, record):
+def run_seed(seed, ns, proto, entries, prefix, record, sources):
+    """Run one seed over ns; return False if a fit ended by a manual stop."""
     src = proto["source_n"]
     ckpt = RESULTS / "checkpoints"
     ckpt.mkdir(parents=True, exist_ok=True)
@@ -104,10 +155,15 @@ def run_seed(seed, ns, proto, entries, prefix, record):
         np.random.seed(seed)
         t0 = time.time()
         res = train_at(build(src), src, proto["source_epochs"], proto)
+        print(f"seed {seed}: source TSP-{src} val BCE {res['best_val_bce']:.4f} after "
+              f"{res['epochs_run']} epochs ({res['end_reason']}), {time.time() - t0:.0f} s")
+        if res["end_reason"] == MANUAL_STOP:
+            return False
         source = res["best_state"]
         torch.save(source, source_path)
-        print(f"seed {seed}: source TSP-{src} val BCE {res['best_val_bce']:.4f} after "
-              f"{res['epochs_run']} epochs, {time.time() - t0:.0f} s")
+        sources[str(seed)] = {"val_bce": res["best_val_bce"], "epochs_run": res["epochs_run"],
+                              "best_epoch": res["best_epoch"], "end_reason": res["end_reason"]}
+        record()
 
     chain, chain_n = source, src
     done = {e["N"] for e in entries}
@@ -148,7 +204,7 @@ def run_seed(seed, ns, proto, entries, prefix, record):
         stats["curve_d_identity"] = batch_variance(build(n, proto["identity_init_std"]),
                                                    *grad_data, **var)
 
-        chain_bce = chain_curve = None
+        chain_bce = chain_curve = chain_end = None
         if i < len(ns) - 1:
             torch.manual_seed(seed)
             model = build(n)
@@ -157,9 +213,14 @@ def run_seed(seed, ns, proto, entries, prefix, record):
             else:
                 transfer_weights(chain, model, chain_n)
             res = train_at(model, n, proto["chain_epochs"], proto)
+            if res["end_reason"] == MANUAL_STOP:
+                print(f"seed {seed} N={n}: chain training stopped by hand; N = {n} is not recorded")
+                return False
             chain, chain_n = res["best_state"], n
             torch.save(chain, chain_path)
             chain_bce, chain_curve = res["best_val_bce"], res["curve"]
+            chain_end = {"epochs_run": res["epochs_run"], "best_epoch": res["best_epoch"],
+                         "end_reason": res["end_reason"]}
 
         model = build(n)
         entries.append({
@@ -168,37 +229,63 @@ def run_seed(seed, ns, proto, entries, prefix, record):
             "n_quantum_params": sum(p.numel() for name, p in model.named_parameters()
                                     if "trainable_layers" in name or "final_pyramid" in name),
             **stats, "chain_info": chain_info, "chain_train_bce": chain_bce,
-            "chain_history": chain_curve, "elapsed_s": round(time.time() - t0, 1)})
+            "chain_history": chain_curve, "chain_end": chain_end,
+            "elapsed_s": round(time.time() - t0, 1)})
         print(f"seed {seed} N={n:<3} " + "  ".join(
             f"{key.split('_')[2]} {stats[key]['_global']['var_mean']:.3e}" for key in REGIMES)
             + (f"  chain val BCE {chain_bce:.3f}" if chain_bce is not None else "")
             + f"  {entries[-1]['elapsed_s']:.0f} s")
         record()
+    return True
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], epilog=TOLERANCE,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--seeds", type=int, nargs="+", default=list(TRANSFER_PROTOCOL["seeds"]))
     ap.add_argument("--ns", type=int, nargs="+", default=list(TRANSFER_PROTOCOL["ns"]))
+    ap.add_argument("--paper", action="store_true",
+                    help="the paper's run: seed 42 at every N, seed 43 at N <= 25 (overrides --seeds, --ns)")
     ap.add_argument("--quick", action="store_true", help="seed 42, N = 5, 6, three epochs of training")
     ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--overwrite", action="store_true", help="replace an existing record of the same name")
+    ap.add_argument("--deterministic", action="store_true",
+                    help="deterministic torch kernels, no TF32, one CPU thread")
     args = ap.parse_args()
 
     started = time.time()
+    determinism = set_deterministic() if args.deterministic else None
     proto, name = dict(TRANSFER_PROTOCOL), "transfer"
+    full = {s: sorted(TRANSFER_PROTOCOL["ns"]) for s in TRANSFER_PROTOCOL["seeds"]}
     if args.quick:
         proto.update(source_epochs=3, chain_epochs=3)
-        args.seeds, args.ns, name = [42], [5, 6], "transfer_quick"
-    ns = sorted(args.ns)
+        plan, name = {42: [5, 6]}, "transfer_quick"
+    elif args.paper:
+        plan, name = paper_plan(sorted(TRANSFER_PROTOCOL["ns"])), "transfer_paper"
+        full = plan
+    else:
+        plan = {s: sorted(args.ns) for s in args.seeds}
+    name = record_name(RESULTS, name, partial=not args.quick and plan != full,
+                       resume=args.resume, overwrite=args.overwrite or args.quick)
     path = RESULTS / f"{name}.json"
-    results = json.loads(path.read_text())["results"] if args.resume and path.exists() else {}
+    old = json.loads(path.read_text()) if args.resume and path.exists() else {}
+    results, sources = old.get("results", {}), old.get("sources", {})
+    seed_ns = {str(s): ns for s, ns in plan.items()}
 
-    def record():
-        save(name, {"protocol": proto, "ns": ns, "results": results}, started)
+    def record(comparison=None):
+        payload = {"protocol": proto, "seed_ns": seed_ns, "determinism": determinism,
+                   "sources": sources, "results": results}
+        if comparison is not None:
+            payload["paper_comparison"] = comparison
+        save(name, payload, started)
 
-    for seed in args.seeds:
+    for seed, ns in plan.items():
         entries = results.setdefault(str(seed), [])
-        run_seed(seed, ns, proto, entries, name, record)
+        if not run_seed(seed, ns, proto, entries, name, record, sources):
+            print("stopped by hand; the record holds every N finished so far")
+            break
+    # A --quick run trains for three epochs, so only the untrained arms compare.
+    record(compare(results, tuple(RELATIVE) if args.quick else REGIMES))
 
 
 if __name__ == "__main__":
