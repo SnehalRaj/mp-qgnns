@@ -11,5 +11,7 @@ pytest==8.4.1
 # PennyLane imports these two at start-up. Pinned so that a fresh install stays importable.
 diastatic-malt==2.15.2
 gast==0.7.0
+# Only for figures/ (the figure scripts and their tests):
+matplotlib==3.11.2
 # Only for the real QM9 dataset (experiments/run_qm9.py --qm9-root):
 # torch-geometric==2.7.0
