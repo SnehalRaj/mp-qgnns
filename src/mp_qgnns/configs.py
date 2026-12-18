@@ -1,10 +1,26 @@
 """Configurations of the paper's TSP and QM9 runs.
 
 TSP_CONFIGS has one entry per number of cities, copied from the runs of the
-authors' research code: its default settings for N = 5, 10, the settings from its
-hyperparameter search for N = 20, 30, 50, and the batch sizes the cluster runs
-passed on the command line (256 at N = 30, 128 at N = 50). The ``paper`` entries
-are the reported tour ratio and parameter count.
+authors' research code (Supplementary Table 4). The settings come from:
+
+  N = 5   an earlier benchmark configuration. A two-trial Optuna search at N = 5
+          (results/hpo/tsp5_hpo_20260409_093652.json) was not used.
+  N = 10  the best trial of the 50-trial Optuna search of 31 March 2026
+          (results/hpo/tsp10_hpo_20260331_091721.json: 15 trials completed and
+          35 pruned, on 5,000 training instances), rounded: lr 0.00095, weight
+          decay 3.8e-5, init_std 0.12. That trial had batch size 16.
+  N = 20  trial 32 of a narrowed 50-trial Optuna search on 10,000 training
+          instances (results/hpo/tsp20_hpo_20260414_015248.json).
+  N = 30  the N = 20 settings (results/hpo/tsp30_gold.json).
+  N = 50  trial 0 of an Optuna search centred on the N = 20 settings. A cluster
+          outage stopped the search; trial 0 was retrained, reached a lower
+          validation BCE (0.2760) than the best trial of the search (0.2786), and
+          was kept (results/hpo/tsp50_gold.json).
+
+The searches ranked trials by validation BCE; the paths are in the authors'
+research repository. The benchmark runs used batch size 64 at N = 5, 10 and 20,
+and passed 256 at N = 30 and 128 at N = 50 on the command line. The ``paper``
+entries are the reported tour ratio and parameter count.
 
 Every TSP run shares TSP_PROTOCOL: Adam on all parameters with cosine annealing to
 eta_min over ``epochs``, gradient norm clipped to 1, early stopping on the
