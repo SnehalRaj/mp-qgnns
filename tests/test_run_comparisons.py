@@ -150,3 +150,22 @@ def test_transfer_comparison():
     assert len(out) == 4 * (13 + 10)
     assert all(row["verdict"] == ("within" if "random" in row["label"] or "identity" in row["label"] else "-")
                for row in out)
+
+
+def test_check_paper_reads_the_readme_readout_table():
+    check = script("check_paper")
+    table = check.readme_readout()
+    assert len(table) == 21 and all(len(v) == 5 for v in table.values())
+    assert table[(6, 3, 100)][0] == 0.6213
+
+
+def test_check_paper_verdicts(capsys):
+    check = script("check_paper")
+    check.ROWS.clear()
+    check.add("a", 1.0, 1.05, 0.1, "s")
+    check.add("b", 1.0, 1.2, 0.1, "s")
+    check.add("c", "ok", "ok", 0, "s")
+    check.add("d", 1.0, 3.0, None, "s")
+    check.add("e", 1.0, None, 0, "s")
+    assert [r[0] for r in check.ROWS] == ["PASS", "FAIL", "PASS", "INFO", "FAIL"]
+    check.ROWS.clear()
