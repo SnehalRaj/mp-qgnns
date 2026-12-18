@@ -27,12 +27,17 @@ from common import RESULTS, save
 from mp_qgnns.readout import OneRDM, amplitude_estimate, analytic_error, haar_states, zz_estimate
 from mp_qgnns.training.runs import record_name
 
+TOLERANCE = """expected agreement with the paper (Supplementary Fig. 5):
+  The states and shots come from seeded NumPy generators, so a run prints the
+  values of README.md to the last digit. The HF and shadow columns are formulas."""
+
 DK_PAIRS = [(6, 3), (8, 4), (10, 5)]
 SHOT_BUDGETS = [100, 300, 1000, 3000, 10000, 30000, 100000]
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], epilog=TOLERANCE,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--n-states", type=int, default=20)
     ap.add_argument("--seeds", nargs="+", type=int, default=[42, 43, 44])
     ap.add_argument("--quick", action="store_true", help="2 states, 3 shot budgets")

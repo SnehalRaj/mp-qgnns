@@ -25,6 +25,10 @@ from mp_qgnns import distinguishes
 from mp_qgnns.training.runs import record_name
 from summarise_records import load_record, print_comparison
 
+TOLERANCE = """expected agreement with the paper (Supplementary Table 2):
+  The set-j-WL test is exact and uses no random numbers, so every count must
+  agree exactly."""
+
 CATEGORIES = {"Basic": (0, 60), "Regular": (60, 160), "Extension": (160, 260), "CFI": (260, 360),
               "4-Vertex Condition": (360, 380), "Distance Regular": (380, 400)}
 
@@ -47,7 +51,8 @@ def compare(totals, separated):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], epilog=TOLERANCE,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--brec-file", required=True)
     ap.add_argument("--max-nodes", type=int, default=25, help="0 tests every pair")
     ap.add_argument("--max-j", type=int, default=3)

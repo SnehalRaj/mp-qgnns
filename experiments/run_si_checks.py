@@ -273,12 +273,20 @@ def ppgn_probe(tol=1e-10):
     return out
 
 
+TOLERANCE = """expected agreement with the Supplementary Information:
+  closed_walk, hodge, jacobian, dla and fwl are exact: the counts, ranks and
+  rounds must agree exactly (hodge: residual below 1e-12). haar is a Monte Carlo
+  estimate from 2e5 samples; expect it within about 1% of the formula. ppgn_probe
+  uses seeded random weights: 0 of 81 networks separate CFI(K3) and 54 of 81
+  separate C6 from two triangles."""
+
 CHECKS = {"closed_walk": closed_walk, "haar": haar, "hodge": hodge, "jacobian": jacobian, "dla": dla,
           "fwl": fwl, "ppgn_probe": ppgn_probe}
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], epilog=TOLERANCE,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--only", nargs="+", choices=list(CHECKS), default=list(CHECKS))
     ap.add_argument("--overwrite", action="store_true", help="replace an existing results/si_checks.json")
     args = ap.parse_args()
