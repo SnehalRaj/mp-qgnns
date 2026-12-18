@@ -1,0 +1,136 @@
+{
+ "id": "supp_table_14_gate_counts",
+ "location": "Supplementary Table 14",
+ "label": "tab:resource_blocks",
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "1165-1183"
+ },
+ "title": "Per-block Givens count of the trained TSP circuits at (D, k, j) = (6, 3, 1)",
+ "ddof": null,
+ "statistic": "deterministic counts",
+ "rows": [
+  {
+   "label": "Node register (prepare, reload)",
+   "per_layer": "N-1",
+   "cells": {
+    "N = 20, L = 1": {
+     "paper": "19",
+     "value": 19,
+     "source": "S1"
+    },
+    "N = 50, L = 2": {
+     "paper": "98",
+     "value": 98,
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "Hierarchical loader V (controlled)",
+   "per_layer": "19N",
+   "cells": {
+    "N = 20, L = 1": {
+     "paper": "380",
+     "value": 380,
+     "source": "S1"
+    },
+    "N = 50, L = 2": {
+     "paper": "1,900",
+     "value": 1900,
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "Equivariant adjacency A",
+   "per_layer": "binom(N,2)",
+   "cells": {
+    "N = 20, L = 1": {
+     "paper": "190",
+     "value": 190,
+     "source": "S1"
+    },
+    "N = 50, L = 2": {
+     "paper": "2,450",
+     "value": 2450,
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "Trainable evolution W (4 pyramids)",
+   "per_layer": "60",
+   "cells": {
+    "N = 20, L = 1": {
+     "paper": "60",
+     "value": 60,
+     "source": "S1"
+    },
+    "N = 50, L = 2": {
+     "paper": "120",
+     "value": 120,
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "Joint mixing M (once)",
+   "per_layer": "---",
+   "cells": {
+    "N = 20, L = 1": {
+     "paper": "325",
+     "value": 325,
+     "source": "S1"
+    },
+    "N = 50, L = 2": {
+     "paper": "1,540",
+     "value": 1540,
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "Total per forward pass",
+   "per_layer": "---",
+   "cells": {
+    "N = 20, L = 1": {
+     "paper": "974",
+     "value": 974,
+     "source": "S1"
+    },
+    "N = 50, L = 2": {
+     "paper": "6,108",
+     "value": 6108,
+     "source": "S1"
+    }
+   }
+  }
+ ],
+ "text_values": [
+  {
+   "location": "SI line 1185",
+   "paper": "~2,700 and ~16,000",
+   "what": "CNOT estimates ('about')",
+   "values": [
+    2708,
+    16016
+   ]
+  }
+ ],
+ "sources": {
+  "S1": {
+   "repository": "mp-qgnns (this code), the authors' working copy",
+   "path": "results/gate_counts.json",
+   "commit": null,
+   "produced_by_commit": "ffae9ef-dirty",
+   "command": "count_gates.py",
+   "sha256": "77286eccc3e6adcb0dda15ae999a668db5f35ef8f1a7e50c01788a80b3f23cf1",
+   "storage": "result record on disk (results/ is gitignored)"
+  }
+ },
+ "script": "python experiments/count_gates.py",
+ "notes": [],
+ "gaps": []
+}

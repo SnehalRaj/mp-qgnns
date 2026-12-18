@@ -1,0 +1,151 @@
+{
+ "id": "supp_note_04_qm9_subset",
+ "location": "Supplementary Note 4 text",
+ "label": null,
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "583"
+ },
+ "title": "QM9 five-seed subset (3,000 molecules, 100 epochs)",
+ "ddof": 1,
+ "statistic": "mean ± SD over 5 seeds, divisor n - 1 (SI Note 4)",
+ "rows": [
+  {
+   "label": "j = 1",
+   "cells": {
+    "Test MAE (eV)": {
+     "paper": "0.611 ± 0.025",
+     "per_seed": {
+      "42": 0.63529,
+      "43": 0.61822,
+      "44": 0.58753,
+      "45": 0.63234,
+      "46": 0.58189
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "params": 7039,
+    "val_mae_eV": {
+     "42": 0.59786,
+     "43": 0.67605,
+     "44": 0.62128,
+     "45": 0.64505,
+     "46": 0.63395
+    },
+    "best_epoch": {
+     "42": 61,
+     "43": 43,
+     "44": 22,
+     "45": 74,
+     "46": 86
+    },
+    "train_seconds": {
+     "42": 26.9,
+     "43": 23.9,
+     "44": 24.6,
+     "45": 26.0,
+     "46": 25.7
+    }
+   }
+  },
+  {
+   "label": "j = 2",
+   "cells": {
+    "Test MAE (eV)": {
+     "paper": "0.469 ± 0.030",
+     "per_seed": {
+      "42": 0.47463,
+      "43": 0.42084,
+      "44": 0.46082,
+      "45": 0.48771,
+      "46": 0.49915
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "params": 7135,
+    "val_mae_eV": {
+     "42": 0.45816,
+     "43": 0.48914,
+     "44": 0.46095,
+     "45": 0.48129,
+     "46": 0.48478
+    },
+    "best_epoch": {
+     "42": 84,
+     "43": 81,
+     "44": 94,
+     "45": 89,
+     "46": 84
+    },
+    "train_seconds": {
+     "42": 27.0,
+     "43": 26.9,
+     "44": 27.4,
+     "45": 27.6,
+     "46": 25.0
+    }
+   }
+  },
+  {
+   "label": "j = 3",
+   "cells": {
+    "Test MAE (eV)": {
+     "paper": "0.448 ± 0.031",
+     "per_seed": {
+      "42": 0.46518,
+      "43": 0.40569,
+      "44": 0.42396,
+      "45": 0.47554,
+      "46": 0.47073
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "params": 7231,
+    "val_mae_eV": {
+     "42": 0.44545,
+     "43": 0.47737,
+     "44": 0.412,
+     "45": 0.48433,
+     "46": 0.47167
+    },
+    "best_epoch": {
+     "42": 97,
+     "43": 92,
+     "44": 92,
+     "45": 85,
+     "46": 91
+    },
+    "train_seconds": {
+     "42": 32.9,
+     "43": 33.5,
+     "44": 33.4,
+     "45": 32.9,
+     "46": 32.9
+    }
+   }
+  }
+ ],
+ "text_values": [],
+ "sources": {
+  "S1": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/reproduction2026/data/qm9_clean_subset_repro.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "a4a85b2ccfb2bca849105fb9d62323377bc0a65e",
+   "sha256": "14c4942e347cdfb289d3551bdd80c11aa4dc18922adb6a2ba53a6799fbe200cb",
+   "storage": "git"
+  }
+ },
+ "script": "python experiments/run_qm9.py --setting subset",
+ "notes": [
+  "The ordering j = 1 > j = 2 > j = 3 of the test MAE holds in each of the five seeds."
+ ],
+ "gaps": []
+}

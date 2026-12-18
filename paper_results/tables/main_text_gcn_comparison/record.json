@@ -1,0 +1,645 @@
+{
+ "id": "main_text_gcn_comparison",
+ "location": "Main text, TSP section",
+ "label": null,
+ "manuscript": {
+  "file": "nmi_main.tex (revised source, NMI review 2026-12)",
+  "sha256": "10d505a84a56aa21e0b15398fc40480cfefa28a435cf1da7cb28a06021ab1bc9",
+  "lines": "371"
+ },
+ "title": "A classical GCN against the QGNN at matched parameter counts on TSP-5",
+ "ddof": 1,
+ "statistic": "the paper prints no value; mean ± SD over 3 seeds, divisor n - 1, for reference",
+ "rows": [
+  {
+   "label": "GCN {'hidden_dim': 8, 'depth': 1}",
+   "key": {
+    "model": "GCN",
+    "config": "{'hidden_dim': 8, 'depth': 1}"
+   },
+   "cells": {
+    "Params": {
+     "paper": null,
+     "value": 305,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.21583172469474257,
+      "123": 0.2014242983854617,
+      "456": 0.19975653928689682
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.0046889781951904,
+      "123": 1.003708839416504,
+      "456": 1.0040110349655151
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "epochs": 200,
+    "lr": 0.01,
+    "val_bce": {
+     "42": 0.22087122227937456,
+     "123": 0.20120543702727273,
+     "456": 0.20299214857911307
+    }
+   }
+  },
+  {
+   "label": "GCN {'hidden_dim': 16, 'depth': 1}",
+   "key": {
+    "model": "GCN",
+    "config": "{'hidden_dim': 16, 'depth': 1}"
+   },
+   "cells": {
+    "Params": {
+     "paper": null,
+     "value": 993,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.16869095101143225,
+      "123": 0.15718635014546944,
+      "456": 0.1527770668649064
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.0027042627334595,
+      "123": 1.0024869441986084,
+      "456": 1.0025936365127563
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "epochs": 200,
+    "lr": 0.01,
+    "val_bce": {
+     "42": 0.16533723071454062,
+     "123": 0.1562366582571514,
+     "456": 0.15234502056051816
+    }
+   }
+  },
+  {
+   "label": "GCN {'hidden_dim': 24, 'depth': 2}",
+   "key": {
+    "model": "GCN",
+    "config": "{'hidden_dim': 24, 'depth': 2}"
+   },
+   "cells": {
+    "Params": {
+     "paper": null,
+     "value": 3433,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.10271410994564954,
+      "123": 0.10067637355182879,
+      "456": 0.09969530461695247
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.001328468322754,
+      "123": 1.0014153718948364,
+      "456": 1.0011804103851318
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "epochs": 300,
+    "lr": 0.005,
+    "val_bce": {
+     "42": 0.1007139455113146,
+     "123": 0.09670805561518858,
+     "456": 0.09701115227053089
+    }
+   }
+  },
+  {
+   "label": "GCN {'hidden_dim': 32, 'depth': 2}",
+   "key": {
+    "model": "GCN",
+    "config": "{'hidden_dim': 32, 'depth': 2}"
+   },
+   "cells": {
+    "Params": {
+     "paper": null,
+     "value": 5857,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.06976600939901872,
+      "123": 0.08615684505111684,
+      "456": 0.08339520994300088
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.000636100769043,
+      "123": 1.0008416175842285,
+      "456": 1.000850796699524
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "epochs": 300,
+    "lr": 0.005,
+    "val_bce": {
+     "42": 0.06954380053849447,
+     "123": 0.08482821531120747,
+     "456": 0.08219474743282984
+    }
+   }
+  },
+  {
+   "label": "GCN {'hidden_dim': 48, 'depth': 2}",
+   "key": {
+    "model": "GCN",
+    "config": "{'hidden_dim': 48, 'depth': 2}"
+   },
+   "cells": {
+    "Params": {
+     "paper": null,
+     "value": 12625,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.08959160361308069,
+      "123": 0.09106075615523912,
+      "456": 0.08750110981277764
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.0007904767990112,
+      "123": 1.0010340213775635,
+      "456": 1.0009108781814575
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "epochs": 300,
+    "lr": 0.005,
+    "val_bce": {
+     "42": 0.08539701466049467,
+     "123": 0.08677996621127167,
+     "456": 0.08653888064954016
+    }
+   }
+  },
+  {
+   "label": "GCN {'hidden_dim': 64, 'depth': 2}",
+   "key": {
+    "model": "GCN",
+    "config": "{'hidden_dim': 64, 'depth': 2}"
+   },
+   "cells": {
+    "Params": {
+     "paper": null,
+     "value": 21953,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.07175845499284352,
+      "123": 0.07274851638573808,
+      "456": 0.06883830603319235
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.000765323638916,
+      "123": 1.001096248626709,
+      "456": 1.000597357749939
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "epochs": 500,
+    "lr": 0.003,
+    "val_bce": {
+     "42": 0.06954340252374845,
+     "123": 0.07107068503659869,
+     "456": 0.06850935864661421
+    }
+   }
+  },
+  {
+   "label": "GCN {'hidden_dim': 64, 'depth': 3}",
+   "key": {
+    "model": "GCN",
+    "config": "{'hidden_dim': 64, 'depth': 3}"
+   },
+   "cells": {
+    "Params": {
+     "paper": null,
+     "value": 30721,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.054716800413906766,
+      "123": 0.056387729044206227,
+      "456": 0.05866353131366519
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.0003453493118286,
+      "123": 1.0005278587341309,
+      "456": 1.0004568099975586
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "epochs": 500,
+    "lr": 0.003,
+    "val_bce": {
+     "42": 0.052272083208201425,
+     "123": 0.05304952058941126,
+     "456": 0.05314336379339534
+    }
+   }
+  },
+  {
+   "label": "QGCN {'D': 6, 'k': 3, 'readout_hidden_dim': 32, 'num_layers': 1, 'num_pyramids_per_layer': 1}",
+   "key": {
+    "model": "QGCN",
+    "config": "{'D': 6, 'k': 3, 'readout_hidden_dim': 32, 'num_layers': 1, 'num_pyramids_per_layer': 1}"
+   },
+   "cells": {
+    "Params": {
+     "paper": null,
+     "value": 3020,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.1798919916581422,
+      "123": 0.2938198593858713,
+      "456": 0.18115004701926685
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.0034600496292114,
+      "123": 1.01274573802948,
+      "456": 1.0035817623138428
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "epochs": 300,
+    "lr": 0.005,
+    "val_bce": {
+     "42": 0.18225568509291087,
+     "123": 0.29334123030541437,
+     "456": 0.18387566979915376
+    }
+   }
+  },
+  {
+   "label": "QGCN {'D': 6, 'k': 3, 'readout_hidden_dim': 32, 'num_layers': 1, 'num_pyramids_per_layer': 2}",
+   "key": {
+    "model": "QGCN",
+    "config": "{'D': 6, 'k': 3, 'readout_hidden_dim': 32, 'num_layers': 1, 'num_pyramids_per_layer': 2}"
+   },
+   "cells": {
+    "Params": {
+     "paper": null,
+     "value": 3035,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.2923467135943544,
+      "123": 0.2594820717081856,
+      "456": 0.29576785100725134
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.0117908716201782,
+      "123": 1.0086013078689575,
+      "456": 1.012392520904541
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "epochs": 300,
+    "lr": 0.005,
+    "val_bce": {
+     "42": 0.29107283150392865,
+     "123": 0.26825713236180565,
+     "456": 0.29818414033405366
+    }
+   }
+  },
+  {
+   "label": "QGCN {'D': 6, 'k': 3, 'readout_hidden_dim': 32, 'num_layers': 1, 'num_pyramids_per_layer': 3}",
+   "key": {
+    "model": "QGCN",
+    "config": "{'D': 6, 'k': 3, 'readout_hidden_dim': 32, 'num_layers': 1, 'num_pyramids_per_layer': 3}"
+   },
+   "cells": {
+    "Params": {
+     "paper": null,
+     "value": 3050,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.2897963562902932,
+      "123": 0.27758284451100773,
+      "456": 0.2675862308032216
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.0113364458084106,
+      "123": 1.0099977254867554,
+      "456": 1.0099433660507202
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "epochs": 300,
+    "lr": 0.005,
+    "val_bce": {
+     "42": 0.29726322184479426,
+     "123": 0.27916596758933293,
+     "456": 0.2702742533551322
+    }
+   }
+  },
+  {
+   "label": "QGCN {'D': 6, 'k': 3, 'readout_hidden_dim': 32, 'num_layers': 2, 'num_pyramids_per_layer': 1}",
+   "key": {
+    "model": "QGCN",
+    "config": "{'D': 6, 'k': 3, 'readout_hidden_dim': 32, 'num_layers': 2, 'num_pyramids_per_layer': 1}"
+   },
+   "cells": {
+    "Params": {
+     "paper": null,
+     "value": 3095,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.18331552501589346,
+      "123": 0.18416009229212144,
+      "456": 0.18484986516328666
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.0033760070800781,
+      "123": 1.0035008192062378,
+      "456": 1.0036157369613647
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "epochs": 300,
+    "lr": 0.005,
+    "val_bce": {
+     "42": 0.18555086874772633,
+     "123": 0.18385764648990024,
+     "456": 0.185691524001341
+    }
+   }
+  },
+  {
+   "label": "QGCN {'D': 6, 'k': 3, 'readout_hidden_dim': 32, 'num_layers': 2, 'num_pyramids_per_layer': 2}",
+   "key": {
+    "model": "QGCN",
+    "config": "{'D': 6, 'k': 3, 'readout_hidden_dim': 32, 'num_layers': 2, 'num_pyramids_per_layer': 2}"
+   },
+   "cells": {
+    "Params": {
+     "paper": null,
+     "value": 3125,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.20403809705005285,
+      "123": 0.2086806179711613,
+      "456": 0.18384631063801032
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.0047516822814941,
+      "123": 1.0050451755523682,
+      "456": 1.0034185647964478
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "epochs": 300,
+    "lr": 0.005,
+    "val_bce": {
+     "42": 0.205962987646224,
+     "123": 0.21070090480267056,
+     "456": 0.18561303059733103
+    }
+   }
+  },
+  {
+   "label": "QGCN {'D': 6, 'k': 3, 'readout_hidden_dim': 32, 'num_layers': 2, 'num_pyramids_per_layer': 3}",
+   "key": {
+    "model": "QGCN",
+    "config": "{'D': 6, 'k': 3, 'readout_hidden_dim': 32, 'num_layers': 2, 'num_pyramids_per_layer': 3}"
+   },
+   "cells": {
+    "Params": {
+     "paper": null,
+     "value": 3155,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.17742691748439313,
+      "123": 0.17712311322887103,
+      "456": 0.2098278981713822
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.0030823945999146,
+      "123": 1.003339409828186,
+      "456": 1.0046745538711548
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "epochs": 300,
+    "lr": 0.005,
+    "val_bce": {
+     "42": 0.17980199248071702,
+     "123": 0.17722313035102116,
+     "456": 0.21153552735608722
+    }
+   }
+  },
+  {
+   "label": "QGCN {'D': 6, 'k': 3, 'readout_hidden_dim': 32, 'num_layers': 3, 'num_pyramids_per_layer': 1}",
+   "key": {
+    "model": "QGCN",
+    "config": "{'D': 6, 'k': 3, 'readout_hidden_dim': 32, 'num_layers': 3, 'num_pyramids_per_layer': 1}"
+   },
+   "cells": {
+    "Params": {
+     "paper": null,
+     "value": 3170,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.19409126236130253,
+      "123": 0.1868256126729825,
+      "456": 0.19537456969197947
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.0038714408874512,
+      "123": 1.003153920173645,
+      "456": 1.004079818725586
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "epochs": 300,
+    "lr": 0.005,
+    "val_bce": {
+     "42": 0.19666217397602778,
+     "123": 0.18952394962783845,
+     "456": 0.20219462920748998
+    }
+   }
+  },
+  {
+   "label": "QGCN {'D': 6, 'k': 3, 'readout_hidden_dim': 32, 'num_layers': 3, 'num_pyramids_per_layer': 2}",
+   "key": {
+    "model": "QGCN",
+    "config": "{'D': 6, 'k': 3, 'readout_hidden_dim': 32, 'num_layers': 3, 'num_pyramids_per_layer': 2}"
+   },
+   "cells": {
+    "Params": {
+     "paper": null,
+     "value": 3215,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.22435784854066257,
+      "123": 0.22042145258702409,
+      "456": 0.2268633601812128
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.0058386325836182,
+      "123": 1.0049232244491577,
+      "456": 1.0060878992080688
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "epochs": 300,
+    "lr": 0.005,
+    "val_bce": {
+     "42": 0.2255856695156249,
+     "123": 0.2195168856590513,
+     "456": 0.23298862032474033
+    }
+   }
+  }
+ ],
+ "text_values": [],
+ "sources": {
+  "S1": {
+   "repository": "authors' research repository (private)",
+   "path": "results/pareto_tsp5_20260411_222639.json",
+   "commit": null,
+   "sha256": "be2464518b91e9f697b0a7a1be2dbc9bb907047d197d3d62a381e7e8360991bf",
+   "storage": "working tree only, not under version control"
+  }
+ },
+ "script": "python experiments/run_pareto.py",
+ "notes": [
+  "The paper states: 'At matched parameter counts, a classical graph convolutional network reaches a lower binary cross-entropy.' It prints no value."
+ ],
+ "gaps": []
+}

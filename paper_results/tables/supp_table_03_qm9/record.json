@@ -1,0 +1,166 @@
+{
+ "id": "supp_table_03_qm9",
+ "location": "Supplementary Table 3",
+ "label": "tab:qm9_jsweep",
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "564-579"
+ },
+ "title": "QM9 HOMO-LUMO gap: test MAE and parameter counts, one seed (42), 300 epochs",
+ "ddof": null,
+ "statistic": "single runs, no spread",
+ "rows": [
+  {
+   "label": "QGNN, j = 1",
+   "key": {
+    "j": 1,
+    "seed": 42
+   },
+   "cells": {
+    "Params": {
+     "paper": "7,039",
+     "value": 7039,
+     "source": "S1"
+    },
+    "MAE (eV)": {
+     "paper": "0.460",
+     "value": 0.45998,
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "val_mae_eV": 0.46925,
+    "best_epoch": 299,
+    "train_seconds": 3034.2
+   }
+  },
+  {
+   "label": "QGNN, j = 2",
+   "key": {
+    "j": 2,
+    "seed": 42
+   },
+   "cells": {
+    "Params": {
+     "paper": "7,135",
+     "value": 7135,
+     "source": "S1"
+    },
+    "MAE (eV)": {
+     "paper": "0.282",
+     "value": 0.28238,
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "val_mae_eV": 0.28591,
+    "best_epoch": 297,
+    "train_seconds": 3155.6
+   }
+  },
+  {
+   "label": "QGNN, j = 3",
+   "key": {
+    "j": 3,
+    "seed": 42
+   },
+   "cells": {
+    "Params": {
+     "paper": "7,231",
+     "value": 7231,
+     "source": "S1"
+    },
+    "MAE (eV)": {
+     "paper": "0.236",
+     "value": 0.2356,
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "val_mae_eV": 0.24106,
+    "best_epoch": 288,
+    "train_seconds": 6757.5
+   }
+  },
+  {
+   "label": "Morris 1-GNN",
+   "key": {
+    "seed": 42
+   },
+   "cells": {
+    "Params": {
+     "paper": "849,569",
+     "value": 849569,
+     "source": "S2"
+    },
+    "MAE (eV)": {
+     "paper": "0.121",
+     "value": 0.12128806748521437,
+     "source": "S2"
+    }
+   },
+   "extra": {
+    "best_val_mae_eV": 0.11870791013452256,
+    "elapsed_s": 4945.4
+   }
+  }
+ ],
+ "text_values": [
+  {
+   "location": "SI line 581",
+   "paper": "1.9",
+   "what": "QGNN j = 3 MAE / Morris MAE",
+   "derived": "ratio",
+   "of": [
+    [
+     "QGNN, j = 3",
+     "MAE (eV)"
+    ],
+    [
+     "Morris 1-GNN",
+     "MAE (eV)"
+    ]
+   ]
+  },
+  {
+   "location": "SI line 581; main Fig. 2 legend",
+   "paper": "~120",
+   "what": "Morris parameters / QGNN j = 3 parameters ('about 120x')",
+   "derived": "ratio_approx",
+   "of": [
+    [
+     "Morris 1-GNN",
+     "Params"
+    ],
+    [
+     "QGNN, j = 3",
+     "Params"
+    ]
+   ]
+  }
+ ],
+ "sources": {
+  "S1": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/reproduction2026/data/qm9_clean_full130k_repro.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "c5cfa395bdc8a310573c20d75c8afa19cecc11a4",
+   "sha256": "a4259aca0c255c8ac692c2caa418b814fe2d670f2aea2bb509101dc109ca0dc2",
+   "storage": "git"
+  },
+  "S2": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/data/artifacts/morris_baselines/morris_1gnn_fullrepro_20260526_222833.json",
+   "commit": null,
+   "sha256": "5d4ab88230fb962cd634d06adf5d48feeec450f879e3be3d52852d48ae4445c9",
+   "storage": "working tree only, not under version control"
+  }
+ },
+ "script": "python experiments/run_qm9.py --setting full; python experiments/run_qm9_morris.py",
+ "notes": [
+  "The QGNN runs sample 130,000 of the 130,831 QM9 molecules with seed 0 (config n_subset of S1); the author ruled this minor on 2026-10-06.",
+  "S1 is job 91554 of the July 2026 rerun, curated from results/qm9_clean_jsweep/gap_full130k.json."
+ ],
+ "gaps": []
+}

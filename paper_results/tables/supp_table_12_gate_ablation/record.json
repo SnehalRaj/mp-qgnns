@@ -1,0 +1,185 @@
+{
+ "id": "supp_table_12_gate_ablation",
+ "location": "Supplementary Table 12",
+ "label": "tab:gate_ablation",
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "1093-1106"
+ },
+ "title": "Nearest-neighbour pyramid against Ehrlich connectivity on TSP-5",
+ "ddof": 0,
+ "statistic": "test BCE: mean ± SD over 5 seeds, divisor n (caption); tour ratio: seed mean",
+ "rows": [
+  {
+   "label": "Nearest-neighbour pyramid",
+   "cells": {
+    "dim g": {
+     "paper": "15",
+     "value": 15,
+     "source": "S_V"
+    },
+    "Var at init.": {
+     "paper": "9.9e-4",
+     "value": 0.000989633408607915,
+     "source": "S_V"
+    },
+    "Test BCE": {
+     "paper": "0.204 ± 0.007",
+     "per_seed": {
+      "42": 0.20684853987768292,
+      "123": 0.20270871184766293,
+      "456": 0.1948248166590929,
+      "789": 0.19995685806497931,
+      "1024": 0.2147950348444283
+     },
+     "source": "S_A"
+    },
+    "Tour ratio": {
+     "paper": "1.005",
+     "show": "mean",
+     "per_seed": {
+      "42": 1.0051976442337036,
+      "123": 1.0047354698181152,
+      "456": 1.0051326751708984,
+      "789": 1.0057481527328491,
+      "1024": 1.0058120489120483
+     },
+     "source": "S_A"
+    }
+   },
+   "extra": {
+    "total_params": 5813,
+    "final_epoch": {
+     "42": 167,
+     "123": 279,
+     "456": 300,
+     "789": 241,
+     "1024": 282
+    },
+    "val_bce": {
+     "42": 0.2106538469356204,
+     "123": 0.21406086285909018,
+     "456": 0.20580304094723292,
+     "789": 0.20459829909460886,
+     "1024": 0.20939022953075076
+    },
+    "variance_per_tensor": {
+     "trainable_layers.0.0.skew_params": 0.0009953720727935433,
+     "trainable_layers.0.1.skew_params": 0.0009882624726742506,
+     "trainable_layers.1.0.skew_params": 0.0009940830059349537,
+     "trainable_layers.1.1.skew_params": 0.0009808160830289125,
+     "final_pyramid.angles_a": 9.57506345002912e-05,
+     "final_pyramid.angles_b": 0.00012797182716894895,
+     "final_pyramid.angles_c": 8.126695320243016e-06
+    },
+    "variance_n_inits": 100
+   }
+  },
+  {
+   "label": "Ehrlich connectivity",
+   "cells": {
+    "dim g": {
+     "paper": "190",
+     "value": 190,
+     "source": "S_V"
+    },
+    "Var at init.": {
+     "paper": "1.9e-5",
+     "value": 1.8801544229063438e-05,
+     "source": "S_V"
+    },
+    "Test BCE": {
+     "paper": "0.235 ± 0.056",
+     "per_seed": {
+      "42": 0.19988428428769112,
+      "123": 0.20727405278012156,
+      "456": 0.3466509887948632,
+      "789": 0.205199817661196,
+      "1024": 0.21737662563100457
+     },
+     "source": "S_A"
+    },
+    "Tour ratio": {
+     "paper": "1.008",
+     "show": "mean",
+     "per_seed": {
+      "42": 1.004732370376587,
+      "123": 1.004508376121521,
+      "456": 1.0195791721343994,
+      "789": 1.005502462387085,
+      "1024": 1.0062345266342163
+     },
+     "source": "S_A"
+    }
+   },
+   "extra": {
+    "total_params": 5829,
+    "final_epoch": {
+     "42": 300,
+     "123": 300,
+     "456": 288,
+     "789": 300,
+     "1024": 300
+    },
+    "val_bce": {
+     "42": 0.21371048002962081,
+     "123": 0.21549862102856712,
+     "456": 0.3501502325137456,
+     "789": 0.21169581382520616,
+     "1024": 0.21102026294148157
+    },
+    "variance_per_tensor": {
+     "trainable_layers.0.0.angles": 1.5890251233940944e-05,
+     "trainable_layers.0.1.angles": 1.587257611390669e-05,
+     "trainable_layers.1.0.angles": 2.1485426259459928e-05,
+     "trainable_layers.1.1.angles": 2.1957923308946192e-05,
+     "final_pyramid.angles_a": 0.0001534355105832219,
+     "final_pyramid.angles_b": 0.000136745220515877,
+     "final_pyramid.angles_c": 6.438669061026303e-06
+    },
+    "variance_n_inits": 100
+   }
+  }
+ ],
+ "text_values": [
+  {
+   "location": "SI line 1109",
+   "paper": "52.6",
+   "what": "pyramid / Ehrlich variance ratio",
+   "derived": "ratio",
+   "of": [
+    [
+     "Nearest-neighbour pyramid",
+     "Var at init."
+    ],
+    [
+     "Ehrlich connectivity",
+     "Var at init."
+    ]
+   ]
+  }
+ ],
+ "sources": {
+  "S_V": {
+   "repository": "authors' research repository (private)",
+   "path": "results/trainability_scaling/20260331_165902/sweep3_layer_comparison.json",
+   "commit": null,
+   "sha256": "9124dca96144952a29eaef673a4019363fdde54e1ee72dfa32a0d5a903f2d199",
+   "storage": "working tree only, not under version control"
+  },
+  "S_A": {
+   "repository": "authors' research repository (private)",
+   "path": "results/ablation_20260312_192307.json",
+   "commit": null,
+   "sha256": "b0a8e017f02c26e1ab4050c6af71fdced467773b4846cf632e64c3351348e2a1",
+   "storage": "working tree only, not under version control"
+  }
+ },
+ "script": "python experiments/run_gate_ablation.py --variance; python experiments/run_gate_ablation.py",
+ "notes": [
+  "Var at init. is the mean, over the four trainable-layer tensors, of the per-tensor variance over 100 initialisations at N = 10 (S_V).",
+  "S_A also holds the 'identity' arm (5,698 trainable parameters), which the table does not print: test BCE per seed 0.4139, 0.4265, 0.4092, 0.4346, 0.4178."
+ ],
+ "gaps": []
+}

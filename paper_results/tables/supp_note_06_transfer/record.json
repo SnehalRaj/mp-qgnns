@@ -1,0 +1,964 @@
+{
+ "id": "supp_note_06_transfer",
+ "location": "Fig. 4(b), Supplementary Note 6 and Supplementary Figs. 2-4",
+ "label": null,
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "main 405; SI 829, 890"
+ },
+ "title": "Gradient variance over mini-batches under four initialisations",
+ "ddof": 0,
+ "statistic": "seed means; Fig. 4(b) error bars are population SDs (divisor n) over the seeds",
+ "rows": [
+  {
+   "label": "N = 5",
+   "key": {
+    "N": 5
+   },
+   "cells": {
+    "curve_a_random quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.00018225976959713634,
+      "43": 9.998745997860248e-05
+     },
+     "source": "S1"
+    },
+    "curve_a_random all": {
+     "paper": null,
+     "per_seed": {
+      "42": 2.9218124836916104e-05,
+      "43": 2.0863377358182333e-05
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.006667071867369763,
+      "43": 0.007821965126482689
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 all": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.00028354136156849563,
+      "43": 0.00036983584868721664
+     },
+     "source": "S1"
+    },
+    "curve_c_chain quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.006667071867369763,
+      "43": 0.007821965126482689
+     },
+     "source": "S1"
+    },
+    "curve_c_chain all": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.00028354136156849563,
+      "43": 0.00036983584868721664
+     },
+     "source": "S1"
+    },
+    "curve_d_identity quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.00027356131725839633,
+      "43": 0.00026412942794675187
+     },
+     "source": "S1"
+    },
+    "curve_d_identity all": {
+     "paper": null,
+     "per_seed": {
+      "42": 3.105825817328878e-05,
+      "43": 2.0891002350253984e-05
+     },
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "N = 6",
+   "key": {
+    "N": 6
+   },
+   "cells": {
+    "curve_a_random quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.00014187992758793588,
+      "43": 9.638787506037802e-05
+     },
+     "source": "S1"
+    },
+    "curve_a_random all": {
+     "paper": null,
+     "per_seed": {
+      "42": 2.3300608518184163e-05,
+      "43": 2.5573124730726704e-05
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.07125454591143698,
+      "43": 0.06450801307246798
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 all": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.004120232071727514,
+      "43": 0.004494166933000088
+     },
+     "source": "S1"
+    },
+    "curve_c_chain quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.05074177986188304,
+      "43": 0.042300917607332976
+     },
+     "source": "S1"
+    },
+    "curve_c_chain all": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.0027319982182234526,
+      "43": 0.0027578198350965977
+     },
+     "source": "S1"
+    },
+    "curve_d_identity quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.00016728633441290142,
+      "43": 0.00032885138365578874
+     },
+     "source": "S1"
+    },
+    "curve_d_identity all": {
+     "paper": null,
+     "per_seed": {
+      "42": 2.8617552743526176e-05,
+      "43": 2.5589675715309568e-05
+     },
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "N = 7",
+   "key": {
+    "N": 7
+   },
+   "cells": {
+    "curve_a_random quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 9.486609429665765e-05,
+      "43": 0.00010712947833708782
+     },
+     "source": "S1"
+    },
+    "curve_a_random all": {
+     "paper": null,
+     "per_seed": {
+      "42": 2.320971543667838e-05,
+      "43": 2.6518977392697707e-05
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.04965835119314168,
+      "43": 0.05316682815875696
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 all": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.0038976941723376513,
+      "43": 0.004925002343952656
+     },
+     "source": "S1"
+    },
+    "curve_c_chain quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.581392097418559e-05,
+      "43": 0.00014153680027724792
+     },
+     "source": "S1"
+    },
+    "curve_c_chain all": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.0148766023121425e-06,
+      "43": 7.29572002455825e-06
+     },
+     "source": "S1"
+    },
+    "curve_d_identity quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.0001729301622941285,
+      "43": 0.00029308481385479935
+     },
+     "source": "S1"
+    },
+    "curve_d_identity all": {
+     "paper": null,
+     "per_seed": {
+      "42": 2.9134174837963656e-05,
+      "43": 3.093218765570782e-05
+     },
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "N = 8",
+   "key": {
+    "N": 8
+   },
+   "cells": {
+    "curve_a_random quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.0001549351443207234,
+      "43": 0.00017680077930800202
+     },
+     "source": "S1"
+    },
+    "curve_a_random all": {
+     "paper": null,
+     "per_seed": {
+      "42": 4.1061528463615105e-05,
+      "43": 4.3220581574132666e-05
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.04453051579339023,
+      "43": 0.05054010778961592
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 all": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.00418945262208581,
+      "43": 0.006055337842553854
+     },
+     "source": "S1"
+    },
+    "curve_c_chain quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 5.289823145284759e-06,
+      "43": 6.726410251396964e-05
+     },
+     "source": "S1"
+    },
+    "curve_c_chain all": {
+     "paper": null,
+     "per_seed": {
+      "42": 4.6067981429587235e-07,
+      "43": 7.0717119342589285e-06
+     },
+     "source": "S1"
+    },
+    "curve_d_identity quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.0004897584524921488,
+      "43": 0.00030955777922868566
+     },
+     "source": "S1"
+    },
+    "curve_d_identity all": {
+     "paper": null,
+     "per_seed": {
+      "42": 5.855474228155799e-05,
+      "43": 3.841003854176961e-05
+     },
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "N = 9",
+   "key": {
+    "N": 9
+   },
+   "cells": {
+    "curve_a_random quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.00016611779891801152,
+      "43": 7.733010575066146e-05
+     },
+     "source": "S1"
+    },
+    "curve_a_random all": {
+     "paper": null,
+     "per_seed": {
+      "42": 7.892336725490168e-05,
+      "43": 2.9068613002891652e-05
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.0361036454750733,
+      "43": 0.03466412282802842
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 all": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.004204381722956896,
+      "43": 0.004166304133832455
+     },
+     "source": "S1"
+    },
+    "curve_c_chain quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.5454642115483612e-05,
+      "43": 2.729552702889619e-05
+     },
+     "source": "S1"
+    },
+    "curve_c_chain all": {
+     "paper": null,
+     "per_seed": {
+      "42": 9.436410550733854e-07,
+      "43": 2.1404018752946286e-06
+     },
+     "source": "S1"
+    },
+    "curve_d_identity quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.00017783147123527404,
+      "43": 0.00020020162416017895
+     },
+     "source": "S1"
+    },
+    "curve_d_identity all": {
+     "paper": null,
+     "per_seed": {
+      "42": 3.538520468282513e-05,
+      "43": 2.6927778890240006e-05
+     },
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "N = 10",
+   "key": {
+    "N": 10
+   },
+   "cells": {
+    "curve_a_random quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 6.910498632350937e-05,
+      "43": 6.689045887924294e-05
+     },
+     "source": "S1"
+    },
+    "curve_a_random all": {
+     "paper": null,
+     "per_seed": {
+      "42": 2.252310332551133e-05,
+      "43": 2.5822926545515656e-05
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.021220791595987977,
+      "43": 0.03680305837964018
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 all": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.003682047361508012,
+      "43": 0.004048983566462994
+     },
+     "source": "S1"
+    },
+    "curve_c_chain quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.7517422049214322e-07,
+      "43": 1.0504575396197424e-07
+     },
+     "source": "S1"
+    },
+    "curve_c_chain all": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.3921255970217317e-07,
+      "43": 1.9877630563769344e-07
+     },
+     "source": "S1"
+    },
+    "curve_d_identity quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.000108175164539052,
+      "43": 0.0002609651322850256
+     },
+     "source": "S1"
+    },
+    "curve_d_identity all": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.8036844267044216e-05,
+      "43": 4.239060581312515e-05
+     },
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "N = 12",
+   "key": {
+    "N": 12
+   },
+   "cells": {
+    "curve_a_random quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 8.667095011986303e-05,
+      "43": 8.262589323883628e-05
+     },
+     "source": "S1"
+    },
+    "curve_a_random all": {
+     "paper": null,
+     "per_seed": {
+      "42": 5.222780964686535e-05,
+      "43": 3.6784509575227275e-05
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.023170121630627503,
+      "43": 0.026016360568538517
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 all": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.0032734039705246687,
+      "43": 0.004562371876090765
+     },
+     "source": "S1"
+    },
+    "curve_c_chain quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 7.978417871282212e-08,
+      "43": 0.007428734464911928
+     },
+     "source": "S1"
+    },
+    "curve_c_chain all": {
+     "paper": null,
+     "per_seed": {
+      "42": 3.121382263771011e-08,
+      "43": 0.0006307337316684425
+     },
+     "source": "S1"
+    },
+    "curve_d_identity quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.00018555301187487538,
+      "43": 0.00011112854978362634
+     },
+     "source": "S1"
+    },
+    "curve_d_identity all": {
+     "paper": null,
+     "per_seed": {
+      "42": 6.23372252448462e-05,
+      "43": 2.5492319764452986e-05
+     },
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "N = 15",
+   "key": {
+    "N": 15
+   },
+   "cells": {
+    "curve_a_random quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 3.337522454482193e-05,
+      "43": 2.5438981376484864e-05
+     },
+     "source": "S1"
+    },
+    "curve_a_random all": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.8444101442582905e-05,
+      "43": 1.7384159946232103e-05
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.013259110149616997,
+      "43": 0.019140280426169436
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 all": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.002739223651587963,
+      "43": 0.004092170391231775
+     },
+     "source": "S1"
+    },
+    "curve_c_chain quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 2.8421338573972023e-08,
+      "43": 9.230245283712673e-06
+     },
+     "source": "S1"
+    },
+    "curve_c_chain all": {
+     "paper": null,
+     "per_seed": {
+      "42": 6.1128950790134695e-09,
+      "43": 1.73135833847482e-06
+     },
+     "source": "S1"
+    },
+    "curve_d_identity quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 5.701834844399468e-05,
+      "43": 5.882636897898388e-05
+     },
+     "source": "S1"
+    },
+    "curve_d_identity all": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.760150189511478e-05,
+      "43": 1.6145875633810647e-05
+     },
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "N = 20",
+   "key": {
+    "N": 20
+   },
+   "cells": {
+    "curve_a_random quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 2.716533056143853e-05,
+      "43": 1.7221418890995936e-05
+     },
+     "source": "S1"
+    },
+    "curve_a_random all": {
+     "paper": null,
+     "per_seed": {
+      "42": 3.103075141552836e-05,
+      "43": 2.5185612685163505e-05
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.004611561247208095,
+      "43": 0.006593909738706304
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 all": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.001770413015037775,
+      "43": 0.002686797408387065
+     },
+     "source": "S1"
+    },
+    "curve_c_chain quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.3139389775341547e-09,
+      "43": 1.4755643946187632e-07
+     },
+     "source": "S1"
+    },
+    "curve_c_chain all": {
+     "paper": null,
+     "per_seed": {
+      "42": 4.655476448789386e-09,
+      "43": 6.506991923060923e-08
+     },
+     "source": "S1"
+    },
+    "curve_d_identity quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 8.789955535618302e-05,
+      "43": 5.0714480757978406e-05
+     },
+     "source": "S1"
+    },
+    "curve_d_identity all": {
+     "paper": null,
+     "per_seed": {
+      "42": 4.050102143082768e-05,
+      "43": 3.07871014229022e-05
+     },
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "N = 25",
+   "key": {
+    "N": 25
+   },
+   "cells": {
+    "curve_a_random quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.7449330966883282e-05,
+      "43": 5.735865721752426e-06
+     },
+     "source": "S1"
+    },
+    "curve_a_random all": {
+     "paper": null,
+     "per_seed": {
+      "42": 5.520954800886102e-05,
+      "43": 1.2788687854481395e-05
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.004598655889609031,
+      "43": 0.008044035227171013
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 all": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.004044778645038605,
+      "43": 0.003568146377801895
+     },
+     "source": "S1"
+    },
+    "curve_c_chain quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 8.212112751720163e-10,
+      "43": 0.003175457612212215
+     },
+     "source": "S1"
+    },
+    "curve_c_chain all": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.6833055782594641e-10,
+      "43": 0.0011082442943006754
+     },
+     "source": "S1"
+    },
+    "curve_d_identity quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.937131770655996e-05,
+      "43": 2.097585512424465e-05
+     },
+     "source": "S1"
+    },
+    "curve_d_identity all": {
+     "paper": null,
+     "per_seed": {
+      "42": 2.6803389118867926e-05,
+      "43": 1.6813173715490848e-05
+     },
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "N = 30",
+   "key": {
+    "N": 30
+   },
+   "cells": {
+    "curve_a_random quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 5.986506723371329e-06
+     },
+     "source": "S1"
+    },
+    "curve_a_random all": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.6032156054279767e-05
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.002245959006857289
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 all": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.002111781155690551
+     },
+     "source": "S1"
+    },
+    "curve_c_chain quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.705095828871804e-10
+     },
+     "source": "S1"
+    },
+    "curve_c_chain all": {
+     "paper": null,
+     "per_seed": {
+      "42": 5.344771847326513e-10
+     },
+     "source": "S1"
+    },
+    "curve_d_identity quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.70529915037734e-05
+     },
+     "source": "S1"
+    },
+    "curve_d_identity all": {
+     "paper": null,
+     "per_seed": {
+      "42": 1.9771694496739656e-05
+     },
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "N = 40",
+   "key": {
+    "N": 40
+   },
+   "cells": {
+    "curve_a_random quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 4.7827332292159825e-06
+     },
+     "source": "S1"
+    },
+    "curve_a_random all": {
+     "paper": null,
+     "per_seed": {
+      "42": 4.6576875320170075e-05
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.0015654566385209152
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 all": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.004965402651578188
+     },
+     "source": "S1"
+    },
+    "curve_c_chain quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 3.8457709132921446e-10
+     },
+     "source": "S1"
+    },
+    "curve_c_chain all": {
+     "paper": null,
+     "per_seed": {
+      "42": 2.798661302705341e-10
+     },
+     "source": "S1"
+    },
+    "curve_d_identity quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 9.408339723793104e-06
+     },
+     "source": "S1"
+    },
+    "curve_d_identity all": {
+     "paper": null,
+     "per_seed": {
+      "42": 5.091192724648863e-05
+     },
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "N = 50",
+   "key": {
+    "N": 50
+   },
+   "cells": {
+    "curve_a_random quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 5.474069670547976e-06
+     },
+     "source": "S1"
+    },
+    "curve_a_random all": {
+     "paper": null,
+     "per_seed": {
+      "42": 3.9676870073890314e-05
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.000876050793522154
+     },
+     "source": "S1"
+    },
+    "curve_b_from5 all": {
+     "paper": null,
+     "per_seed": {
+      "42": 0.0029334176797419786
+     },
+     "source": "S1"
+    },
+    "curve_c_chain quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 2.9559116290940603e-10
+     },
+     "source": "S1"
+    },
+    "curve_c_chain all": {
+     "paper": null,
+     "per_seed": {
+      "42": 3.552525495997827e-10
+     },
+     "source": "S1"
+    },
+    "curve_d_identity quantum": {
+     "paper": null,
+     "per_seed": {
+      "42": 5.820097284244818e-06
+     },
+     "source": "S1"
+    },
+    "curve_d_identity all": {
+     "paper": null,
+     "per_seed": {
+      "42": 3.0048298867768608e-05
+     },
+     "source": "S1"
+    }
+   }
+  }
+ ],
+ "text_values": [
+  {
+   "location": "SI line 890",
+   "paper": "1.4e-4",
+   "what": "random-start quantum variance at N = 5",
+   "cell": [
+    "N = 5",
+    "curve_a_random quantum"
+   ]
+  },
+  {
+   "location": "SI line 890",
+   "paper": "5.5e-6",
+   "what": "random-start quantum variance at N = 50",
+   "cell": [
+    "N = 50",
+    "curve_a_random quantum"
+   ]
+  }
+ ],
+ "sources": {
+  "S1": {
+   "repository": "authors' research repository (private)",
+   "path": "plot_scripts/fig04_trainability/data/dense_transfer_all_results.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "5862a8e5aa1e7ddb4782f51b8465151c27aaa2b0",
+   "sha256": "1c535cf89ced81e68999557fb59c20d0c6eca984a6b81f22a45ce5e5f989903a",
+   "storage": "git"
+  }
+ },
+ "script": "python experiments/run_transfer.py --paper",
+ "notes": [
+  "'quantum' is the Fig. 4(b) metric: the mean of var_mean over the groups trainable_layers, pyramid_a, pyramid_b and pyramid_c, weighted by their parameter counts (plot_scripts/fig04_trainability/plot.py of the research repository). 'all' is _global.var_mean, the mean over every parameter.",
+  "Seeds: 42 at every N; 43 at N <= 25.",
+  "curve_c_chain does not reproduce: its two seeds differ by up to 3.9e6 times at the same N (README, run_transfer.py)."
+ ],
+ "gaps": []
+}

@@ -1,0 +1,183 @@
+{
+ "id": "supp_table_02_brec",
+ "location": "Supplementary Table 2",
+ "label": "tab:supp_brec_groups",
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "530-545"
+ },
+ "title": "Exact set-based j-WL discrimination across BREC groups (pairs with at most 25 vertices)",
+ "ddof": null,
+ "statistic": "counts; deterministic, no seed",
+ "rows": [
+  {
+   "label": "pairs",
+   "cells": {
+    "Basic": {
+     "paper": "60",
+     "value": 60,
+     "source": "S1"
+    },
+    "Regular": {
+     "paper": "58",
+     "value": 58,
+     "source": "S1"
+    },
+    "Extension": {
+     "paper": "100",
+     "value": 100,
+     "source": "S1"
+    },
+    "CFI": {
+     "paper": "1",
+     "value": 1,
+     "source": "S1"
+    },
+    "Total": {
+     "paper": "219",
+     "value": 219,
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "j = 1",
+   "cells": {
+    "Basic": {
+     "paper": "0",
+     "value": 0,
+     "source": "S1"
+    },
+    "Regular": {
+     "paper": "0",
+     "value": 0,
+     "source": "S1"
+    },
+    "Extension": {
+     "paper": "0",
+     "value": 0,
+     "source": "S1"
+    },
+    "CFI": {
+     "paper": "0",
+     "value": 0,
+     "source": "S1"
+    },
+    "Total": {
+     "paper": "0",
+     "value": 0,
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "j = 2",
+   "cells": {
+    "Basic": {
+     "paper": "0",
+     "value": 0,
+     "source": "S1"
+    },
+    "Regular": {
+     "paper": "0",
+     "value": 0,
+     "source": "S1"
+    },
+    "Extension": {
+     "paper": "0",
+     "value": 0,
+     "source": "S1"
+    },
+    "CFI": {
+     "paper": "0",
+     "value": 0,
+     "source": "S1"
+    },
+    "Total": {
+     "paper": "0",
+     "value": 0,
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "j = 3",
+   "cells": {
+    "Basic": {
+     "paper": "60",
+     "value": 60,
+     "source": "S1"
+    },
+    "Regular": {
+     "paper": "50",
+     "value": 50,
+     "source": "S1"
+    },
+    "Extension": {
+     "paper": "100",
+     "value": 100,
+     "source": "S1"
+    },
+    "CFI": {
+     "paper": "1",
+     "value": 1,
+     "source": "S1"
+    },
+    "Total": {
+     "paper": "211",
+     "value": 211,
+     "source": "S1"
+    }
+   }
+  },
+  {
+   "label": "j = 4",
+   "cells": {
+    "Basic": {
+     "paper": "60",
+     "value": 60,
+     "source": "S1"
+    },
+    "Regular": {
+     "paper": "58",
+     "value": 58,
+     "source": "S1"
+    },
+    "Extension": {
+     "paper": "100",
+     "value": 100,
+     "source": "S1"
+    },
+    "CFI": {
+     "paper": "1",
+     "value": 1,
+     "source": "S1"
+    },
+    "Total": {
+     "paper": "219",
+     "value": 219,
+     "source": "S1"
+    }
+   }
+  }
+ ],
+ "text_values": [],
+ "sources": {
+  "S1": {
+   "repository": "mp-qgnns (this code), the authors' working copy",
+   "path": "results/brec.json",
+   "commit": null,
+   "produced_by_commit": "85a8ee3-dirty",
+   "command": "run_brec.py --brec-file /Users/snehal/PhD/research/QGNN/data/BREC_repo/Non-GNNs/brec_nonGNN.npy --max-j 4",
+   "sha256": "23d825a5337a386e2e0d74af2e8e48d040dd273ec295066f4171ec5d718a5ca0",
+   "storage": "result record on disk (results/ is gitignored)"
+  }
+ },
+ "script": "python experiments/run_brec.py --brec-file <BREC>/Non-GNNs/brec_nonGNN.npy --max-j 4",
+ "notes": [
+  "Input: BREC (https://github.com/GraphPKU/BREC) commit d09e8c349a8bbc0882d2932f7b37b2726f576ce9, file Non-GNNs/brec_nonGNN.npy, SHA-256 f552abf6460408144a537d069c6c44ae9e0005959a93ffd255d375783dc1e208.",
+  "The research records results/brec/brec_results_2026032*.json use an earlier pair convention (218 pairs) and do not back this table."
+ ],
+ "gaps": []
+}

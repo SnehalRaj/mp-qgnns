@@ -1,0 +1,283 @@
+{
+ "id": "supp_table_01_equivariance",
+ "location": "Supplementary Table 1",
+ "label": "tab:si_equivariance_capped",
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "339-352"
+ },
+ "title": "Validation BCE at the cap epoch, equivariance ablation on TSP-5",
+ "ddof": 1,
+ "statistic": "mean ± SD over 3 seeds, divisor n - 1 (caption)",
+ "rows": [
+  {
+   "label": "n_train = 500",
+   "key": {
+    "train_size": 500,
+    "cap_epoch": 20
+   },
+   "cells": {
+    "Equivariant BCE": {
+     "paper": "0.364 ± 0.004",
+     "per_seed": {
+      "42": 0.36745805636284845,
+      "43": 0.3592983907650387,
+      "44": 0.3654741181267632
+     },
+     "source": "S1"
+    },
+    "Non-equivariant BCE": {
+     "paper": "0.535 ± 0.010",
+     "per_seed": {
+      "42": 0.5454238771446167,
+      "43": 0.5271923395376357,
+      "44": 0.5308897045869676
+     },
+     "source": "S1"
+    },
+    "reduction": {
+     "paper": "31.9%",
+     "derived": "reduction_percent",
+     "of": [
+      "Non-equivariant BCE",
+      "Equivariant BCE"
+     ]
+    }
+   },
+   "extra": {
+    "equivariant": {
+     "n_params": 5773,
+     "best_val_bce": {
+      "42": 0.329498238979824,
+      "43": 0.316089885102378,
+      "44": 0.31993802317551207
+     },
+     "test_bce": {
+      "42": 0.3147646508046559,
+      "43": 0.29369230568408966,
+      "44": 0.2926114116396223
+     },
+     "test_tour_ratio": {
+      "42": 1.0158703327178955,
+      "43": 1.0113145112991333,
+      "44": 1.0151044130325317
+     },
+     "train_time_s": {
+      "42": 337.2,
+      "43": 334.5,
+      "44": 335.7
+     }
+    },
+    "fixed_order": {
+     "n_params": 5813,
+     "best_val_bce": {
+      "42": 0.5360046232503558,
+      "43": 0.4943665989807674,
+      "44": 0.4932979614961715
+     },
+     "test_bce": {
+      "42": 0.5476116921220507,
+      "43": 0.4831776150635311,
+      "44": 0.4846408750329699
+     },
+     "test_tour_ratio": {
+      "42": 1.0524401664733887,
+      "43": 1.046601414680481,
+      "44": 1.0469356775283813
+     },
+     "train_time_s": {
+      "42": 437.5,
+      "43": 436.3,
+      "44": 460.6
+     }
+    }
+   }
+  },
+  {
+   "label": "n_train = 1000",
+   "key": {
+    "train_size": 1000,
+    "cap_epoch": 60
+   },
+   "cells": {
+    "Equivariant BCE": {
+     "paper": "0.304 ± 0.010",
+     "per_seed": {
+      "42": 0.3010911425900838,
+      "43": 0.29526160775669036,
+      "44": 0.3146758829317396
+     },
+     "source": "S1"
+    },
+    "Non-equivariant BCE": {
+     "paper": "0.451 ± 0.053",
+     "per_seed": {
+      "42": 0.49262650145424736,
+      "43": 0.391157702321098,
+      "44": 0.4699040206651839
+     },
+     "source": "S1"
+    },
+    "reduction": {
+     "paper": "32.7%",
+     "derived": "reduction_percent",
+     "of": [
+      "Non-equivariant BCE",
+      "Equivariant BCE"
+     ]
+    }
+   },
+   "extra": {
+    "equivariant": {
+     "n_params": 5773,
+     "best_val_bce": {
+      "42": 0.2820608795635284,
+      "43": 0.2801293730735779,
+      "44": 0.28770856464666034
+     },
+     "test_bce": {
+      "42": 0.26977990567684174,
+      "43": 0.2544772390808378,
+      "44": 0.2448649470295225
+     },
+     "test_tour_ratio": {
+      "42": 1.0091673135757446,
+      "43": 1.012624979019165,
+      "44": 1.0075639486312866
+     },
+     "train_time_s": {
+      "42": 498.7,
+      "43": 500.8,
+      "44": 498.6
+     }
+    },
+    "fixed_order": {
+     "n_params": 5813,
+     "best_val_bce": {
+      "42": 0.48132075109179057,
+      "43": 0.3858723044395447,
+      "44": 0.45787875614469015
+     },
+     "test_bce": {
+      "42": 0.4809523139681135,
+      "43": 0.3676507089819227,
+      "44": 0.4364725223609379
+     },
+     "test_tour_ratio": {
+      "42": 1.0260313749313354,
+      "43": 1.0304532051086426,
+      "44": 1.0340852737426758
+     },
+     "train_time_s": {
+      "42": 703.6,
+      "43": 695.9,
+      "44": 701.1
+     }
+    }
+   }
+  },
+  {
+   "label": "n_train = 2000",
+   "key": {
+    "train_size": 2000,
+    "cap_epoch": 100
+   },
+   "cells": {
+    "Equivariant BCE": {
+     "paper": "0.263 ± 0.008",
+     "per_seed": {
+      "42": 0.2557031474416218,
+      "43": 0.27124633817445665,
+      "44": 0.261092624730534
+     },
+     "source": "S1"
+    },
+    "Non-equivariant BCE": {
+     "paper": "0.424 ± 0.038",
+     "per_seed": {
+      "42": 0.4498871153309232,
+      "43": 0.38047622877454,
+      "44": 0.4424035128146883
+     },
+     "source": "S1"
+    },
+    "reduction": {
+     "paper": "38.1%",
+     "derived": "reduction_percent",
+     "of": [
+      "Non-equivariant BCE",
+      "Equivariant BCE"
+     ]
+    }
+   },
+   "extra": {
+    "equivariant": {
+     "n_params": 5773,
+     "best_val_bce": {
+      "42": 0.2476939536512844,
+      "43": 0.26148773209443166,
+      "44": 0.25014976873284295
+     },
+     "test_bce": {
+      "42": 0.24118447729519435,
+      "43": 0.23998564694608962,
+      "44": 0.22976305442196981
+     },
+     "test_tour_ratio": {
+      "42": 1.0074669122695923,
+      "43": 1.0093762874603271,
+      "44": 1.0077135562896729
+     },
+     "train_time_s": {
+      "42": 823.3,
+      "43": 805.6,
+      "44": 819.8
+     }
+    },
+    "fixed_order": {
+     "n_params": 5813,
+     "best_val_bce": {
+      "42": 0.4377280416942778,
+      "43": 0.3742180722100394,
+      "44": 0.41716992145492915
+     },
+     "test_bce": {
+      "42": 0.4247823442731585,
+      "43": 0.3359198250940868,
+      "44": 0.39319491386413574
+     },
+     "test_tour_ratio": {
+      "42": 1.0272417068481445,
+      "43": 1.0213760137557983,
+      "44": 1.02264404296875
+     },
+     "train_time_s": {
+      "42": 1162.9,
+      "43": 1122.1,
+      "44": 1052.2
+     }
+    }
+   }
+  }
+ ],
+ "text_values": [],
+ "sources": {
+  "S1": {
+   "repository": "authors' research repository (private)",
+   "path": "results/fig03_equivariance_3arm/exp1_learning_curves.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "b84faaf0418382ab7df103065a1463965cf9f8cb",
+   "sha256": "18d2559aa2b2516a5477b1061f917b45345e64157acebecb80c6a6c9988f2405",
+   "storage": "git"
+  }
+ },
+ "script": "python experiments/run_equivariance.py",
+ "notes": [
+  "Producer arm names: r7_equivariant is the equivariant arm (5,773 parameters), symmetry_broken the fixed-order arm (5,813). The record also holds a third arm, symmetry_aware, that the table does not use.",
+  "Cap epochs are 0-based: 20, 60 and 100. The learning curve is recorded every 5 epochs and at epoch 199.",
+  "reduction = 100 x (1 - equivariant mean / non-equivariant mean).",
+  "extra holds per-seed values that the table does not print: the best validation BCE, and the test BCE and tour ratio of the best-validation state on the first 200 test instances (beam width 100, one start)."
+ ],
+ "gaps": []
+}

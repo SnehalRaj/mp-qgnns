@@ -1,0 +1,183 @@
+{
+ "id": "supp_table_13_frozen_ablation",
+ "location": "Supplementary Table 13",
+ "label": "tab:tsp5_frozen",
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "1122-1136"
+ },
+ "title": "Frozen-parameter ablation on TSP-5",
+ "ddof": 1,
+ "statistic": "mean ± SD over 5 seeds, divisor n - 1 (caption)",
+ "rows": [
+  {
+   "label": "Full",
+   "key": {
+    "producer_variant": "pyramid"
+   },
+   "cells": {
+    "Trainable params": {
+     "paper": "5,813",
+     "value": 5813,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": "0.191 ± 0.014",
+     "per_seed": {
+      "42": 0.179373495661603,
+      "123": 0.20711366656108404,
+      "456": 0.20547372050369128,
+      "789": 0.18226292281866835,
+      "1024": 0.18234722251994923
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": "1.004 ± 0.001",
+     "per_seed": {
+      "42": 1.0033631324768066,
+      "123": 1.0047504901885986,
+      "456": 1.0041491985321045,
+      "789": 1.0036927461624146,
+      "1024": 1.0035521984100342
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "final_epoch": {
+     "42": 300,
+     "123": 82,
+     "456": 123,
+     "789": 300,
+     "1024": 300
+    },
+    "val_bce": {
+     "42": 0.18104394371547397,
+     "123": 0.21005911604752617,
+     "456": 0.20591121438949828,
+     "789": 0.18286942016510738,
+     "1024": 0.184250033090985
+    }
+   }
+  },
+  {
+   "label": "Quantum-only",
+   "key": {
+    "producer_variant": "freeze_classical"
+   },
+   "cells": {
+    "Trainable params": {
+     "paper": "115",
+     "value": 115,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": "0.585 ± 0.011",
+     "per_seed": {
+      "42": 0.5881502161772487,
+      "123": 0.5965741101545267,
+      "456": 0.58865200292569,
+      "789": 0.5664791977062774,
+      "1024": 0.5845130257332287
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": "1.059 ± 0.009",
+     "per_seed": {
+      "42": 1.0499508380889893,
+      "123": 1.0698299407958984,
+      "456": 1.0528111457824707,
+      "789": 1.0531669855117798,
+      "1024": 1.0670192241668701
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "final_epoch": {
+     "42": 109,
+     "123": 112,
+     "456": 66,
+     "789": 79,
+     "1024": 142
+    },
+    "val_bce": {
+     "42": 0.5899841700281415,
+     "123": 0.5984128666302514,
+     "456": 0.5897072354952494,
+     "789": 0.566549559434255,
+     "1024": 0.5858455697695414
+    }
+   }
+  },
+  {
+   "label": "Classical-only",
+   "key": {
+    "producer_variant": "freeze_quantum"
+   },
+   "cells": {
+    "Trainable params": {
+     "paper": "5,698",
+     "value": 5698,
+     "source": "S1"
+    },
+    "Test BCE": {
+     "paper": "0.411 ± 0.014",
+     "per_seed": {
+      "42": 0.417194825487015,
+      "123": 0.4200612932157973,
+      "456": 0.3962860729176396,
+      "789": 0.39422005215011086,
+      "1024": 0.4251748846171382
+     },
+     "source": "S1"
+    },
+    "Tour ratio": {
+     "paper": "1.026 ± 0.005",
+     "per_seed": {
+      "42": 1.027361273765564,
+      "123": 1.0262709856033325,
+      "456": 1.022279143333435,
+      "789": 1.0204740762710571,
+      "1024": 1.0344960689544678
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "final_epoch": {
+     "42": 83,
+     "123": 300,
+     "456": 300,
+     "789": 300,
+     "1024": 300
+    },
+    "val_bce": {
+     "42": 0.41915412885802134,
+     "123": 0.4270432775928861,
+     "456": 0.3967112842060271,
+     "789": 0.3915154290577722,
+     "1024": 0.42137345482432653
+    }
+   }
+  }
+ ],
+ "text_values": [],
+ "sources": {
+  "S1": {
+   "repository": "authors' research repository (private)",
+   "path": "results/pyramid_isolation_20260411_215619.json",
+   "commit": null,
+   "sha256": "64853782117efb16527a3721a2e59d20aa932e8952df32ed94a7b70d9d413f2d",
+   "storage": "working tree only, not under version control"
+  }
+ },
+ "script": "python experiments/run_frozen_ablation.py",
+ "notes": [
+  "Producer variants: freeze_classical is the quantum-only row, freeze_quantum the classical-only row."
+ ],
+ "gaps": []
+}

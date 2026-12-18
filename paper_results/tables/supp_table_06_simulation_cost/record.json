@@ -1,0 +1,276 @@
+{
+ "id": "supp_table_06_simulation_cost",
+ "location": "Supplementary Table 6",
+ "label": "tab:si_simcost",
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "667-683"
+ },
+ "title": "Classical simulation cost of the TSP runs",
+ "ddof": null,
+ "statistic": "single measurements; forward-and-backward time is the mean over 200 initialisations",
+ "rows": [
+  {
+   "label": "N = 5",
+   "cells": {
+    "Qubits N+D": {
+     "paper": "11",
+     "value": 11,
+     "source": "analytic"
+    },
+    "Subspace dim": {
+     "paper": "330",
+     "value": 330,
+     "source": "analytic"
+    },
+    "Fwd+bwd (s)": {
+     "paper": "0.07",
+     "value": 0.0705,
+     "source": "S_MB"
+    },
+    "Train set": {
+     "paper": "5,000",
+     "value": 5000,
+     "source": "S_T5"
+    },
+    "Full run (GPU-h)": {
+     "paper": "<1",
+     "value": null,
+     "gap": "no record holds the full-budget time at N = 5. The ten N = 5 runs, which stopped early, took 0.45 to 0.85 h each (train_time_s of S_T5, in extra)."
+    }
+   },
+   "extra": {
+    "train_time_s": {
+     "42": 3050.3940937519073,
+     "43": 1970.8740837574005,
+     "44": 2908.760733604431,
+     "45": 2766.183165073395,
+     "46": 2203.480948448181,
+     "47": 1882.143794298172,
+     "48": 1621.5327887535095,
+     "49": 1888.3086380958557,
+     "50": 1980.7146472930908,
+     "51": 2004.3549740314484
+    }
+   }
+  },
+  {
+   "label": "N = 10",
+   "cells": {
+    "Qubits N+D": {
+     "paper": "16",
+     "value": 16,
+     "source": "analytic"
+    },
+    "Subspace dim": {
+     "paper": "1,820",
+     "value": 1820,
+     "source": "analytic"
+    },
+    "Fwd+bwd (s)": {
+     "paper": "0.12",
+     "value": 0.1165,
+     "source": "S_MB"
+    },
+    "Train set": {
+     "paper": "10,000",
+     "value": 10000,
+     "source": "S_T10"
+    },
+    "Full run (GPU-h)": {
+     "paper": "~4",
+     "value": null,
+     "gap": "no record holds the full-budget time at N = 10. The ten N = 10 runs took 3.8 to 4.0 h each (train_time_s of S_T10, in extra); their best epochs (464-499) imply that each ran the full 500-epoch budget."
+    }
+   },
+   "extra": {
+    "train_time_s": {
+     "43": 14087.506757497787,
+     "44": 14211.231497764587,
+     "45": 14089.264150857925,
+     "46": 14109.850288152695,
+     "47": 14112.054825782776,
+     "48": 14033.108723402023,
+     "42": 13939.197603940964,
+     "49": 13851.969238519669,
+     "50": 13835.690221309662,
+     "51": 13839.830560684204
+    }
+   }
+  },
+  {
+   "label": "N = 20",
+   "cells": {
+    "Qubits N+D": {
+     "paper": "26",
+     "value": 26,
+     "source": "analytic"
+    },
+    "Subspace dim": {
+     "paper": "14,950",
+     "value": 14950,
+     "source": "analytic"
+    },
+    "Fwd+bwd (s)": {
+     "paper": "1.0",
+     "value": 1.0095,
+     "source": "S_MB"
+    },
+    "Train set": {
+     "paper": "200,000",
+     "value": 200000,
+     "source": "S_RB"
+    },
+    "Full run (GPU-h)": {
+     "paper": "~316",
+     "value": 315.7,
+     "source": "S_PR"
+    }
+   },
+   "extra": {
+    "production_run": {
+     "batch_size": "64",
+     "epochs": "800",
+     "n_train": "200000",
+     "s_per_epoch": "1420.5",
+     "jobids": "81036/81109"
+    }
+   }
+  },
+  {
+   "label": "N = 30",
+   "cells": {
+    "Qubits N+D": {
+     "paper": "36",
+     "value": 36,
+     "source": "analytic"
+    },
+    "Subspace dim": {
+     "paper": "58,905",
+     "value": 58905,
+     "source": "analytic"
+    },
+    "Fwd+bwd (s)": {
+     "paper": "7.1",
+     "value": 7.097,
+     "source": "S_MB"
+    },
+    "Train set": {
+     "paper": "10,000",
+     "value": 10000,
+     "source": "S_RB"
+    },
+    "Full run (GPU-h)": {
+     "paper": "~47",
+     "value": null,
+     "gap": "no record holds the full-budget time at N = 30 directly. S_QY line 682 records 168-170 s per epoch for the N = 30 runs; 1,000 epochs at that rate take 47 h."
+    }
+   },
+   "extra": {}
+  },
+  {
+   "label": "N = 50",
+   "cells": {
+    "Qubits N+D": {
+     "paper": "56",
+     "value": 56,
+     "source": "analytic"
+    },
+    "Subspace dim": {
+     "paper": "367,290",
+     "value": 367290,
+     "source": "analytic"
+    },
+    "Fwd+bwd (s)": {
+     "paper": "114",
+     "value": 114.13,
+     "source": "S_MB"
+    },
+    "Train set": {
+     "paper": "10,000",
+     "value": 10000,
+     "source": "S_RB"
+    },
+    "Full run (GPU-h)": {
+     "paper": "~356",
+     "value": 356.0,
+     "source": "S_PR"
+    }
+   },
+   "extra": {
+    "production_run": {
+     "batch_size": "256",
+     "epochs": "1200",
+     "n_train": "10000",
+     "s_per_epoch": "1068.0",
+     "jobids": "82069/84450"
+    }
+   }
+  }
+ ],
+ "text_values": [],
+ "sources": {
+  "S_MB": {
+   "repository": "authors' research repository (private)",
+   "path": "archive/handoffs/qgnn_si_handoff_20260624.zip",
+   "branch": "cleanup/repo-tidy-20260729",
+   "commit": "54f61574608f4e149924510580eaf64a3629bdff",
+   "sha256": "19a31430337749787b16898418358a587acc21137648e32ae9684fc7e999d27d",
+   "storage": "git",
+   "member": "sim_cost/sim_cost_microbench.csv",
+   "member_sha256": "048d66bbe4f6d50ddcc0fd2b316acc51ff8ab01da84724d4c6a93016be9fccc7"
+  },
+  "S_PR": {
+   "repository": "authors' research repository (private)",
+   "path": "archive/handoffs/qgnn_si_handoff_20260624.zip",
+   "branch": "cleanup/repo-tidy-20260729",
+   "commit": "54f61574608f4e149924510580eaf64a3629bdff",
+   "sha256": "19a31430337749787b16898418358a587acc21137648e32ae9684fc7e999d27d",
+   "storage": "git",
+   "member": "sim_cost/tsp_production_runs.csv",
+   "member_sha256": "d6d557ec61cc0ab5fcb81b3dbd78ed361382d206beea83362f868dc681da12b8"
+  },
+  "S_T5": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/reproduction2026/data/tsp05_repro.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "a4a85b2ccfb2bca849105fb9d62323377bc0a65e",
+   "sha256": "5ee53e73abdb4dcfd8da4afa1e7f60a63f2c3e808661abe422f4a2713dd8eef7",
+   "storage": "git"
+  },
+  "S_T10": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/reproduction2026/data/tsp10_repro.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "a4a85b2ccfb2bca849105fb9d62323377bc0a65e",
+   "sha256": "f8bc63d7a5b75573b5e9fecd9e0908abeddefcdf4a5c91d63794f767d3933c9e",
+   "storage": "git"
+  },
+  "S_RB": {
+   "repository": "authors' research repository (private)",
+   "path": "scripts/cluster/run_benchmark_scaled.py",
+   "branch": "cluster-experiments-v2",
+   "commit": "5862a8e5aa1e7ddb4782f51b8465151c27aaa2b0",
+   "sha256": "d6a9f2d6e284b3eb32e20e3abcf0e9d472fddc631781dfad3eb39e6eaa8db19c",
+   "storage": "git"
+  },
+  "S_QY": {
+   "repository": "authors' research repository (private)",
+   "path": "experiments/rerun2026/queue.yaml",
+   "branch": "cluster-experiments-v2",
+   "commit": "d71522cd0ec7b1851a73a5e3bb634447fe389ecc",
+   "sha256": "8561549259174e92d636530adb249f953f97fe134aff5e162d13765f45b4fd03",
+   "storage": "git"
+  }
+ },
+ "script": "no script (README: Supp. Tables 6 and 7 have no script)",
+ "notes": [
+  "Fwd+bwd: per_init_fwdbwd_s of the CPU microbenchmark (S_MB), one core, the model of the gradient-variance study, the mean over 200 initialisations.",
+  "Full run (GPU-h) at N = 20 and 50: full_seed_hours_est of S_PR, the seconds per epoch of a June 2026 production run times the epoch budget. The N = 50 row of S_PR used batch size 256; the Table 5 runs used 128 (S_QY line 769).",
+  "Train set: TRAIN_SIZES of the benchmark driver (S_RB) and n_train of S_T5 and S_T10."
+ ],
+ "gaps": [
+  "Full run (GPU-h) at N = 5, 10 and 30 has no direct record; see the cell notes."
+ ]
+}

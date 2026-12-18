@@ -1,0 +1,93 @@
+{
+ "id": "supp_table_07_simulation_cost_dk",
+ "location": "Supplementary Table 7",
+ "label": "tab:si_simcost_dk",
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "687-701"
+ },
+ "title": "Simulation cost at N = 20 across embedding sizes",
+ "ddof": null,
+ "statistic": "single measurements; forward-and-backward time is the mean over 200 initialisations",
+ "rows": [
+  {
+   "label": "(D, k) = (6, 3)",
+   "cells": {
+    "Qubits N+D": {
+     "paper": "26",
+     "value": 26,
+     "source": "analytic"
+    },
+    "Subspace dim": {
+     "paper": "14,950",
+     "value": 14950,
+     "source": "analytic"
+    },
+    "Fwd+bwd (s)": {
+     "paper": "1.0",
+     "value": 1.0095,
+     "source": "S_MB"
+    }
+   }
+  },
+  {
+   "label": "(D, k) = (8, 4)",
+   "cells": {
+    "Qubits N+D": {
+     "paper": "28",
+     "value": 28,
+     "source": "analytic"
+    },
+    "Subspace dim": {
+     "paper": "98,280",
+     "value": 98280,
+     "source": "analytic"
+    },
+    "Fwd+bwd (s)": {
+     "paper": "8.4",
+     "value": 8.367,
+     "source": "S_MB"
+    }
+   }
+  },
+  {
+   "label": "(D, k) = (10, 5)",
+   "cells": {
+    "Qubits N+D": {
+     "paper": "30",
+     "value": 30,
+     "source": "analytic"
+    },
+    "Subspace dim": {
+     "paper": "593,775",
+     "value": 593775,
+     "source": "analytic"
+    },
+    "Fwd+bwd (s)": {
+     "paper": "116",
+     "value": 116.3875,
+     "source": "S_MB"
+    }
+   }
+  }
+ ],
+ "text_values": [],
+ "sources": {
+  "S_MB": {
+   "repository": "authors' research repository (private)",
+   "path": "archive/handoffs/qgnn_si_handoff_20260624.zip",
+   "branch": "cleanup/repo-tidy-20260729",
+   "commit": "54f61574608f4e149924510580eaf64a3629bdff",
+   "sha256": "19a31430337749787b16898418358a587acc21137648e32ae9684fc7e999d27d",
+   "storage": "git",
+   "member": "sim_cost/sim_cost_microbench.csv",
+   "member_sha256": "048d66bbe4f6d50ddcc0fd2b316acc51ff8ab01da84724d4c6a93016be9fccc7"
+  }
+ },
+ "script": "no script (README: Supp. Tables 6 and 7 have no script)",
+ "notes": [
+  "Fwd+bwd: per_init_fwdbwd_s of the CPU microbenchmark (S_MB) at N = 20."
+ ],
+ "gaps": []
+}

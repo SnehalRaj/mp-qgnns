@@ -1,0 +1,423 @@
+{
+ "id": "supp_table_05_tsp",
+ "location": "Supplementary Table 5",
+ "label": "tab:si_tsp_results",
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "630-657"
+ },
+ "title": "QGNN metrics on random-uniform TSP at (D, k) = (6, 3)",
+ "ddof": 1,
+ "statistic": "mean ± SD over seeds, divisor n - 1 (caption)",
+ "rows": [
+  {
+   "label": "N = 5",
+   "key": {
+    "n_cities": 5
+   },
+   "cells": {
+    "Trainable params": {
+     "paper": "5,813",
+     "value": 5813,
+     "source": "S_T5"
+    },
+    "Validation BCE": {
+     "paper": "0.226 ± 0.004",
+     "per_seed": {
+      "42": 0.22195220505818725,
+      "43": 0.22280415194109082,
+      "44": 0.22679118299856782,
+      "45": 0.22344232816249132,
+      "46": 0.22782018478028476,
+      "47": 0.22202804195694625,
+      "48": 0.23299316293559968,
+      "49": 0.2267440129071474,
+      "50": 0.2303090742789209,
+      "51": 0.22920479788444936
+     },
+     "source": "S_T5"
+    },
+    "Tour ratio": {
+     "paper": "1.0040 ± 0.0005",
+     "per_seed": {
+      "42": 1.0038330582417434,
+      "43": 1.0035193528967359,
+      "44": 1.0042262806768714,
+      "45": 1.0046934625323185,
+      "46": 1.003899990099549,
+      "47": 1.0040312143970984,
+      "48": 1.0038067906312305,
+      "49": 1.0032878914297318,
+      "50": 1.0042846107084593,
+      "51": 1.0046991832894228
+     },
+     "source": "S_DEC5"
+    },
+    "Seeds": {
+     "paper": "10",
+     "value": 10,
+     "source": "S_DEC5"
+    }
+   },
+   "extra": {
+    "best_epoch_0_based": {
+     "42": 221,
+     "43": 125,
+     "44": 208,
+     "45": 195,
+     "46": 145,
+     "47": 117,
+     "48": 94,
+     "49": 117,
+     "50": 124,
+     "51": 126
+    },
+    "best_epoch_source": "checkpoint.epoch of paper_results/tsp_decoder/manifests/tsp5/seed*-test.json",
+    "train_time_s": {
+     "42": 3050.3940937519073,
+     "43": 1970.8740837574005,
+     "44": 2908.760733604431,
+     "45": 2766.183165073395,
+     "46": 2203.480948448181,
+     "47": 1882.143794298172,
+     "48": 1621.5327887535095,
+     "49": 1888.3086380958557,
+     "50": 1980.7146472930908,
+     "51": 2004.3549740314484
+    }
+   }
+  },
+  {
+   "label": "N = 10",
+   "key": {
+    "n_cities": 10
+   },
+   "cells": {
+    "Trainable params": {
+     "paper": "11,149",
+     "value": 11149,
+     "source": "S_T10"
+    },
+    "Validation BCE": {
+     "paper": "0.374 ± 0.003",
+     "per_seed": {
+      "42": 0.3708435148000717,
+      "43": 0.3711628681048751,
+      "44": 0.3758667455986142,
+      "45": 0.37558901589363813,
+      "46": 0.36933486349880695,
+      "47": 0.37454404681921005,
+      "48": 0.37631147913634777,
+      "49": 0.3808670546859503,
+      "50": 0.372224323451519,
+      "51": 0.3757812222465873
+     },
+     "source": "S_T10"
+    },
+    "Tour ratio": {
+     "paper": "1.0201 ± 0.0007",
+     "per_seed": {
+      "42": 1.0212722557985967,
+      "43": 1.0192793166723733,
+      "44": 1.0199761934259444,
+      "45": 1.0204878384746696,
+      "46": 1.0198561766051446,
+      "47": 1.0213852977514664,
+      "48": 1.019873644240472,
+      "49": 1.0200516953901513,
+      "50": 1.0196078053610753,
+      "51": 1.0192654634436027
+     },
+     "source": "S_DEC10"
+    },
+    "Seeds": {
+     "paper": "10",
+     "value": 10,
+     "source": "S_DEC10"
+    }
+   },
+   "extra": {
+    "best_epoch_0_based": {
+     "42": 481,
+     "43": 488,
+     "44": 488,
+     "45": 494,
+     "46": 499,
+     "47": 464,
+     "48": 490,
+     "49": 487,
+     "50": 474,
+     "51": 495
+    },
+    "best_epoch_source": "checkpoint.epoch of paper_results/tsp_decoder/manifests/tsp10/seed*-test.json",
+    "train_time_s": {
+     "43": 14087.506757497787,
+     "44": 14211.231497764587,
+     "45": 14089.264150857925,
+     "46": 14109.850288152695,
+     "47": 14112.054825782776,
+     "48": 14033.108723402023,
+     "42": 13939.197603940964,
+     "49": 13851.969238519669,
+     "50": 13835.690221309662,
+     "51": 13839.830560684204
+    }
+   }
+  },
+  {
+   "label": "N = 20",
+   "key": {
+    "n_cities": 20
+   },
+   "cells": {
+    "Trainable params": {
+     "paper": "11,399",
+     "value": 11399,
+     "source": "S_T20"
+    },
+    "Validation BCE": {
+     "paper": "0.354 ± 0.002",
+     "per_seed": {
+      "42": 0.35110521875321865,
+      "43": 0.3532480485737324,
+      "44": 0.35690796095877886,
+      "45": 0.3545287540182471,
+      "46": 0.35499519295990467
+     },
+     "source": "S_T20"
+    },
+    "Tour ratio": {
+     "paper": "1.0330 ± 0.0016",
+     "per_seed": {
+      "42": 1.0337052276351901,
+      "43": 1.0329040411052854,
+      "44": 1.0346363260311537,
+      "45": 1.0334762796026167,
+      "46": 1.0304980226840512
+     },
+     "source": "S_DEC20"
+    },
+    "Seeds": {
+     "paper": "5",
+     "value": 5,
+     "source": "S_DEC20"
+    }
+   },
+   "extra": {
+    "best_epoch_0_based": {
+     "42": 152,
+     "43": 133,
+     "44": 147,
+     "45": 153,
+     "46": 134
+    },
+    "best_epoch_source": "checkpoint.epoch of paper_results/tsp_decoder/manifests/tsp20/seed*-test.json"
+   }
+  },
+  {
+   "label": "N = 30",
+   "key": {
+    "n_cities": 30
+   },
+   "cells": {
+    "Trainable params": {
+     "paper": "11,704",
+     "value": 11704,
+     "source": "S_T30"
+    },
+    "Validation BCE": {
+     "paper": "0.325 ± 0.006",
+     "per_seed": {
+      "42": 0.3227367736399174,
+      "43": 0.3237707382068038,
+      "44": 0.3339504702016711,
+      "45": 0.3188285091891885,
+      "46": 0.32449250388890505
+     },
+     "source": "S_T30"
+    },
+    "Tour ratio": {
+     "paper": "1.0523 ± 0.0014",
+     "per_seed": {
+      "42": 1.05206058367049,
+      "43": 1.0537765513325104,
+      "44": 1.0535711822868499,
+      "45": 1.0507585974873248,
+      "46": 1.0511242463814623
+     },
+     "source": "S_DEC30"
+    },
+    "Seeds": {
+     "paper": "5",
+     "value": 5,
+     "source": "S_DEC30"
+    }
+   },
+   "extra": {
+    "best_epoch_0_based": {
+     "42": 995,
+     "43": 939,
+     "44": 181,
+     "45": 967,
+     "46": 433
+    },
+    "best_epoch_source": "checkpoint.epoch of paper_results/tsp_decoder/manifests/tsp30/seed*-test.json"
+   }
+  },
+  {
+   "label": "N = 50",
+   "key": {
+    "n_cities": 50
+   },
+   "cells": {
+    "Trainable params": {
+     "paper": "23,486",
+     "value": 23486,
+     "source": "S_T50"
+    },
+    "Validation BCE": {
+     "paper": "0.334 ± 0.013",
+     "per_seed": {
+      "43": 0.342164846137166,
+      "44": 0.3190907509997487,
+      "45": 0.34207222051918507
+     },
+     "source": "S_T50"
+    },
+    "Tour ratio": {
+     "paper": "1.1405 ± 0.0168",
+     "per_seed": {
+      "43": 1.131254191189407,
+      "44": 1.159918359010692,
+      "45": 1.1304651333824705
+     },
+     "source": "S_DEC50"
+    },
+    "Seeds": {
+     "paper": "3",
+     "value": 3,
+     "source": "S_DEC50"
+    }
+   },
+   "extra": {
+    "best_epoch_0_based": {
+     "43": 94,
+     "44": 305,
+     "45": 121
+    },
+    "best_epoch_source": "checkpoint.epoch of paper_results/tsp_decoder/manifests/tsp50/seed*-test.json"
+   }
+  }
+ ],
+ "text_values": [
+  {
+   "location": "SI Table 5, lower panel",
+   "paper": "Teo et al. RL 1.032, 1.057, 1.105, 1.135, 1.160; SIGS 1.018, 1.046, 1.095, 1.141, 1.161",
+   "what": "published means of Teo et al. (ref. Teo2025), quoted; no code here produces them"
+  }
+ ],
+ "sources": {
+  "S_T5": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/reproduction2026/data/tsp05_repro.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "a4a85b2ccfb2bca849105fb9d62323377bc0a65e",
+   "sha256": "5ee53e73abdb4dcfd8da4afa1e7f60a63f2c3e808661abe422f4a2713dd8eef7",
+   "storage": "git"
+  },
+  "S_T10": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/reproduction2026/data/tsp10_repro.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "a4a85b2ccfb2bca849105fb9d62323377bc0a65e",
+   "sha256": "f8bc63d7a5b75573b5e9fecd9e0908abeddefcdf4a5c91d63794f767d3933c9e",
+   "storage": "git"
+  },
+  "S_T20": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/reproduction2026/data/tsp20_repro.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "c5cfa395bdc8a310573c20d75c8afa19cecc11a4",
+   "sha256": "053278b5ba4243182ffc201e3663a1fafb79b28d63e31368df1923c175de4c11",
+   "storage": "git"
+  },
+  "S_T30": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/reproduction2026/data/tsp30_repro.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "c5cfa395bdc8a310573c20d75c8afa19cecc11a4",
+   "sha256": "7e977db1a32ea4a58626c96022747c7cff3cf2bb097420dc2d775e32b168b9ef",
+   "storage": "git"
+  },
+  "S_T50": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/reproduction2026/data/tsp50_repro.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "c5cfa395bdc8a310573c20d75c8afa19cecc11a4",
+   "sha256": "c490ab2c73c17666e715f8f3c5ca7e23211341b80b453decdb30635c3a19a7af",
+   "storage": "git"
+  },
+  "S_QY": {
+   "repository": "authors' research repository (private)",
+   "path": "experiments/rerun2026/queue.yaml",
+   "branch": "cluster-experiments-v2",
+   "commit": "d71522cd0ec7b1851a73a5e3bb634447fe389ecc",
+   "sha256": "8561549259174e92d636530adb249f953f97fe134aff5e162d13765f45b4fd03",
+   "storage": "git"
+  },
+  "S_RB": {
+   "repository": "authors' research repository (private)",
+   "path": "scripts/cluster/run_benchmark_scaled.py",
+   "branch": "cluster-experiments-v2",
+   "commit": "5862a8e5aa1e7ddb4782f51b8465151c27aaa2b0",
+   "sha256": "d6a9f2d6e284b3eb32e20e3abcf0e9d472fddc631781dfad3eb39e6eaa8db19c",
+   "storage": "git"
+  },
+  "S_DEC5": {
+   "repository": "mp-qgnns (this repository)",
+   "path": "paper_results/tsp_decoder/tsp5-test.json",
+   "commit": "1def2a5c0a577409267b055177ccc2f371152c1a",
+   "sha256": "a37203ce72d222f8617395fc28ea0e685015b2dd0ce690b2a29784b45c27ce88",
+   "storage": "git"
+  },
+  "S_DEC10": {
+   "repository": "mp-qgnns (this repository)",
+   "path": "paper_results/tsp_decoder/tsp10-test.json",
+   "commit": "1def2a5c0a577409267b055177ccc2f371152c1a",
+   "sha256": "b60c684227e68e90337f1e4df858c960dcf4d67499510b6390c29b9b5896b455",
+   "storage": "git"
+  },
+  "S_DEC20": {
+   "repository": "mp-qgnns (this repository)",
+   "path": "paper_results/tsp_decoder/tsp20-test.json",
+   "commit": "1def2a5c0a577409267b055177ccc2f371152c1a",
+   "sha256": "a00a932711fd5447e471d96db43d679cd798ba41bed9f88980f8ce65a60ecdb7",
+   "storage": "git"
+  },
+  "S_DEC30": {
+   "repository": "mp-qgnns (this repository)",
+   "path": "paper_results/tsp_decoder/tsp30-test.json",
+   "commit": "1def2a5c0a577409267b055177ccc2f371152c1a",
+   "sha256": "12d52ed9912ae44bcf694805faab59aa54e9ccf0eb48da235a7af3775137b430",
+   "storage": "git"
+  },
+  "S_DEC50": {
+   "repository": "mp-qgnns (this repository)",
+   "path": "paper_results/tsp_decoder/tsp50-test.json",
+   "commit": "1def2a5c0a577409267b055177ccc2f371152c1a",
+   "sha256": "a49c1c3a729bd6ac84c55f18aab6bf8a5ab07a023e415ae0ba015dfcde594dca",
+   "storage": "git"
+  }
+ },
+ "script": "python experiments/tsp_decoder.py verify-records (tour ratios); python experiments/run_tsp.py --n-cities N (retraining)",
+ "notes": [
+  "Validation BCE: val_bce of the July 2026 benchmark records (S_T5 ... S_T50), the best checkpoint of each seed.",
+  "Tour ratio: seed means of the five-start decoder records in paper_results/tsp_decoder (beam width 2,000, 2,000 test instances per seed).",
+  "extra.best_epoch_0_based is the checkpoint epoch, counted from 0. Training stops 50 epochs after the best epoch (patience 50, S_RB line 287), at the epoch budget, or at the job time limit.",
+  "Recorded end events: N = 20: All five runs ended at the 72-hour job limit: seeds 44, 45 and 46 timed out (S_QY lines 153, 683, 710); seeds 42 and 43 were cancelled about 12 minutes before the limit, at epochs 166 and 153, after 14 and 20 epochs without improvement (S_QY lines 343-348). N = 50: Seed 44 reached its 96-hour job limit near epoch 322 (best epoch 305). Seed 45 stalled in its data loader at epoch 170 after 49 epochs without improvement and was stopped (best epoch 121) (S_QY line 768)."
+ ],
+ "gaps": [
+  "No record states the end reason of each run at N = 30 or of N = 50 seed 43 without contradiction: S_QY line 508 says 'natural max-epoch=1000 end' for all five N = 30 seeds, while the best epochs of seeds 44 and 46 (181 and 433) imply an early stop under patience 50."
+ ]
+}

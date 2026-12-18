@@ -1,0 +1,205 @@
+{
+ "id": "supp_note_03_cfi",
+ "location": "Supplementary Note 3 text and Fig. 2(a)",
+ "label": null,
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "551-553"
+ },
+ "title": "CFI(K3): QGNN climb and the GIN and PPGN baselines",
+ "ddof": 0,
+ "statistic": "mean ± SD over 5 seeds (QGNN) or 15 runs (baselines), divisor n (SI Note 3)",
+ "rows": [
+  {
+   "label": "QGNN, j = 1",
+   "cells": {
+    "Params (model + readout)": {
+     "paper": "3,029",
+     "value": 3029,
+     "source": "S_P"
+    },
+    "Test accuracy": {
+     "paper": "0.47 ± 0.08",
+     "per_seed": {
+      "0": 0.425,
+      "1": 0.45,
+      "2": 0.625,
+      "3": 0.425,
+      "4": 0.425
+     },
+     "source": "S_Q"
+    }
+   },
+   "extra": {
+    "invariance_spread_max_research": 0.0,
+    "invariance_spread_max_port": 0.0
+   }
+  },
+  {
+   "label": "QGNN, j = 2",
+   "cells": {
+    "Params (model + readout)": {
+     "paper": "3,157",
+     "value": 3157,
+     "source": "S_P"
+    },
+    "Test accuracy": {
+     "paper": "0.47 ± 0.08",
+     "per_seed": {
+      "0": 0.425,
+      "1": 0.45,
+      "2": 0.625,
+      "3": 0.425,
+      "4": 0.425
+     },
+     "source": "S_Q"
+    }
+   },
+   "extra": {
+    "invariance_spread_max_research": 0.0,
+    "invariance_spread_max_port": 0.0
+   }
+  },
+  {
+   "label": "QGNN, j = 3",
+   "cells": {
+    "Params (model + readout)": {
+     "paper": "3,285",
+     "value": 3285,
+     "source": "S_P"
+    },
+    "Test accuracy": {
+     "paper": "1.00 ± 0.00",
+     "per_seed": {
+      "0": 1.0,
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.0
+     },
+     "source": "S_Q"
+    }
+   },
+   "extra": {
+    "invariance_spread_max_research": 0.0007602111481812557,
+    "invariance_spread_max_port": 0.001609786277617431
+   }
+  },
+  {
+   "label": "GIN, 3 budgets x 5 seeds",
+   "cells": {
+    "Params (budgets)": {
+     "paper": "1,684, 3,676, 6,436",
+     "value": [
+      1684,
+      3676,
+      6436
+     ],
+     "source": "S_B"
+    },
+    "Test accuracy": {
+     "paper": "0.45 ± 0.07",
+     "per_seed": {
+      "1684/0": 0.425,
+      "1684/1": 0.45,
+      "1684/2": 0.375,
+      "1684/3": 0.575,
+      "1684/4": 0.425,
+      "3676/0": 0.575,
+      "3676/1": 0.55,
+      "3676/2": 0.375,
+      "3676/3": 0.425,
+      "3676/4": 0.425,
+      "6436/0": 0.425,
+      "6436/1": 0.55,
+      "6436/2": 0.375,
+      "6436/3": 0.425,
+      "6436/4": 0.425
+     },
+     "source": "S_B"
+    }
+   }
+  },
+  {
+   "label": "PPGN, 3 budgets x 5 seeds",
+   "cells": {
+    "Params (budgets)": {
+     "paper": "1,329, 2,209, 4,097",
+     "value": [
+      1329,
+      2209,
+      4097
+     ],
+     "source": "S_B"
+    },
+    "Test accuracy": {
+     "paper": "0.49 ± 0.08",
+     "per_seed": {
+      "1329/0": 0.575,
+      "1329/1": 0.55,
+      "1329/2": 0.375,
+      "1329/3": 0.575,
+      "1329/4": 0.425,
+      "2209/0": 0.425,
+      "2209/1": 0.55,
+      "2209/2": 0.375,
+      "2209/3": 0.575,
+      "2209/4": 0.425,
+      "4097/0": 0.575,
+      "4097/1": 0.55,
+      "4097/2": 0.375,
+      "4097/3": 0.575,
+      "4097/4": 0.425
+     },
+     "source": "S_B"
+    }
+   }
+  }
+ ],
+ "text_values": [
+  {
+   "location": "SI line 553",
+   "paper": "order 1e-3",
+   "what": "output spread under relabelling at j = 3",
+   "values": [
+    0.0007602111481812557,
+    0.001609786277617431
+   ]
+  }
+ ],
+ "sources": {
+  "S_Q": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/reproduction2026/data/cfi_k3_qgnn_repro.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "d15b77bd55dceff2a7ae9f0047b6e618ae145555",
+   "sha256": "c8837daca5bc8c30015944dd2184f35e9fe365f9aff499c38384abea4504d8e5",
+   "storage": "git"
+  },
+  "S_P": {
+   "repository": "mp-qgnns (this code), the authors' working copy",
+   "path": "results/cfi_climb_k3.json",
+   "commit": null,
+   "produced_by_commit": "8515375-dirty",
+   "command": "run_cfi_climb.py",
+   "sha256": "8ae3ad001fed55091f4d40d97c5645ae7d00a30606bf1f07c352d8baa728f6bd",
+   "storage": "result record on disk (results/ is gitignored)"
+  },
+  "S_B": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/reproduction2026/data/cfi_k3_baselines_repro.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "dea0392c7ae970a689e8c9657aef7390851a817e",
+   "sha256": "31a306e4e9688eed88ae33026a5051b3ccecdcdedf50e6439f0624ce8fc7d048",
+   "storage": "git"
+  }
+ },
+ "script": "python experiments/run_cfi_climb.py; python experiments/run_cfi_baselines.py",
+ "notes": [
+  "Per-seed accuracies: research rerun of 2026-10-05 (S_Q); the public-code record S_P holds the same per-seed values.",
+  "Parameter counts: model parameters of S_P plus the 2 trained readout parameters. S_Q stores 3,190 / 3,318 / 3,446, which count a head that the climb does not use.",
+  "Baseline per_seed keys are '<parameters>/<seed>'."
+ ],
+ "gaps": []
+}

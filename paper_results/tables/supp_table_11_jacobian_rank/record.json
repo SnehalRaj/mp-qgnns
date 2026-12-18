@@ -1,0 +1,153 @@
+{
+ "id": "supp_table_11_jacobian_rank",
+ "location": "Supplementary Table 11",
+ "label": "tab:rdm_rank",
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "1059-1074"
+ },
+ "title": "Jacobian rank of the embedding-to-1-RDM map",
+ "ddof": null,
+ "statistic": "deterministic ranks",
+ "rows": [
+  {
+   "label": "(D, k) = (6, 2)",
+   "cells": {
+    "binom(D,k) - 1": {
+     "paper": "14",
+     "value": 14,
+     "source": "analytic"
+    },
+    "D(D+1)/2 - 1": {
+     "paper": "20",
+     "value": 20,
+     "source": "analytic"
+    },
+    "rank": {
+     "paper": "14",
+     "source": "S1",
+     "value": 14,
+     "per_state": [
+      14,
+      14,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "label": "(D, k) = (6, 3)",
+   "cells": {
+    "binom(D,k) - 1": {
+     "paper": "19",
+     "value": 19,
+     "source": "analytic"
+    },
+    "D(D+1)/2 - 1": {
+     "paper": "20",
+     "value": 20,
+     "source": "analytic"
+    },
+    "rank": {
+     "paper": "18",
+     "source": "S1",
+     "value": 18,
+     "per_state": [
+      18,
+      18,
+      18
+     ]
+    }
+   }
+  },
+  {
+   "label": "(D, k) = (8, 3)",
+   "cells": {
+    "binom(D,k) - 1": {
+     "paper": "55",
+     "value": 55,
+     "source": "analytic"
+    },
+    "D(D+1)/2 - 1": {
+     "paper": "35",
+     "value": 35,
+     "source": "analytic"
+    },
+    "rank": {
+     "paper": "35",
+     "source": "S1",
+     "value": 35,
+     "per_state": [
+      35,
+      35,
+      35
+     ]
+    }
+   }
+  },
+  {
+   "label": "(D, k) = (8, 4)",
+   "cells": {
+    "binom(D,k) - 1": {
+     "paper": "69",
+     "value": 69,
+     "source": "analytic"
+    },
+    "D(D+1)/2 - 1": {
+     "paper": "35",
+     "value": 35,
+     "source": "analytic"
+    },
+    "rank": {
+     "paper": "35",
+     "source": "S1",
+     "value": 35,
+     "per_state": [
+      35,
+      35,
+      35
+     ]
+    }
+   }
+  },
+  {
+   "label": "(D, k) = (10, 5)",
+   "cells": {
+    "binom(D,k) - 1": {
+     "paper": "251",
+     "value": 251,
+     "source": "analytic"
+    },
+    "D(D+1)/2 - 1": {
+     "paper": "54",
+     "value": 54,
+     "source": "analytic"
+    },
+    "rank": {
+     "paper": "54",
+     "source": null,
+     "value": null,
+     "gap": "no saved record; run_si_checks.py --only jacobian computes it"
+    }
+   }
+  }
+ ],
+ "text_values": [],
+ "sources": {
+  "S1": {
+   "repository": "authors' research repository (private)",
+   "path": "feedback/submission-2026-10-10-audit/readout-checks.json",
+   "commit": null,
+   "sha256": "abd028f35cec9de9100fef0b30246c805e91a16d4c2d6e452517a568c78e4b27",
+   "storage": "working tree only, not under version control"
+  }
+ },
+ "script": "python experiments/run_si_checks.py --only jacobian",
+ "notes": [
+  "S1 holds the rank at three random states per (D, k)."
+ ],
+ "gaps": [
+  "The (10, 5) rank and the D <= 10 sweep of the text have no saved record."
+ ]
+}

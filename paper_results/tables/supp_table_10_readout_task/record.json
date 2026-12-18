@@ -1,0 +1,481 @@
+{
+ "id": "supp_table_10_readout_task",
+ "location": "Supplementary Table 10",
+ "label": "tab:supp_panel_b",
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "994-1013"
+ },
+ "title": "Tour quality of the trained TSP-5 QGNN under each measurement strategy",
+ "ddof": 1,
+ "statistic": "seed means over 3 seeds (42, 456, 1024); the table shows no spread",
+ "rows": [
+  {
+   "label": "Amplitude",
+   "cells": {
+    "Feat.": {
+     "paper": "20",
+     "value": 20,
+     "source": "S1"
+    },
+    "Exact BCE": {
+     "paper": "0.176",
+     "per_seed": {
+      "42": 0.17313465476036072,
+      "456": 0.17736420035362244,
+      "1024": 0.17628169059753418
+     },
+     "source": "S1"
+    },
+    "Exact tour": {
+     "paper": "1.003",
+     "per_seed": {
+      "42": 1.0032502,
+      "456": 1.0034428,
+      "1024": 1.0034496
+     },
+     "source": "S1"
+    },
+    "5e4 shots BCE": {
+     "paper": "---",
+     "value": null,
+     "source": null,
+     "note": "not collected at this budget (caption)"
+    },
+    "5e4 shots tour": {
+     "paper": "---",
+     "value": null,
+     "source": null,
+     "note": "not collected at this budget (caption)"
+    },
+    "1e4 shots BCE": {
+     "paper": "---",
+     "value": null,
+     "source": null,
+     "note": "not collected at this budget (caption)"
+    },
+    "1e4 shots tour": {
+     "paper": "---",
+     "value": null,
+     "source": null,
+     "note": "not collected at this budget (caption)"
+    },
+    "1e3 shots BCE": {
+     "paper": "---",
+     "value": null,
+     "source": null,
+     "note": "not collected at this budget (caption)"
+    },
+    "1e3 shots tour": {
+     "paper": "---",
+     "value": null,
+     "source": null,
+     "note": "not collected at this budget (caption)"
+    }
+   },
+   "extra": {
+    "head_params": {
+     "42": 5377,
+     "456": 5377,
+     "1024": 5377
+    },
+    "producer_key": "amplitude"
+   }
+  },
+  {
+   "label": "Embedding Z+ZZ",
+   "cells": {
+    "Feat.": {
+     "paper": "21",
+     "value": 21,
+     "source": "S1"
+    },
+    "Exact BCE": {
+     "paper": "0.391",
+     "per_seed": {
+      "42": 0.4481361508369446,
+      "456": 0.2733094096183777,
+      "1024": 0.4515857398509979
+     },
+     "source": "S1"
+    },
+    "Exact tour": {
+     "paper": "1.043",
+     "per_seed": {
+      "42": 1.0598923,
+      "456": 1.0101787,
+      "1024": 1.0592775
+     },
+     "source": "S1"
+    },
+    "5e4 shots BCE": {
+     "paper": "0.392",
+     "per_seed": {
+      "42": 0.4489948332309723,
+      "456": 0.2744915187358856,
+      "1024": 0.452291339635849
+     },
+     "source": "S1"
+    },
+    "5e4 shots tour": {
+     "paper": "1.044",
+     "per_seed": {
+      "42": 1.061267614364624,
+      "456": 1.0103951692581177,
+      "1024": 1.059529423713684
+     },
+     "source": "S1"
+    },
+    "1e4 shots BCE": {
+     "paper": "0.396",
+     "per_seed": {
+      "42": 0.45290662050247193,
+      "456": 0.2791778862476349,
+      "1024": 0.45487974882125853
+     },
+     "source": "S1"
+    },
+    "1e4 shots tour": {
+     "paper": "1.044",
+     "per_seed": {
+      "42": 1.0625431537628174,
+      "456": 1.0107091665267944,
+      "1024": 1.0602340698242188
+     },
+     "source": "S1"
+    },
+    "1e3 shots BCE": {
+     "paper": "0.436",
+     "per_seed": {
+      "42": 0.49547611474990844,
+      "456": 0.3291979432106018,
+      "1024": 0.48392064571380616
+     },
+     "source": "S1"
+    },
+    "1e3 shots tour": {
+     "paper": "1.054",
+     "per_seed": {
+      "42": 1.0766980648040771,
+      "456": 1.016893744468689,
+      "1024": 1.069435954093933
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "head_params": {
+     "42": 5369,
+     "456": 5369,
+     "1024": 5369
+    },
+    "producer_key": "emb_zz"
+   }
+  },
+  {
+   "label": "Deterministic HF",
+   "cells": {
+    "Feat.": {
+     "paper": "36",
+     "value": 36,
+     "source": "S1"
+    },
+    "Exact BCE": {
+     "paper": "0.239",
+     "per_seed": {
+      "42": 0.23497065901756287,
+      "456": 0.21888349950313568,
+      "1024": 0.2618795931339264
+     },
+     "source": "S1"
+    },
+    "Exact tour": {
+     "paper": "1.006",
+     "per_seed": {
+      "42": 1.0056807,
+      "456": 1.0046693,
+      "1024": 1.0071149
+     },
+     "source": "S1"
+    },
+    "5e4 shots BCE": {
+     "paper": "0.247",
+     "per_seed": {
+      "42": 0.24278868436813356,
+      "456": 0.23104124665260314,
+      "1024": 0.26764155030250547
+     },
+     "source": "S1"
+    },
+    "5e4 shots tour": {
+     "paper": "1.006",
+     "per_seed": {
+      "42": 1.0061002969741821,
+      "456": 1.0053966045379639,
+      "1024": 1.007567048072815
+     },
+     "source": "S1"
+    },
+    "1e4 shots BCE": {
+     "paper": "0.281",
+     "per_seed": {
+      "42": 0.2750394940376282,
+      "456": 0.2772479474544525,
+      "1024": 0.29177564978599546
+     },
+     "source": "S1"
+    },
+    "1e4 shots tour": {
+     "paper": "1.008",
+     "per_seed": {
+      "42": 1.0078798532485962,
+      "456": 1.008136510848999,
+      "1024": 1.0091509819030762
+     },
+     "source": "S1"
+    },
+    "1e3 shots BCE": {
+     "paper": "0.643",
+     "per_seed": {
+      "42": 0.6350689649581909,
+      "456": 0.7330565929412842,
+      "1024": 0.5610791802406311
+     },
+     "source": "S1"
+    },
+    "1e3 shots tour": {
+     "paper": "1.043",
+     "per_seed": {
+      "42": 1.0404067039489746,
+      "456": 1.047385811805725,
+      "1024": 1.0398972034454346
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "head_params": {
+     "42": 5329,
+     "456": 5329,
+     "1024": 5329
+    },
+    "producer_key": "hf"
+   }
+  },
+  {
+   "label": "Matchgate shadow",
+   "cells": {
+    "Feat.": {
+     "paper": "36",
+     "value": 36,
+     "source": "S1"
+    },
+    "Exact BCE": {
+     "paper": "0.239",
+     "per_seed": {
+      "42": 0.23497065901756287,
+      "456": 0.21888349950313568,
+      "1024": 0.2618795931339264
+     },
+     "source": "S1"
+    },
+    "Exact tour": {
+     "paper": "1.006",
+     "per_seed": {
+      "42": 1.0056807,
+      "456": 1.0046693,
+      "1024": 1.0071149
+     },
+     "source": "S1"
+    },
+    "5e4 shots BCE": {
+     "paper": "0.262",
+     "per_seed": {
+      "42": 0.2566643118858337,
+      "456": 0.2517410457134247,
+      "1024": 0.2782273769378662
+     },
+     "source": "S1"
+    },
+    "5e4 shots tour": {
+     "paper": "1.007",
+     "per_seed": {
+      "42": 1.0068359375,
+      "456": 1.006716251373291,
+      "1024": 1.008209466934204
+     },
+     "source": "S1"
+    },
+    "1e4 shots BCE": {
+     "paper": "0.355",
+     "per_seed": {
+      "42": 0.3454118430614471,
+      "456": 0.3762567937374115,
+      "1024": 0.3446419894695282
+     },
+     "source": "S1"
+    },
+    "1e4 shots tour": {
+     "paper": "1.014",
+     "per_seed": {
+      "42": 1.013157606124878,
+      "456": 1.01543128490448,
+      "1024": 1.0136770009994507
+     },
+     "source": "S1"
+    },
+    "1e3 shots BCE": {
+     "paper": "1.247",
+     "per_seed": {
+      "42": 1.271372628211975,
+      "456": 1.4184092283248901,
+      "1024": 1.0507808446884155
+     },
+     "source": "S1"
+    },
+    "1e3 shots tour": {
+     "paper": "1.099",
+     "per_seed": {
+      "42": 1.098019003868103,
+      "456": 1.1012732982635498,
+      "1024": 1.097755789756775
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "head_params": {
+     "42": 5329,
+     "456": 5329,
+     "1024": 5329
+    },
+    "producer_key": "rdm"
+   }
+  },
+  {
+   "label": "Node <ZiZj>",
+   "cells": {
+    "Feat.": {
+     "paper": "5",
+     "value": 5,
+     "source": "S1"
+    },
+    "Exact BCE": {
+     "paper": "0.574",
+     "per_seed": {
+      "42": 0.5874084234237671,
+      "456": 0.6120797991752625,
+      "1024": 0.5238271951675415
+     },
+     "source": "S1"
+    },
+    "Exact tour": {
+     "paper": "1.104",
+     "per_seed": {
+      "42": 1.1187729,
+      "456": 1.0898532,
+      "1024": 1.1033912
+     },
+     "source": "S1"
+    },
+    "5e4 shots BCE": {
+     "paper": "0.582",
+     "per_seed": {
+      "42": 0.5955709099769593,
+      "456": 0.6211956143379211,
+      "1024": 0.5290006756782532
+     },
+     "source": "S1"
+    },
+    "5e4 shots tour": {
+     "paper": "1.110",
+     "per_seed": {
+      "42": 1.1240155696868896,
+      "456": 1.099745750427246,
+      "1024": 1.1059805154800415
+     },
+     "source": "S1"
+    },
+    "1e4 shots BCE": {
+     "paper": "0.609",
+     "per_seed": {
+      "42": 0.6231615304946899,
+      "456": 0.6556501030921936,
+      "1024": 0.5471417784690857
+     },
+     "source": "S1"
+    },
+    "1e4 shots tour": {
+     "paper": "1.126",
+     "per_seed": {
+      "42": 1.1391870975494385,
+      "456": 1.1247806549072266,
+      "1024": 1.1130386590957642
+     },
+     "source": "S1"
+    },
+    "1e3 shots BCE": {
+     "paper": "0.829",
+     "per_seed": {
+      "42": 0.8220617055892945,
+      "456": 0.9804947733879089,
+      "1024": 0.6844336509704589
+     },
+     "source": "S1"
+    },
+    "1e3 shots tour": {
+     "paper": "1.177",
+     "per_seed": {
+      "42": 1.188232660293579,
+      "456": 1.1867733001708984,
+      "1024": 1.1567904949188232
+     },
+     "source": "S1"
+    }
+   },
+   "extra": {
+    "head_params": {
+     "42": 5377,
+     "456": 5377,
+     "1024": 5377
+    },
+    "producer_key": "zz"
+   }
+  }
+ ],
+ "text_values": [
+  {
+   "location": "SI line 1015",
+   "paper": "7.4",
+   "what": "exact-feature optimality gap of Z+ZZ over that of the matchgate readouts",
+   "derived": "gap_ratio",
+   "of": [
+    [
+     "Embedding Z+ZZ",
+     "Exact tour"
+    ],
+    [
+     "Matchgate shadow",
+     "Exact tour"
+    ]
+   ]
+  }
+ ],
+ "sources": {
+  "S1": {
+   "repository": "authors' research repository (private)",
+   "path": "results/measurement_comparison/comparison_20260426_141003.json",
+   "commit": null,
+   "sha256": "361fbabbf9e8f800071b52d701556221f0d843a628f39cc9dab599ebf2081a9b",
+   "storage": "working tree only, not under version control"
+  }
+ },
+ "script": "python experiments/run_readout_task.py",
+ "notes": [
+  "Finite-shot entries average 5 noise draws per seed (bce_mean, tour_ratio_mean of S1).",
+  "The producer key rdm is the matchgate-shadow row; the shadow and HF rows coincide with exact features.",
+  "The QGNNs have validation BCE 0.1810, 0.1837, 0.1843 (seeds 42, 456, 1024)."
+ ],
+ "gaps": []
+}

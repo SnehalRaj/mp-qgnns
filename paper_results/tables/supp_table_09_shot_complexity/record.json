@@ -1,0 +1,62 @@
+{
+ "id": "supp_table_09_shot_complexity",
+ "location": "Supplementary Table 9",
+ "label": "tab:supp_cost",
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "912-926"
+ },
+ "title": "Per-strategy shot complexity for full-feature recovery",
+ "ddof": null,
+ "statistic": "asymptotic bounds",
+ "rows": [
+  {
+   "label": "Amplitude",
+   "cells": {
+    "Shots": {
+     "paper": "O(binom(D,k)/eps^2)",
+     "value": null,
+     "source": "analytic"
+    }
+   }
+  },
+  {
+   "label": "Embedding Z+ZZ",
+   "cells": {
+    "Shots": {
+     "paper": "O(D^2/eps^2)",
+     "value": null,
+     "source": "analytic"
+    }
+   }
+  },
+  {
+   "label": "Deterministic HF",
+   "cells": {
+    "Shots": {
+     "paper": "O(D^3/eps^2)",
+     "value": null,
+     "source": "analytic"
+    }
+   }
+  },
+  {
+   "label": "Matchgate shadow",
+   "cells": {
+    "Shots": {
+     "paper": "O(D^3/eps^2)",
+     "value": null,
+     "source": "analytic"
+    }
+   }
+  }
+ ],
+ "text_values": [],
+ "sources": {},
+ "script": "none: analytic",
+ "notes": [
+  "The table holds asymptotic bounds; no run produces it."
+ ],
+ "gaps": []
+}

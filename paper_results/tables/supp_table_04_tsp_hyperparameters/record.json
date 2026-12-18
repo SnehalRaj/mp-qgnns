@@ -1,0 +1,444 @@
+{
+ "id": "supp_table_04_tsp_hyperparameters",
+ "location": "Supplementary Table 4",
+ "label": "tab:si_tsp_hparams",
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "594-616"
+ },
+ "title": "QGNN hyperparameters per TSP size",
+ "ddof": null,
+ "statistic": "settings, no statistic",
+ "rows": [
+  {
+   "label": "D",
+   "cells": {
+    "TSP-5": {
+     "paper": "6",
+     "value": 6,
+     "source": "fixed (D, k) = (6, 3); configs.TSP_CONFIGS"
+    },
+    "TSP-10": {
+     "paper": "6",
+     "value": 6,
+     "source": "fixed (D, k) = (6, 3); configs.TSP_CONFIGS"
+    },
+    "TSP-20": {
+     "paper": "6",
+     "value": 6,
+     "source": "fixed (D, k) = (6, 3); configs.TSP_CONFIGS"
+    },
+    "TSP-30": {
+     "paper": "6",
+     "value": 6,
+     "source": "fixed (D, k) = (6, 3); configs.TSP_CONFIGS"
+    },
+    "TSP-50": {
+     "paper": "6",
+     "value": 6,
+     "source": "fixed (D, k) = (6, 3); configs.TSP_CONFIGS"
+    }
+   }
+  },
+  {
+   "label": "k",
+   "cells": {
+    "TSP-5": {
+     "paper": "3",
+     "value": 3,
+     "source": "fixed (D, k) = (6, 3); configs.TSP_CONFIGS"
+    },
+    "TSP-10": {
+     "paper": "3",
+     "value": 3,
+     "source": "fixed (D, k) = (6, 3); configs.TSP_CONFIGS"
+    },
+    "TSP-20": {
+     "paper": "3",
+     "value": 3,
+     "source": "fixed (D, k) = (6, 3); configs.TSP_CONFIGS"
+    },
+    "TSP-30": {
+     "paper": "3",
+     "value": 3,
+     "source": "fixed (D, k) = (6, 3); configs.TSP_CONFIGS"
+    },
+    "TSP-50": {
+     "paper": "3",
+     "value": 3,
+     "source": "fixed (D, k) = (6, 3); configs.TSP_CONFIGS"
+    }
+   }
+  },
+  {
+   "label": "Layers L",
+   "cells": {
+    "TSP-5": {
+     "paper": "2",
+     "value": 2,
+     "source": "S_T5"
+    },
+    "TSP-10": {
+     "paper": "1",
+     "value": 1,
+     "source": "S_T10"
+    },
+    "TSP-20": {
+     "paper": "1",
+     "value": 1,
+     "source": "S_H20"
+    },
+    "TSP-30": {
+     "paper": "1",
+     "value": 1,
+     "source": "S_G30"
+    },
+    "TSP-50": {
+     "paper": "2",
+     "value": 2,
+     "source": "S_G50"
+    }
+   }
+  },
+  {
+   "label": "Pyramids per layer P",
+   "cells": {
+    "TSP-5": {
+     "paper": "2",
+     "value": 2,
+     "source": "S_T5"
+    },
+    "TSP-10": {
+     "paper": "1",
+     "value": 1,
+     "source": "S_T10"
+    },
+    "TSP-20": {
+     "paper": "4",
+     "value": 4,
+     "source": "S_H20"
+    },
+    "TSP-30": {
+     "paper": "4",
+     "value": 4,
+     "source": "S_G30"
+    },
+    "TSP-50": {
+     "paper": "4",
+     "value": 4,
+     "source": "S_G50"
+    }
+   }
+  },
+  {
+   "label": "Readout hidden dimension",
+   "cells": {
+    "TSP-5": {
+     "paper": "64",
+     "value": 64,
+     "source": "S_T5"
+    },
+    "TSP-10": {
+     "paper": "128",
+     "value": 128,
+     "source": "S_T10"
+    },
+    "TSP-20": {
+     "paper": "128",
+     "value": 128,
+     "source": "S_H20"
+    },
+    "TSP-30": {
+     "paper": "128",
+     "value": 128,
+     "source": "S_G30"
+    },
+    "TSP-50": {
+     "paper": "256",
+     "value": 256,
+     "source": "S_G50"
+    }
+   }
+  },
+  {
+   "label": "Epochs (max)",
+   "cells": {
+    "TSP-5": {
+     "paper": "300",
+     "value": 300,
+     "source": "S_RB"
+    },
+    "TSP-10": {
+     "paper": "500",
+     "value": 500,
+     "source": "S_RB"
+    },
+    "TSP-20": {
+     "paper": "800",
+     "value": 800,
+     "source": "S_RB"
+    },
+    "TSP-30": {
+     "paper": "1000",
+     "value": 1000,
+     "source": "S_RB"
+    },
+    "TSP-50": {
+     "paper": "1200",
+     "value": 1200,
+     "source": "S_RB"
+    }
+   }
+  },
+  {
+   "label": "Learning rate",
+   "cells": {
+    "TSP-5": {
+     "paper": "5e-3",
+     "value": 0.005,
+     "source": "S_T5"
+    },
+    "TSP-10": {
+     "paper": "9.5e-4",
+     "value": 0.00095,
+     "source": "S_T10"
+    },
+    "TSP-20": {
+     "paper": "2.3e-3",
+     "value": 0.002318805386664753,
+     "source": "S_H20"
+    },
+    "TSP-30": {
+     "paper": "2.3e-3",
+     "value": 0.002318805386664753,
+     "source": "S_G30"
+    },
+    "TSP-50": {
+     "paper": "4.2e-3",
+     "value": 0.004166486589824649,
+     "source": "S_G50"
+    }
+   }
+  },
+  {
+   "label": "Weight decay",
+   "cells": {
+    "TSP-5": {
+     "paper": "0",
+     "value": 0,
+     "source": "S_T5"
+    },
+    "TSP-10": {
+     "paper": "3.8e-5",
+     "value": 3.8e-05,
+     "source": "S_T10"
+    },
+    "TSP-20": {
+     "paper": "4.6e-5",
+     "value": 4.575187589479754e-05,
+     "source": "S_H20"
+    },
+    "TSP-30": {
+     "paper": "4.6e-5",
+     "value": 4.575187589479754e-05,
+     "source": "S_G30"
+    },
+    "TSP-50": {
+     "paper": "8.6e-5",
+     "value": 8.561905892072425e-05,
+     "source": "S_G50"
+    }
+   }
+  },
+  {
+   "label": "Batch size",
+   "cells": {
+    "TSP-5": {
+     "paper": "64",
+     "value": 64,
+     "source": "S_T5"
+    },
+    "TSP-10": {
+     "paper": "64",
+     "value": 64,
+     "source": "S_T10"
+    },
+    "TSP-20": {
+     "paper": "64",
+     "value": 64,
+     "source": "S_H20"
+    },
+    "TSP-30": {
+     "paper": "256",
+     "value": 256,
+     "source": "S_QY"
+    },
+    "TSP-50": {
+     "paper": "128",
+     "value": 128,
+     "source": "S_QY"
+    }
+   }
+  },
+  {
+   "label": "Beam width",
+   "cells": {
+    "TSP-5": {
+     "paper": "2000",
+     "value": 2000,
+     "source": "S_DC"
+    },
+    "TSP-10": {
+     "paper": "2000",
+     "value": 2000,
+     "source": "S_DC"
+    },
+    "TSP-20": {
+     "paper": "2000",
+     "value": 2000,
+     "source": "S_DC"
+    },
+    "TSP-30": {
+     "paper": "2000",
+     "value": 2000,
+     "source": "S_DC"
+    },
+    "TSP-50": {
+     "paper": "2000",
+     "value": 2000,
+     "source": "S_DC"
+    }
+   }
+  },
+  {
+   "label": "Trainable parameters",
+   "cells": {
+    "TSP-5": {
+     "paper": "5,813",
+     "value": 5813,
+     "source": "S_T5"
+    },
+    "TSP-10": {
+     "paper": "11,149",
+     "value": 11149,
+     "source": "S_T10"
+    },
+    "TSP-20": {
+     "paper": "11,399",
+     "value": 11399,
+     "source": "S_T20"
+    },
+    "TSP-30": {
+     "paper": "11,704",
+     "value": 11704,
+     "source": "S_T30"
+    },
+    "TSP-50": {
+     "paper": "23,486",
+     "value": 23486,
+     "source": "S_T50"
+    }
+   }
+  }
+ ],
+ "text_values": [],
+ "sources": {
+  "S_T5": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/reproduction2026/data/tsp05_repro.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "a4a85b2ccfb2bca849105fb9d62323377bc0a65e",
+   "sha256": "5ee53e73abdb4dcfd8da4afa1e7f60a63f2c3e808661abe422f4a2713dd8eef7",
+   "storage": "git"
+  },
+  "S_T10": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/reproduction2026/data/tsp10_repro.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "a4a85b2ccfb2bca849105fb9d62323377bc0a65e",
+   "sha256": "f8bc63d7a5b75573b5e9fecd9e0908abeddefcdf4a5c91d63794f767d3933c9e",
+   "storage": "git"
+  },
+  "S_T20": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/reproduction2026/data/tsp20_repro.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "c5cfa395bdc8a310573c20d75c8afa19cecc11a4",
+   "sha256": "053278b5ba4243182ffc201e3663a1fafb79b28d63e31368df1923c175de4c11",
+   "storage": "git"
+  },
+  "S_T30": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/reproduction2026/data/tsp30_repro.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "c5cfa395bdc8a310573c20d75c8afa19cecc11a4",
+   "sha256": "7e977db1a32ea4a58626c96022747c7cff3cf2bb097420dc2d775e32b168b9ef",
+   "storage": "git"
+  },
+  "S_T50": {
+   "repository": "authors' research repository (private)",
+   "path": "docs/paper/reproduction2026/data/tsp50_repro.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "c5cfa395bdc8a310573c20d75c8afa19cecc11a4",
+   "sha256": "c490ab2c73c17666e715f8f3c5ca7e23211341b80b453decdb30635c3a19a7af",
+   "storage": "git"
+  },
+  "S_H20": {
+   "repository": "authors' research repository (private)",
+   "path": "results/hpo/tsp20_hpo_20260414_015248.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "efb2b435aff41c2ccc3df3242ae050ef300f2aa2",
+   "sha256": "1ae529de8d217002d8e1dc33aeeabf0c21dc799ed9a8f8bbbc4fc959a2c8591b",
+   "storage": "git"
+  },
+  "S_G30": {
+   "repository": "authors' research repository (private)",
+   "path": "results/hpo/tsp30_gold.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "efb2b435aff41c2ccc3df3242ae050ef300f2aa2",
+   "sha256": "18d0f03ef24ba7b1be09bf37fb83c60b1fa5a6b27e8b778ef6d91896fa349d0f",
+   "storage": "git"
+  },
+  "S_G50": {
+   "repository": "authors' research repository (private)",
+   "path": "results/hpo/tsp50_gold.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "5862a8e5aa1e7ddb4782f51b8465151c27aaa2b0",
+   "sha256": "ebd56923c75528bf39349590b247d08da4d34cea1283a3d5ba0778518c103d5b",
+   "storage": "git"
+  },
+  "S_RB": {
+   "repository": "authors' research repository (private)",
+   "path": "scripts/cluster/run_benchmark_scaled.py",
+   "branch": "cluster-experiments-v2",
+   "commit": "5862a8e5aa1e7ddb4782f51b8465151c27aaa2b0",
+   "sha256": "d6a9f2d6e284b3eb32e20e3abcf0e9d472fddc631781dfad3eb39e6eaa8db19c",
+   "storage": "git"
+  },
+  "S_QY": {
+   "repository": "authors' research repository (private)",
+   "path": "experiments/rerun2026/queue.yaml",
+   "branch": "cluster-experiments-v2",
+   "commit": "d71522cd0ec7b1851a73a5e3bb634447fe389ecc",
+   "sha256": "8561549259174e92d636530adb249f953f97fe134aff5e162d13765f45b4fd03",
+   "storage": "git"
+  },
+  "S_DC": {
+   "repository": "mp-qgnns (this repository)",
+   "path": "paper_results/tsp_decoder/config.json",
+   "commit": "1def2a5c0a577409267b055177ccc2f371152c1a",
+   "sha256": "7deef0cee21b1d1ab6a7c08fe04b1641465d9f7799c5f7f4db7b2b8dd493f042",
+   "storage": "git"
+  }
+ },
+ "script": "none: src/mp_qgnns/configs.py (TSP_CONFIGS) holds these settings",
+ "notes": [
+  "N = 5 and N = 10: config.hpo_config of the July 2026 benchmark records (S_T5, S_T10).",
+  "N = 20: best trial (32) of the narrowed 50-trial Optuna search (S_H20). N = 30 reuses it (S_G30). N = 50: trial 0 of the TSP-50 search, retrained (S_G50).",
+  "The searches chose batch size 64 at N = 20, 30 and 50 (16 at N = 10, results/hpo/tsp10_hpo_20260331_091721.json, working tree only). The benchmark jobs passed --batch-size 256 at N = 30 and 128 at N = 50 (S_QY lines 508 and 769; slurm/benchmark_tsp30.sh and benchmark_tsp50.sh). At N = 10 the benchmark record S_T10 holds batch size 64.",
+  "Epochs (max) are MAX_EPOCHS of the benchmark driver (S_RB line 101).",
+  "Trainable parameters are n_params of the July 2026 benchmark records."
+ ],
+ "gaps": []
+}

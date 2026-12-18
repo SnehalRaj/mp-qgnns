@@ -1,0 +1,562 @@
+{
+ "id": "supp_table_08_gradient_variance",
+ "location": "Supplementary Table 8",
+ "label": "tab:si_trainability",
+ "manuscript": {
+  "file": "nmi_supplementary.tex (revised source, NMI review 2026-12)",
+  "sha256": "b2e45d1a9972c8eba52f391e0e9ec920ed8af5e0a9d6b82a7acf4499d9b4849c",
+  "lines": "840-878"
+ },
+ "title": "Gradient variance at random initialisation: N sweep at (6, 3) and D sweep at N = 10",
+ "ddof": null,
+ "statistic": "one sweep per cell, 200 initialisations; no spread",
+ "rows": [
+  {
+   "label": "N sweep, (D, k) = (6, 3), N = 5",
+   "key": {
+    "D": 6,
+    "k": 3,
+    "N": 5
+   },
+   "cells": {
+    "Var": {
+     "paper": "7.47e-4",
+     "value": 0.0007465718190360349,
+     "source": "S_DK"
+    }
+   },
+   "extra": {
+    "n_inits": 200,
+    "per_tensor_var": {
+     "trainable_layers.0.0.skew_params": 0.001060724607668817,
+     "trainable_layers.0.1.skew_params": 0.00104111700784415,
+     "trainable_layers.1.0.skew_params": 0.0010938659543171525,
+     "trainable_layers.1.1.skew_params": 0.001064903917722404,
+     "final_pyramid.angles_a": 0.0008396990015171468,
+     "final_pyramid.angles_b": 0.00011834901670226827,
+     "final_pyramid.angles_c": 7.343227480305359e-06
+    }
+   }
+  },
+  {
+   "label": "N sweep, (D, k) = (6, 3), N = 8",
+   "key": {
+    "D": 6,
+    "k": 3,
+    "N": 8
+   },
+   "cells": {
+    "Var": {
+     "paper": "6.26e-4",
+     "value": 0.000626447625433814,
+     "source": "S_DK"
+    }
+   },
+   "extra": {
+    "n_inits": 200,
+    "per_tensor_var": {
+     "trainable_layers.0.0.skew_params": 0.001038178219459951,
+     "trainable_layers.0.1.skew_params": 0.0010418837191537023,
+     "trainable_layers.1.0.skew_params": 0.001040845294483006,
+     "trainable_layers.1.1.skew_params": 0.0010159930679947138,
+     "final_pyramid.angles_a": 0.00012448350025806576,
+     "final_pyramid.angles_b": 0.00011628016363829374,
+     "final_pyramid.angles_c": 7.469413048966089e-06
+    }
+   }
+  },
+  {
+   "label": "N sweep, (D, k) = (6, 3), N = 10",
+   "key": {
+    "D": 6,
+    "k": 3,
+    "N": 10
+   },
+   "cells": {
+    "Var": {
+     "paper": "6.17e-4",
+     "value": 0.0006166785352174234,
+     "source": "S_DK"
+    }
+   },
+   "extra": {
+    "n_inits": 200,
+    "per_tensor_var": {
+     "trainable_layers.0.0.skew_params": 0.0010251282947137952,
+     "trainable_layers.0.1.skew_params": 0.0010100076906383038,
+     "trainable_layers.1.0.skew_params": 0.0010026100790128112,
+     "trainable_layers.1.1.skew_params": 0.0009851095965132117,
+     "final_pyramid.angles_a": 0.00017420219955965877,
+     "final_pyramid.angles_b": 0.00011243772314628586,
+     "final_pyramid.angles_c": 7.25416293789749e-06
+    }
+   }
+  },
+  {
+   "label": "N sweep, (D, k) = (6, 3), N = 12",
+   "key": {
+    "D": 6,
+    "k": 3,
+    "N": 12
+   },
+   "cells": {
+    "Var": {
+     "paper": "5.93e-4",
+     "value": 0.0005926356118704591,
+     "source": "S_DK"
+    }
+   },
+   "extra": {
+    "n_inits": 200,
+    "per_tensor_var": {
+     "trainable_layers.0.0.skew_params": 0.000967797648627311,
+     "trainable_layers.0.1.skew_params": 0.000974452996160835,
+     "trainable_layers.1.0.skew_params": 0.00099934171885252,
+     "trainable_layers.1.1.skew_params": 0.0009741133544594049,
+     "final_pyramid.angles_a": 0.0001163695051218383,
+     "final_pyramid.angles_b": 0.00011238278966629878,
+     "final_pyramid.angles_c": 3.991270205006003e-06
+    }
+   }
+  },
+  {
+   "label": "N sweep, (D, k) = (6, 3), N = 15",
+   "key": {
+    "D": 6,
+    "k": 3,
+    "N": 15
+   },
+   "cells": {
+    "Var": {
+     "paper": "5.82e-4",
+     "value": 0.0005816412902147151,
+     "source": "S_DK"
+    }
+   },
+   "extra": {
+    "n_inits": 200,
+    "per_tensor_var": {
+     "trainable_layers.0.0.skew_params": 0.0009568845853209496,
+     "trainable_layers.0.1.skew_params": 0.0009358717361465096,
+     "trainable_layers.1.0.skew_params": 0.0010087884729728103,
+     "trainable_layers.1.1.skew_params": 0.0009983587078750134,
+     "final_pyramid.angles_a": 5.969895937596448e-05,
+     "final_pyramid.angles_b": 0.00010620892862789333,
+     "final_pyramid.angles_c": 5.6776411838654894e-06
+    }
+   }
+  },
+  {
+   "label": "N sweep, (D, k) = (6, 3), N = 20",
+   "key": {
+    "D": 6,
+    "k": 3,
+    "N": 20
+   },
+   "cells": {
+    "Var": {
+     "paper": "5.48e-4",
+     "value": 0.0005481469695821163,
+     "source": "S_DK"
+    }
+   },
+   "extra": {
+    "n_inits": 200,
+    "per_tensor_var": {
+     "trainable_layers.0.0.skew_params": 0.0008950227056629956,
+     "trainable_layers.0.1.skew_params": 0.0009033089154399931,
+     "trainable_layers.1.0.skew_params": 0.0009677986963652074,
+     "trainable_layers.1.1.skew_params": 0.000927017186768353,
+     "final_pyramid.angles_a": 3.8789490645285696e-05,
+     "final_pyramid.angles_b": 9.794637298909947e-05,
+     "final_pyramid.angles_c": 7.14541920388001e-06
+    }
+   }
+  },
+  {
+   "label": "N sweep, (D, k) = (6, 3), N = 25",
+   "key": {
+    "D": 6,
+    "k": 3,
+    "N": 25
+   },
+   "cells": {
+    "Var": {
+     "paper": "5.68e-4",
+     "value": 0.000568120466531192,
+     "source": "S_DK"
+    }
+   },
+   "extra": {
+    "n_inits": 200,
+    "per_tensor_var": {
+     "trainable_layers.0.0.skew_params": 0.0009676057961769402,
+     "trainable_layers.0.1.skew_params": 0.0009538675076328218,
+     "trainable_layers.1.0.skew_params": 0.0009680433431640267,
+     "trainable_layers.1.1.skew_params": 0.000964004488196224,
+     "final_pyramid.angles_a": 1.9963490558438934e-05,
+     "final_pyramid.angles_b": 9.832062642090023e-05,
+     "final_pyramid.angles_c": 5.038013568992028e-06
+    }
+   }
+  },
+  {
+   "label": "N sweep, (D, k) = (6, 3), N = 30",
+   "key": {
+    "D": 6,
+    "k": 3,
+    "N": 30
+   },
+   "cells": {
+    "Var": {
+     "paper": "5.35e-4",
+     "value": 0.0005350813067447494,
+     "source": "S_DK"
+    }
+   },
+   "extra": {
+    "n_inits": 200,
+    "per_tensor_var": {
+     "trainable_layers.0.0.skew_params": 0.0009053162066265941,
+     "trainable_layers.0.1.skew_params": 0.0009053322137333453,
+     "trainable_layers.1.0.skew_params": 0.0009126411168836057,
+     "trainable_layers.1.1.skew_params": 0.0008954777731560171,
+     "final_pyramid.angles_a": 1.8094991901307367e-05,
+     "final_pyramid.angles_b": 9.810928895603865e-05,
+     "final_pyramid.angles_c": 1.0597555956337601e-05
+    }
+   }
+  },
+  {
+   "label": "N sweep, (D, k) = (6, 3), N = 40",
+   "key": {
+    "D": 6,
+    "k": 3,
+    "N": 40
+   },
+   "cells": {
+    "Var": {
+     "paper": "4.35e-4",
+     "value": 0.00043464056888556764,
+     "source": "S_DK"
+    }
+   },
+   "extra": {
+    "n_inits": 200,
+    "per_tensor_var": {
+     "trainable_layers.0.0.skew_params": 0.0007412368431687355,
+     "trainable_layers.0.1.skew_params": 0.0007469535921700299,
+     "trainable_layers.1.0.skew_params": 0.0007280545542016625,
+     "trainable_layers.1.1.skew_params": 0.0007423723000101745,
+     "final_pyramid.angles_a": 7.3551841524022166e-06,
+     "final_pyramid.angles_b": 7.292113150469959e-05,
+     "final_pyramid.angles_c": 3.590376991269295e-06
+    }
+   }
+  },
+  {
+   "label": "N sweep, (D, k) = (6, 3), N = 50",
+   "key": {
+    "D": 6,
+    "k": 3,
+    "N": 50
+   },
+   "cells": {
+    "Var": {
+     "paper": "4.26e-4",
+     "value": 0.0004259024716962553,
+     "source": "S_DK"
+    }
+   },
+   "extra": {
+    "n_inits": 200,
+    "per_tensor_var": {
+     "trainable_layers.0.0.skew_params": 0.0007297581760212779,
+     "trainable_layers.0.1.skew_params": 0.0007205223082564771,
+     "trainable_layers.1.0.skew_params": 0.0007180960383266211,
+     "trainable_layers.1.1.skew_params": 0.0007202043780125678,
+     "final_pyramid.angles_a": 4.073513082403224e-06,
+     "final_pyramid.angles_b": 8.381825318792835e-05,
+     "final_pyramid.angles_c": 4.8446349865116645e-06
+    }
+   }
+  },
+  {
+   "label": "D sweep, N = 10, D = 4",
+   "key": {
+    "D": 4,
+    "k": 2,
+    "N": 10
+   },
+   "cells": {
+    "binom(D, k)": {
+     "paper": "6",
+     "value": 6,
+     "source": "analytic"
+    },
+    "Var": {
+     "paper": "2.76e-3",
+     "value": 0.002764944710829046,
+     "source": "S_DS"
+    },
+    "1/dim(g)^2": {
+     "paper": "2.78e-2",
+     "value": 0.027777777777777776,
+     "source": "analytic"
+    },
+    "1/binom(D, k)^2": {
+     "paper": "2.78e-2",
+     "value": 0.027777777777777776,
+     "source": "analytic"
+    }
+   },
+   "extra": {
+    "n_inits": 200,
+    "per_tensor_var": {
+     "trainable_layers.0.0.skew_params": 0.004754919558763504,
+     "trainable_layers.0.1.skew_params": 0.004862267058342695,
+     "trainable_layers.1.0.skew_params": 0.004424707498401403,
+     "trainable_layers.1.1.skew_params": 0.0045545767061412334,
+     "final_pyramid.angles_a": 0.0002518045948818326,
+     "final_pyramid.angles_b": 0.00048376587801612914,
+     "final_pyramid.angles_c": 2.2571681256522425e-05
+    }
+   }
+  },
+  {
+   "label": "D sweep, N = 10, D = 6",
+   "key": {
+    "D": 6,
+    "k": 3,
+    "N": 10
+   },
+   "cells": {
+    "binom(D, k)": {
+     "paper": "20",
+     "value": 20,
+     "source": "analytic"
+    },
+    "Var": {
+     "paper": "6.17e-4",
+     "value": 0.0006166785352174234,
+     "source": "S_DK"
+    },
+    "1/dim(g)^2": {
+     "paper": "4.44e-3",
+     "value": 0.0044444444444444444,
+     "source": "analytic"
+    },
+    "1/binom(D, k)^2": {
+     "paper": "2.50e-3",
+     "value": 0.0025,
+     "source": "analytic"
+    }
+   },
+   "extra": {
+    "n_inits": 200,
+    "per_tensor_var": {
+     "trainable_layers.0.0.skew_params": 0.0010251282947137952,
+     "trainable_layers.0.1.skew_params": 0.0010100076906383038,
+     "trainable_layers.1.0.skew_params": 0.0010026100790128112,
+     "trainable_layers.1.1.skew_params": 0.0009851095965132117,
+     "final_pyramid.angles_a": 0.00017420219955965877,
+     "final_pyramid.angles_b": 0.00011243772314628586,
+     "final_pyramid.angles_c": 7.25416293789749e-06
+    }
+   }
+  },
+  {
+   "label": "D sweep, N = 10, D = 8",
+   "key": {
+    "D": 8,
+    "k": 4,
+    "N": 10
+   },
+   "cells": {
+    "binom(D, k)": {
+     "paper": "70",
+     "value": 70,
+     "source": "analytic"
+    },
+    "Var": {
+     "paper": "1.46e-4",
+     "value": 0.00014622997962630637,
+     "source": "S_DK"
+    },
+    "1/dim(g)^2": {
+     "paper": "1.28e-3",
+     "value": 0.0012755102040816326,
+     "source": "analytic"
+    },
+    "1/binom(D, k)^2": {
+     "paper": "2.04e-4",
+     "value": 0.00020408163265306123,
+     "source": "analytic"
+    }
+   },
+   "extra": {
+    "n_inits": 200,
+    "per_tensor_var": {
+     "trainable_layers.0.0.skew_params": 0.000234534265473485,
+     "trainable_layers.0.1.skew_params": 0.00023061704996507615,
+     "trainable_layers.1.0.skew_params": 0.00023312294797506183,
+     "trainable_layers.1.1.skew_params": 0.00023023932590149343,
+     "final_pyramid.angles_a": 6.291111640166491e-05,
+     "final_pyramid.angles_b": 2.883995693991892e-05,
+     "final_pyramid.angles_c": 3.3451947274443228e-06
+    }
+   }
+  },
+  {
+   "label": "D sweep, N = 10, D = 10",
+   "key": {
+    "D": 10,
+    "k": 5,
+    "N": 10
+   },
+   "cells": {
+    "binom(D, k)": {
+     "paper": "252",
+     "value": 252,
+     "source": "analytic"
+    },
+    "Var": {
+     "paper": "4.04e-5",
+     "value": 4.04253565631864e-05,
+     "source": "S_DK"
+    },
+    "1/dim(g)^2": {
+     "paper": "4.94e-4",
+     "value": 0.0004938271604938272,
+     "source": "analytic"
+    },
+    "1/binom(D, k)^2": {
+     "paper": "1.57e-5",
+     "value": 1.5747039556563368e-05,
+     "source": "analytic"
+    }
+   },
+   "extra": {
+    "n_inits": 200,
+    "per_tensor_var": {
+     "trainable_layers.0.0.skew_params": 5.410216181189753e-05,
+     "trainable_layers.0.1.skew_params": 5.421147579909302e-05,
+     "trainable_layers.1.0.skew_params": 5.363025775295682e-05,
+     "trainable_layers.1.1.skew_params": 5.301759301801212e-05,
+     "final_pyramid.angles_a": 5.984392555546947e-05,
+     "final_pyramid.angles_b": 7.353383352892706e-06,
+     "final_pyramid.angles_c": 8.186986519831407e-07
+    }
+   }
+  },
+  {
+   "label": "D sweep, N = 10, D = 12",
+   "key": {
+    "D": 12,
+    "k": 6,
+    "N": 10
+   },
+   "cells": {
+    "binom(D, k)": {
+     "paper": "924",
+     "value": 924,
+     "source": "analytic"
+    },
+    "Var": {
+     "paper": "1.10e-5",
+     "value": 1.1000144204282541e-05,
+     "source": "S_DS"
+    },
+    "1/dim(g)^2": {
+     "paper": "2.30e-4",
+     "value": 0.0002295684113865932,
+     "source": "analytic"
+    },
+    "1/binom(D, k)^2": {
+     "paper": "1.17e-6",
+     "value": 1.1712674050336388e-06,
+     "source": "analytic"
+    }
+   },
+   "extra": {
+    "n_inits": 200,
+    "per_tensor_var": {
+     "trainable_layers.0.0.skew_params": 1.3037686585448682e-05,
+     "trainable_layers.0.1.skew_params": 1.2957340004504658e-05,
+     "trainable_layers.1.0.skew_params": 1.2919027540192474e-05,
+     "trainable_layers.1.1.skew_params": 1.3028703506279271e-05,
+     "final_pyramid.angles_a": 2.264572322019376e-05,
+     "final_pyramid.angles_b": 2.165722207791987e-06,
+     "final_pyramid.angles_c": 2.468063655669539e-07
+    }
+   }
+  },
+  {
+   "label": "D sweep, N = 10, D = 14",
+   "key": {
+    "D": 14,
+    "k": 7,
+    "N": 10
+   },
+   "cells": {
+    "binom(D, k)": {
+     "paper": "3,432",
+     "value": 3432,
+     "source": "analytic"
+    },
+    "Var": {
+     "paper": "2.71e-6",
+     "value": 2.706292030601227e-06,
+     "source": "S_DS"
+    },
+    "1/dim(g)^2": {
+     "paper": "1.21e-4",
+     "value": 0.00012075836251660427,
+     "source": "analytic"
+    },
+    "1/binom(D, k)^2": {
+     "paper": "8.49e-8",
+     "value": 8.489956042403595e-08,
+     "source": "analytic"
+    }
+   },
+   "extra": {
+    "n_inits": 200,
+    "per_tensor_var": {
+     "trainable_layers.0.0.skew_params": 3.0275780318334e-06,
+     "trainable_layers.0.1.skew_params": 3.0129638162179617e-06,
+     "trainable_layers.1.0.skew_params": 2.9864861517125973e-06,
+     "trainable_layers.1.1.skew_params": 2.95886047751992e-06,
+     "final_pyramid.angles_a": 6.3160323406918906e-06,
+     "final_pyramid.angles_b": 5.354416998670786e-07,
+     "final_pyramid.angles_c": 1.0668169636574021e-07
+    }
+   }
+  }
+ ],
+ "text_values": [],
+ "sources": {
+  "S_DK": {
+   "repository": "authors' research repository (private)",
+   "path": "results/trainability_scaling/fig5a_dk_curves_run/dk_curves.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "80bc13d48bf66a469265331cc9e94f1de2e0bd5a",
+   "sha256": "321191516388ff7a6c0779d889c1afb8c318ad62066f4e71d2f09b3163c691de",
+   "storage": "git"
+  },
+  "S_DS": {
+   "repository": "authors' research repository (private)",
+   "path": "results/trainability_scaling/d_scaling_2026/d_scaling.json",
+   "branch": "cluster-experiments-v2",
+   "commit": "84912cb9c178a37d14527ae4804c9562521e3ace",
+   "sha256": "e488dfee1e8a34c088acdc45bb84b6a0d4e6a5d11cd48e5201da8043ee0b2ef2",
+   "storage": "git"
+  }
+ },
+ "script": "python experiments/run_trainability.py --dk 6,3 4,2 8,4 10,5 12,6 14,7",
+ "notes": [
+  "Var is quantum_mean_var: the variance over 200 initialisations of the gradient of the mean edge logit for one fixed instance, averaged over each of the seven quantum parameter tensors and then over the tensors with equal weight (mp_qgnns.trainability.gradient_variance).",
+  "dim(g) = D(D-1)/2 as the caption states."
+ ],
+ "gaps": []
+}
