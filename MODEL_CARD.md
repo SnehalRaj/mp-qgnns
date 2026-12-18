@@ -37,7 +37,7 @@ the tours of LKH, a classical solver, and the Morris 1-GNN has the lower QM9 err
 |---|---|---|
 | CFI | the CFI(K3) pair on 18 vertices (`data/cfi_gadgets.json`), 100 random relabellings of each graph | 60/20/20 per seed |
 | BREC (exact test, no training) | the 219 pairs with at most 25 vertices of BREC's `brec_nonGNN.npy` | none |
-| QM9 | PyTorch Geometric QM9, target 4 (HOMO-LUMO gap); a sample of 130,000 molecules capped at 20 atoms; a five-seed run on 3,000 molecules capped at 18 atoms | `data_io.qm9.split_indices` per seed |
+| QM9 | PyTorch Geometric QM9, target 4 (HOMO-LUMO gap); a sample of 130,000 molecules capped at 20 atoms; a five-seed run on 3,000 molecules capped at 18 atoms | 80/10/10 train/val/test per seed; the target standardised on the training split |
 | TSP | uniform random cities in the unit square, tours from LKH (elkai), split seeds 42, 1042 and 2042 | train 5,000 to 200,000 instances per N (`configs.TSP_CONFIGS`), 2,000 validation, 2,000 test |
 
 `README.md` says how to obtain each data set; no data set is stored in this repository except the
