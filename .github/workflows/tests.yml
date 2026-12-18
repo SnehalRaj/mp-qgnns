@@ -6,7 +6,7 @@ on:
 
 jobs:
   pinned:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -28,7 +28,7 @@ jobs:
         run: python experiments/summarise_records.py --check
 
   locked:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -53,7 +53,7 @@ jobs:
         run: for f in tests/test_*.py; do python -m pytest "$f" -q || exit 1; done
 
   data:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -74,7 +74,7 @@ jobs:
         run: python -m pytest tests/test_tsp_splits.py -q
 
   paper-checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -92,7 +92,7 @@ jobs:
         run: python experiments/check_paper.py --brec-file data/brec/brec_nonGNN.npy
 
   latest:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

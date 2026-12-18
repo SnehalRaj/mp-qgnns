@@ -28,7 +28,7 @@ mixing layer couples the registers, and a readout returns node and edge features
 ## System requirements
 
 - Python 3.11 or 3.12. Tested on macOS 15.6 (Apple M2, arm64); the test suite also runs on Linux
-  (Ubuntu, x86-64) in continuous integration.
+  (Ubuntu 26.04, x86-64) in continuous integration.
 - The versions in `requirements.txt`: numpy 2.3.1, scipy 1.16.0, torch 2.8.0, pennylane 0.44.1,
   pennylane-lightning 0.44.0, networkx 3.6.1, pytest 8.4.1, diastatic-malt 2.15.2 and gast 0.7.0,
   which PennyLane imports, and matplotlib 3.11.2 for the figure scripts. `pyproject.toml` gives
@@ -377,10 +377,9 @@ processed copy, and with RDKit 2025.09 that build failed in our tests. If the fi
 uninstall RDKit or use an environment without it. Without RDKit, `run_qm9.py` checks the SHA-256
 of the downloaded file; with RDKit, PyTorch Geometric reads other files, which the check does not
 cover.
-The paper's text calls the `full` sample the full dataset of 130,831 molecules; the run behind its
-numbers used the 130,000-molecule sample. Each run also reports the test MAE of a predictor that
-returns the training mean, and `--mean-predictor-only` scores that predictor without training:
-1.074 eV on the full sample (seed 42) and 1.071 ± 0.026 eV over the five subset splits.
+Each run also reports the test MAE of a predictor that returns the training mean, and
+`--mean-predictor-only` scores that predictor without training: 1.074 eV on the full sample
+(seed 42) and 1.071 ± 0.026 eV over the five subset splits.
 
 `run_qm9_morris.py` is the classical 1-GNN of Morris et al. (AAAI 2019) with its own protocol
 (`configs.MORRIS_QM9`): every molecule with more than six atoms (130,808 in PyTorch Geometric
