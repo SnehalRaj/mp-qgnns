@@ -30,9 +30,11 @@ mixing layer couples the registers, and a readout returns node and edge features
 - Python 3.11 or 3.12. Tested on macOS 15.6 (Apple M2, arm64); the test suite also runs on Linux
   (Ubuntu, x86-64) in continuous integration.
 - The versions in `requirements.txt`: numpy 2.3.1, scipy 1.16.0, torch 2.8.0, pennylane 0.44.1,
-  pennylane-lightning 0.44.0, networkx 3.6.1, pytest 8.4.1, and diastatic-malt 2.15.2 and gast
-  0.7.0, which PennyLane imports. `pyproject.toml` gives lower bounds; CI also tests the newest
-  releases.
+  pennylane-lightning 0.44.0, networkx 3.6.1, pytest 8.4.1, diastatic-malt 2.15.2 and gast 0.7.0,
+  which PennyLane imports, and matplotlib 3.11.2 for the figure scripts. `pyproject.toml` gives
+  lower bounds; CI also tests the newest releases.
+- `requirements-lock-py311.txt` and `requirements-lock-py312.txt` pin every package (45 and 46) of
+  an environment that passed the test suite on 18 December 2026.
 - Optional: `torch-geometric` 2.7.0 for the QM9 dataset and the Morris baseline, `elkai` 2.0.1 for
   TSP splits with LKH tours.
 - The pins above are the tested versions. The paper's runs used the versions below, as far as
@@ -59,13 +61,25 @@ pip install -r requirements.txt
 pip install -e . --no-deps
 ```
 
-A fresh virtual environment installs in about a minute (32 s with cached wheels on the test
+A fresh virtual environment installs in about a minute (30-40 s with cached wheels on the test
 machine). `pip install -e .` alone also works and pulls the newest compatible releases.
+
+To reproduce the tested environment exactly, install from the lock file of your Python version
+instead of `requirements.txt`:
+
+```bash
+pip install -r requirements-lock-py312.txt     # or requirements-lock-py311.txt
+pip install -e . --no-deps
+```
+
+The lock files were made on macOS (arm64). On Linux, first install the CPU build of torch:
+`pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu`.
 
 ## Demo
 
 ```bash
-pytest                                    # 105 tests, ~40 s
+pytest                                    # 221 tests (one skips without elkai), ~1.5 min
+python experiments/check_paper.py         # 81 checks against the paper, ~3 min
 python experiments/run_cfi_climb.py       # CFI(K3) separation, ~25 s
 python experiments/run_readout.py         # 1-RDM recovery against shots, <1 s
 ```
@@ -123,6 +137,25 @@ measurement and matchgate shadows. It prints:
 </details>
 
 ![Benchmark results](figures/fig2_results.png)
+
+### Check the paper
+
+`check_paper.py` reruns every check that fits on a laptop: parameter and gate counts, the CFI(K3)
+climb and its baselines, the rank, WL and PPGN checks of the Supplementary Information, the
+gradient variances of Supp. Tables 8 and 12, the 1-RDM errors of Supp. Fig. 5, the TSP decoder
+records and the table records. Each line gives PASS or FAIL, the expected value, this run's value,
+the tolerance and the source of the expected value. The script exits with status 1 if a check
+fails. `--brec-file`, `--with-data` and `--with-qm9` add the checks that need BREC, the TSP splits
+or QM9.
+
+`paper_results/tables/` holds one record per Supplementary table: the printed values, the
+per-seed values, and the research file and commit behind each value, with `SHA256SUMS`.
+`python experiments/summarise_records.py --check` prints every table as mean ± SD with n and the
+divisor the paper uses, and checks each printed value against its record.
+`paper_results/figures/` holds the records behind each data figure, and the scripts in `figures/`
+redraw the figures from them.
+
+`MODEL_CARD.md` states the models' intended use, data, metrics and limitations.
 
 ## Use on your own graphs
 
@@ -216,20 +249,26 @@ the paper. Times are from the paper's run records or from runs of these scripts 
 
 | Result | Command | Where, time |
 |---|---|---|
+| Every laptop check against the paper | `check_paper.py` | laptop, 3 min |
+| Every Supplementary table from its record | `summarise_records.py --check` | laptop, 1 s |
+| Figs. 2-4, Supp. Figs. 1-5: redraw from the paper's records | `python figures/plot_fig2.py` (also `plot_fig3.py`, `plot_fig4.py`, `plot_supp_fig1.py` to `plot_supp_fig5.py`) | laptop, seconds each |
 | Supp. Note 3: the CFI(K3) and CFI(K4) pairs | `build_cfi_gadgets.py` | laptop, <1 s |
 | Fig. 2(a), Supp. Note 3: CFI(K3) climb | `run_cfi_climb.py` | laptop, 25 s |
 | Fig. 2(a) GIN line, Supp. Note 3 PPGN | `run_cfi_baselines.py` | laptop, 1 min |
 | Supp. Table 2: BREC | `run_brec.py --brec-file <BREC>/Non-GNNs/brec_nonGNN.npy --max-j 4` | laptop, 30 s |
 | Supp. Note 3: exact WL rounds, PPGN probe | `run_si_checks.py --only fwl ppgn_probe` | laptop, 15 s |
-| Fig. 2(b), Supp. Table 3: QM9, five-seed subset | `run_qm9.py --setting subset` | laptop, 7-8 h (A100: 7 min) |
+| Fig. 2(b), Supp. Table 3: QM9, five-seed subset | `run_qm9.py --setting subset` (`--j 1 2` for the first two rows only) | laptop, about 4 h for five seeds: j = 1 in 2-3 min, j = 2 in about 30 min, j = 3 in about 40 min per seed (A100: 7 min for all) |
 | Fig. 2(b), Supp. Table 3: QM9, 130,000 of the 130,831 molecules | `run_qm9.py --setting full` | GPU, 3.6 h on an A100 |
 | Fig. 2(b), Supp. Table 3: Morris 1-GNN baseline | `run_qm9_morris.py` (needs `torch-geometric`; `--quick`: 15 s, 50 s with the first QM9 download) | GPU, 82 min on an A100 for one seed |
 | Supp. Table 4: TSP hyperparameters | none: `configs.TSP_CONFIGS` holds them | - |
 | Fig. 2(c), Supp. Table 5: TSP | `generate_tsp.py --n-cities N`, then `run_tsp.py --n-cities N` | N = 5 laptop, 2 h for 10 seeds; N = 10 laptop, ~6 h per seed; N >= 20 GPU, 2-4 days per seed |
+| TSP splits of the paper | `generate_tsp.py --paper-sizes --splits val test`; `check_tsp_splits.py` | laptop, about 1 h for all files; the check about 6 min at N = 5, 10, 20 |
 | Fig. 2(c) grey bars (Skolik et al.) | `skolik_baseline.py` | laptop, 1 s |
 | Fig. 3, Supp. Table 1: equivariance ablation | `run_equivariance.py` | laptop, 3-4 h |
 | Fig. 4(a), Supp. Fig. 1, Supp. Table 8 | `run_trainability.py` | laptop, ~18 h for all 30 cells |
-| Fig. 4(b), Supp. Figs. 2-4 | `run_transfer.py` | laptop to N = 20; GPU beyond (one seed: 9 h to N = 20, ~75 h to N = 50) |
+| Fig. 4(b), Supp. Figs. 2-4 | `run_transfer.py --paper` | laptop to N = 20; GPU beyond (one seed: 9 h to N = 20, ~75 h to N = 50) |
+| Fig. 4 and Supp. Note 6: fitted exponents, R² values, shot counts | `fit_trainability.py` | laptop, 1 s |
+| Supp. Tables 6 and 7: forward-and-backward time | `time_forward.py` | laptop, 1 min |
 | Supp. Notes 2, 6, 8 and Table 11: numerical checks | `run_si_checks.py` | laptop, 1 min |
 | Supp. Fig. 5: 1-RDM recovery | `run_readout.py` | laptop, <1 s |
 | Supp. Table 10: readout on the task | `run_readout_task.py --checkpoints <dir>` | laptop, 25 min from checkpoints; 3.7 h with training |
@@ -238,9 +277,21 @@ the paper. Times are from the paper's run records or from runs of these scripts 
 | Main text: GCN at matched parameters | `run_pareto.py` | laptop, 51 h |
 | Methods M3, Supp. Table 14: gate counts | `count_gates.py` | laptop, <1 s |
 
-Supp. Tables 6 and 7 are measured run times on the paper's hardware and Supp. Table 9 is analytic;
-they have no script. All commands are `python experiments/<script>`. Each script takes `--help`; most take `--seeds`,
-and the long ones `--quick` (seconds) and `--resume`.
+Supp. Table 9 is analytic and has no script. `time_forward.py` times one initialisation of the
+gradient-variance protocol, as in Supp. Tables 6 and 7, with the model of this repository. The
+GPU-hour column of Supp. Table 6 comes from the cluster job records. The figure scripts run as
+`python figures/<script>`; all other commands are `python experiments/<script>`.
+
+Each script takes `--help`, which ends with how closely a rerun should agree with the paper.
+Scripts with seeds take `--seeds` as a list: `--seeds 0 1 2` runs seeds 0, 1 and 2. In
+`run_cfi_climb.py` and `run_cfi_baselines.py`, `--seeds` was a count before; `--seeds 2` now runs
+seed 2 only. The run scripts take `--deterministic` (deterministic PyTorch kernels, no TF32, one
+CPU thread) and `--overwrite`; the long ones take `--quick` (seconds) and `--resume`. A run with
+fewer seeds or other settings than the paper's, or a run while the full record exists, writes
+`results/<name>-<UTC time>.json` and leaves the full record alone. Each run script ends by printing
+its values next to the paper's, with the difference and the tolerance, and stores this comparison
+in its record. Training runs record the epochs run and why they ended: early stop, epoch budget,
+time limit or manual stop (Ctrl-C keeps the best state).
 
 Run against the research code on the same machine, the ports give identical results: the CFI climb
 and its baselines per seed, the 21 cells of Supp. Fig. 5, the QM9 subset runs (best epoch,
@@ -264,7 +315,10 @@ shipped file byte for byte, with the same vertex labels.
 **TSP.** `models/tsp.py` is the model behind the paper's TSP numbers, with the configuration of each
 run in `configs.TSP_CONFIGS`; a research checkpoint loads as it is. The splits are uniform random
 instances in the unit square with LKH tours, drawn with seeds 42 (train), 1042 (validation) and
-2042 (test); `generate_tsp.py` writes the seeded coordinate sequence to `data/tsp/`.
+2042 (test). `generate_tsp.py` writes the splits to `data/tsp/`. With `--paper-sizes` it rebuilds
+the paper's val and test files at all five N byte for byte and checks each against the SHA-256 in
+the result manifests. `check_tsp_splits.py` repeats the check for the test files and, at N ≤ 10,
+compares the reference lengths with an exact Held-Karp solver.
 See the [asset notes](paper_results/tsp_decoder/README.md#assets) for exact source files and hashes.
 Two of the model's parts depend on the city labels (the node gates before each reload and the final
 pyramid over labelled wires), and the edge features are ordered; `check_equivariance.py` prints how
@@ -303,11 +357,12 @@ python experiments/tsp_decoder.py evaluate --cache results/tsp50-seed43-test.npz
 
 The cache command checks parity with the single-start evaluator. `--verify-paper` compares
 all decoded ratios with the stored paper record. The recorded TSP-50 seed-43 mean is 1.13125419.
-The trained checkpoints and the original TSP-30 and TSP-50 split files are not in this repository.
-They are available from the authors on request until the archive DOI exists. The replay above
-needs them, and so do the `--checkpoints` and `--eval-checkpoint` options of the other scripts;
-the [asset notes](paper_results/tsp_decoder/README.md#assets) list each command and the file
-hashes. Every other command runs without them.
+The trained checkpoints are not in this repository. They are available from the authors on request
+until the archive DOI exists. The replay above needs them and the original test file, which
+`generate_tsp.py --paper-sizes --n-cities 50 --splits test` rebuilds byte for byte (about 35
+minutes on one core). The `--checkpoints` and `--eval-checkpoint` options of the other scripts also
+need checkpoints; the [asset notes](paper_results/tsp_decoder/README.md#assets) list each command
+and the file hashes. Every other command runs without them.
 
 **QM9.** `run_qm9.py` downloads QM9 through PyTorch Geometric on first use. The `full` setting
 samples 130,000 of the 130,831 molecules (seed 0) and keeps at most 20 atoms per molecule; the
@@ -315,9 +370,13 @@ samples 130,000 of the 130,831 molecules (seed 0) and keeps at most 20 atoms per
 standardise the target on the training split. `--synthetic` runs the pipeline without the dataset.
 With RDKit installed, PyTorch Geometric builds QM9 from the raw files instead of downloading its
 processed copy, and with RDKit 2025.09 that build failed in our tests. If the first download fails,
-uninstall RDKit or use an environment without it.
+uninstall RDKit or use an environment without it. Without RDKit, `run_qm9.py` checks the SHA-256
+of the downloaded file; with RDKit, PyTorch Geometric reads other files, which the check does not
+cover.
 The paper's text calls the `full` sample the full dataset of 130,831 molecules; the run behind its
-numbers used the 130,000-molecule sample.
+numbers used the 130,000-molecule sample. Each run also reports the test MAE of a predictor that
+returns the training mean, and `--mean-predictor-only` scores that predictor without training:
+1.074 eV on the full sample (seed 42) and 1.071 ± 0.026 eV over the five subset splits.
 
 `run_qm9_morris.py` is the classical 1-GNN of Morris et al. (AAAI 2019) with its own protocol
 (`configs.MORRIS_QM9`): every molecule with more than six atoms (130,808 in PyTorch Geometric
@@ -330,6 +389,15 @@ variance over 200 initialisations of the gradient of the mean edge logit for one
 `run_transfer.py` measures the gradient variance over mini-batches for four initialisations; only
 N = 5, 10, 20, 30, 50 have LKH splits, and at the other N the instances carry random tours, as in
 the paper's run. The chained-transfer arm does not reproduce across seeds.
+`run_transfer.py --paper` runs the paper's protocol: seed 42 at every N and seed 43 at N ≤ 25.
+`run_trainability.py --seed-base --input-seed` set the initialisation and input seeds (0 and 42 in
+the paper).
+
+**Figures.** `figures/plot_<figure>.py` draws each data figure of the paper from the records in
+`paper_results/figures/` ([notes](paper_results/figures/README.md)) and writes a PDF and a PNG to
+`results/figures/`. With `--records results` it draws the figure from your own runs of the full
+study. `experiments/fit_trainability.py` prints every fitted exponent, R² value and shot count of
+Fig. 4 and Supplementary Note 6 next to the paper's value.
 
 **Supplementary Tables 10, 12, 13 and the GCN comparison** use an earlier TSP-5 protocol
 (`configs.EARLY_TSP5_PROTOCOL`) with larger splits:
@@ -345,11 +413,11 @@ git ignores except for `data/cfi_gadgets.json` (12 KB).
 | Data | Source | How |
 |---|---|---|
 | CFI(K3) and CFI(K4) pairs | Cai-Fürer-Immerman construction | included, `data/cfi_gadgets.json`; `build_cfi_gadgets.py` rebuilds it |
-| TSP instances and tours | uniform random, LKH tours | `generate_tsp.py --n-cities N` (`pip install elkai`); brute force with `--solver exact` up to N = 9 |
-| QM9 | PyTorch Geometric | downloaded by `run_qm9.py` or `run_qm9_morris.py` to `data/QM9/` |
-| Trained checkpoints, original TSP-30 and TSP-50 split files | the authors | on request until the archive DOI exists; see the [asset notes](paper_results/tsp_decoder/README.md#assets) |
-| BREC pairs | [GraphPKU/BREC](https://github.com/GraphPKU/BREC) | clone it and pass `Non-GNNs/brec_nonGNN.npy` to `run_brec.py` |
-| EQC tour ratios of Skolik et al. | [askolik/eqc_for_nco](https://github.com/askolik/eqc_for_nco) | downloaded by `skolik_baseline.py` to `data/eqc/` |
+| TSP instances and tours | uniform random, LKH tours | `generate_tsp.py --n-cities N` (`pip install elkai==2.0.1`); `--paper-sizes` rebuilds the paper's val and test files and checks their SHA-256; brute force with `--solver exact` up to N = 9 |
+| QM9 | PyTorch Geometric | downloaded by `run_qm9.py` or `run_qm9_morris.py` to `data/QM9/`; the SHA-256 of `qm9_v3.zip` and `qm9_v3.pt` is checked before PyTorch Geometric reads them (without RDKit) |
+| Trained checkpoints | the authors | on request until the archive DOI exists; see the [asset notes](paper_results/tsp_decoder/README.md#assets) |
+| BREC pairs | [GraphPKU/BREC](https://github.com/GraphPKU/BREC), commit `d09e8c3` | clone it at that commit and pass `Non-GNNs/brec_nonGNN.npy` to `run_brec.py`, which checks its SHA-256 before loading |
+| EQC tour ratios of Skolik et al. | [askolik/eqc_for_nco](https://github.com/askolik/eqc_for_nco), commit `0b45732` | downloaded by `skolik_baseline.py` to `data/eqc/`; SHA-256 checked before loading |
 
 ## Repository structure
 
@@ -357,17 +425,19 @@ git ignores except for `data/cfi_gadgets.json` (12 KB).
 src/mp_qgnns/
   core/         subsets and iso-type features, exact set-j-WL, compound and adjacency layers, PennyLane circuits
   models/       cfi, classical (GIN, PPGN), tsp, gcn, qm9
-  data_io/      CFI pairs, TSP instances, QM9 molecules
-  training/     CFI readout, TSP and QM9 training and evaluation
+  data_io/      CFI pairs, TSP instances, QM9 molecules, pinned downloads
+  training/     CFI readout, TSP and QM9 training and evaluation, end reasons of runs
   configs.py    the configuration of every reported run
   readout.py    the 1-RDM and its estimators
   tsp_decoder.py   five-start decoder and prediction-cache helpers
   tsp_readout.py    readout features and heads for Supp. Table 10
   trainability.py   gradient-variance protocols
 experiments/    one script per result (table above); common.py writes the result records
-tests/          105 tests: circuits against PennyLane, invariance, the climb, parameter counts, pinned outputs
+figures/        plot_<figure>.py for Figs. 2-4 and Supp. Figs. 1-5; the two README images
+tests/          221 tests: circuits against PennyLane, invariance, the climb, parameter counts, pinned outputs, records, figures
 data/           cfi_gadgets.json
-paper_results/  reported TSP ratios, settings and asset hashes
+paper_results/  reported TSP ratios, settings and asset hashes; tables/ and figures/: the records behind each table and figure
+MODEL_CARD.md   intended use, data, metrics and limitations of the models
 ```
 
 ## Citation
