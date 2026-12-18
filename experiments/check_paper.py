@@ -269,8 +269,9 @@ def check_data():
     return found
 
 
-def check_qm9():
-    _, record = run("run_qm9.py", "--setting", "subset", "--seeds", "42", "--j", "1")
+def check_qm9(root):
+    extra = ["--qm9-root", str(root)] if root else []
+    _, record = run("run_qm9.py", "--setting", "subset", "--seeds", "42", "--j", "1", *extra)
     from_comparison(record, "QM9 subset", where("supp_note_04_qm9_subset"))
 
 
@@ -283,7 +284,8 @@ def main():
     ap.add_argument("--only", nargs="+", choices=list(CHECKS), default=list(CHECKS))
     ap.add_argument("--brec-file", type=Path, default=None, help="BREC's Non-GNNs/brec_nonGNN.npy")
     ap.add_argument("--with-data", action="store_true", help="hash the TSP splits in data/tsp/")
-    ap.add_argument("--with-qm9", action="store_true", help="train j = 1, seed 42 of the QM9 subset run")
+    ap.add_argument("--with-qm9", action="store_true", help="train j = 1, seed 42 of the QM9 subset run (~1 min)")
+    ap.add_argument("--qm9-root", type=Path, default=None, help="QM9 folder for --with-qm9 (default data/QM9)")
     args = ap.parse_args()
 
     started = time.time()
@@ -296,7 +298,7 @@ def main():
     if args.with_data:
         tasks.append(("data", check_data))
     if args.with_qm9:
-        tasks.append(("qm9", check_qm9))
+        tasks.append(("qm9", lambda: check_qm9(args.qm9_root)))
     for name, task in tasks:
         t0 = time.time()
         try:
