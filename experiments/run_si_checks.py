@@ -16,7 +16,9 @@ fwl          rounds at which 1-WL, set-3-WL and folklore 2-WL first separate the
 ppgn_probe   PPGN with Maron's input (adjacency and identity channels) and a diagonal /
              off-diagonal readout, at random weights: largest output difference on the CFI(K3)
              pair and on C6 against two triangles, over widths, depths and activations.
-Writes results/si_checks.json.
+Writes results/si_checks.json. A run of some checks (--only), or a run while that
+record exists, writes results/si_checks-<UTC time>.json instead, unless it has
+--overwrite.
 """
 import argparse
 import time
@@ -30,9 +32,10 @@ import torch
 import torch.nn as nn
 from networkx.generators.atlas import graph_atlas_g
 
-from common import save
+from common import RESULTS, save
 from mp_qgnns import load_cfi, set_j_wl_histograms
 from mp_qgnns.readout import OneRDM, haar_states, hw_basis
+from mp_qgnns.training.runs import record_name
 
 
 def closed_walk():
@@ -277,9 +280,13 @@ CHECKS = {"closed_walk": closed_walk, "haar": haar, "hodge": hodge, "jacobian": 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--only", nargs="+", choices=list(CHECKS), default=list(CHECKS))
+    ap.add_argument("--overwrite", action="store_true", help="replace an existing results/si_checks.json")
     args = ap.parse_args()
     started = time.time()
-    save("si_checks", {name: CHECKS[name]() for name in args.only}, started)
+    out = {name: CHECKS[name]() for name in args.only}
+    name = record_name(RESULTS, "si_checks", partial=sorted(args.only) != sorted(CHECKS),
+                       overwrite=args.overwrite)
+    save(name, out, started)
 
 
 if __name__ == "__main__":

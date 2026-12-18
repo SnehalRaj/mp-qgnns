@@ -14,15 +14,18 @@ error of the estimated 1-RDM:
                  sqrt(D(D+1)/2 * var / n_shots), var = D//2 + 1 (Hartree-Fock
                  measurement) and 2D - 1 (matchgate shadows).
 
-Writes results/readout.json.
+Writes results/readout.json (--quick: readout_quick.json). A run of other seeds
+or numbers of states, or a run while that record exists, writes
+results/readout-<UTC time>.json instead, unless it has --overwrite.
 """
 import argparse
 import time
 
 import numpy as np
 
-from common import save
+from common import RESULTS, save
 from mp_qgnns.readout import OneRDM, amplitude_estimate, analytic_error, haar_states, zz_estimate
+from mp_qgnns.training.runs import record_name
 
 DK_PAIRS = [(6, 3), (8, 4), (10, 5)]
 SHOT_BUDGETS = [100, 300, 1000, 3000, 10000, 30000, 100000]
@@ -33,6 +36,7 @@ def main():
     ap.add_argument("--n-states", type=int, default=20)
     ap.add_argument("--seeds", nargs="+", type=int, default=[42, 43, 44])
     ap.add_argument("--quick", action="store_true", help="2 states, 3 shot budgets")
+    ap.add_argument("--overwrite", action="store_true", help="replace an existing record of the same name")
     args = ap.parse_args()
 
     started = time.time()
@@ -67,7 +71,10 @@ def main():
             records.append(rec)
             print(f"{D:>3} {k:>2} {n_shots:>7} {rec['offdiag_floor_mean']:>8.4f} {rec['emb_zz_mean']:>8.4f}"
                   f" {rec['amplitude_mean']:>8.4f} {rec['hf_mean']:>8.4f} {rec['shadow_mean']:>8.4f}")
-    save("readout", {"seeds": args.seeds, "records": records}, started)
+    partial = args.seeds != [42, 43, 44] or n_states != 20
+    name = record_name(RESULTS, "readout_quick" if args.quick else "readout", partial=partial and not args.quick,
+                       overwrite=args.overwrite or args.quick)
+    save(name, {"seeds": args.seeds, "n_states": n_states, "records": records}, started)
 
 
 if __name__ == "__main__":
