@@ -261,7 +261,7 @@ the paper. Times are from the paper's run records or from runs of these scripts 
 | Fig. 2(b), Supp. Table 3: QM9, 130,000 of the 130,831 molecules | `run_qm9.py --setting full` | GPU, 3.6 h on an A100 |
 | Fig. 2(b), Supp. Table 3: Morris 1-GNN baseline | `run_qm9_morris.py` (needs `torch-geometric`; `--quick`: 15 s, 50 s with the first QM9 download) | GPU, 82 min on an A100 for one seed |
 | Supp. Table 4: TSP hyperparameters | none: `configs.TSP_CONFIGS` holds them | - |
-| Fig. 2(c), Supp. Table 5: TSP | `generate_tsp.py --n-cities N`, then `run_tsp.py --n-cities N` | N = 5 laptop, 2 h for 10 seeds; N = 10 laptop, ~6 h per seed; N >= 20 GPU, 2-4 days per seed |
+| Fig. 2(c), Supp. Table 5: TSP | `generate_tsp.py --n-cities N`, then `run_tsp.py --n-cities N` | N = 5 laptop, 2 h for 10 seeds; N = 10 laptop, ~6 h per seed; N >= 20 GPU, 11 to 96 h per seed on one A100 or a MIG slice of one (job records) |
 | TSP splits of the paper | `generate_tsp.py --paper-sizes --splits val test`; `check_tsp_splits.py` | laptop, about 1 h for all files; the check about 6 min at N = 5, 10, 20 |
 | Fig. 2(c) grey bars (Skolik et al.) | `skolik_baseline.py` | laptop, 1 s |
 | Fig. 3, Supp. Table 1: equivariance ablation | `run_equivariance.py` | laptop, 3-4 h |
