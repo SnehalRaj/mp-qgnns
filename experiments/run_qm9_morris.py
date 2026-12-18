@@ -33,6 +33,7 @@ from torch_geometric.utils import scatter
 
 from common import RESULTS, ROOT, save
 from mp_qgnns.configs import MORRIS_QM9
+from mp_qgnns.data_io.qm9 import fetch_qm9
 from mp_qgnns.training.runs import EPOCH_BUDGET, MANUAL_STOP, record_name, set_deterministic
 from summarise_records import load_record, print_comparison
 
@@ -69,6 +70,7 @@ class MorrisGNN(torch.nn.Module):
 
 def load_molecules(root, min_nodes, n_subset=None):
     """QM9 and the indices, in dataset order, of its molecules with more than ``min_nodes`` atoms."""
+    fetch_qm9(root)
     full = QM9(root=str(root), transform=T.Distance(norm=False))
     keep = [i for i in range(len(full)) if full.get(i).num_nodes > min_nodes]
     if n_subset is not None and n_subset < len(keep):
