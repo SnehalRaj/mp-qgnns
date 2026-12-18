@@ -20,13 +20,16 @@ import torch
 
 from common import RESULTS, save
 from mp_qgnns import EquivariantQGNN, evaluate, load_cfi, prism_vs_k33
-from mp_qgnns.training.runs import record_name, set_deterministic
+from mp_qgnns.training.runs import record_name, seed_sd, set_deterministic
 from summarise_records import load_record, print_comparison
 
 TOLERANCE = """expected agreement with the paper (Supplementary Note 3):
-  The message passing is frozen and the run is in float64, so the run gives the
-  recorded accuracy of every seed. The check allows no difference. Parameter
-  counts must agree exactly."""
+  The message passing is frozen and the run is in float64. At j = 3 every seed
+  separates the pair: accuracy 1, no difference allowed. Below j = 3 the readout
+  returns a constant, so a seed scores the share of one class in its test split;
+  which class wins is a near tie that can change with the library version, so
+  the check allows two paper SDs (divisor n) there. With the pinned environment
+  every seed gives the recorded accuracy. Parameter counts must agree exactly."""
 
 torch.set_default_dtype(torch.float64)
 
@@ -48,9 +51,10 @@ def compare(rows):
                     "paper": {"value": cells["Params (model + readout)"]["value"]},
                     "ours": res["n_params_model"] + res["n_params_trained"], "tol": 0})
         out.append({"label": f"j = {res['j']}, test accuracy, seeds {list(res['seeds'])}",
-                    "paper": {"mean": sum(paper) / len(paper), "sd": None, "n": len(paper)},
-                    "ours": res["per_seed_acc"], "ddof": 0, "tol": 0})
-    return print_comparison("Supplementary Note 3, CFI(K3)", out, "none: the same accuracy per seed")
+                    "paper": {"mean": sum(paper) / len(paper), "sd": seed_sd(paper, 0), "n": len(paper)},
+                    "ours": res["per_seed_acc"], "ddof": 0})
+    return print_comparison("Supplementary Note 3, CFI(K3)", out,
+                            "two paper SDs (divisor n): none at j = 3; parameters exact")
 
 
 def main():
