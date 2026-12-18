@@ -23,3 +23,6 @@ data/eqc/
 
 # QM9 as downloaded by PyTorch Geometric (experiments/run_qm9.py)
 data/QM9/
+
+# BREC pairs, downloaded by the CI job paper-checks
+data/brec/
