@@ -3,8 +3,8 @@
     python experiments/run_brec.py --brec-file path/to/BREC/Non-GNNs/brec_nonGNN.npy
     python experiments/run_brec.py --brec-file ... --max-j 4            # adds j = 4 (slow)
 
-The pairs come from BREC (Wang and Zhang, https://github.com/GraphPKU/BREC): the
-file Non-GNNs/brec_nonGNN.npy in that repository holds 400 pairs of networkx
+The pairs come from BREC (Wang and Zhang, https://github.com/GraphPKU/BREC, commit
+d09e8c3): the file Non-GNNs/brec_nonGNN.npy in that repository holds 400 pairs of networkx
 graphs, in BREC's category ranges below, followed by 400 reliability pairs that
 are not used here. Every BREC pair is 1-WL-indistinguishable by construction, so
 the j = 1 row must be zero. By default only pairs with at most 25 vertices are
@@ -18,10 +18,10 @@ import time
 from collections import Counter
 
 import networkx as nx
-import numpy as np
 
 from common import RESULTS, save
 from mp_qgnns import distinguishes
+from mp_qgnns.data_io.downloads import load_brec_pairs
 from mp_qgnns.training.runs import record_name
 from summarise_records import load_record, print_comparison
 
@@ -60,7 +60,7 @@ def main():
     args = ap.parse_args()
 
     started = time.time()
-    pairs = np.load(args.brec_file, allow_pickle=True)[:400]
+    pairs = load_brec_pairs(args.brec_file)[:400]
     tested = [i for i in range(400)
               if not args.max_nodes or pairs[i][0].number_of_nodes() <= args.max_nodes]
     totals = Counter(category(i) for i in tested)
