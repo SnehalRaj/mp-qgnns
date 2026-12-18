@@ -1,0 +1,10 @@
+{
+  "fig2/cfi_baselines.json": "a36671a769b98990d30bebf6ba526e7bf76b47a2449af866a1bfd7492ecf2d1a",
+  "fig2/cfi_climb_k3.json": "c3e7a9b5f55fa6fe06f9a44eb73d5dff1dc354d3012ad01dd8bd64e9b195e69a",
+  "fig2/qm9_full.json": "bb46e5c1a7d26c7c048fbc28d24edc6645e589b641277209a87e6dd8e0602131",
+  "fig2/skolik_baseline.json": "3a43850ccd9a9b888fc7a3f7f551f55703b98260e0eb601772bc32555f2b3bea",
+  "fig3/equivariance.json": "48490feae1b37a111d14a6f946afe28522fb8d201706d4f7205526aa09c72259",
+  "fig4/trainability.json": "826c5a3174d5f956d2d2ee137ae3c71417131a3ba89179cf4fbb2dbea6cec02e",
+  "fig4/transfer.json": "ea1f183b78f326176f7516e3d91e396dadedc66ba7b0c34176cb7358262f81a4",
+  "supp_fig5/readout.json": "cf2d9d66f20770c1a9988085be4832d546f4300da7e7bd3bfdfe2d3400303930"
+}

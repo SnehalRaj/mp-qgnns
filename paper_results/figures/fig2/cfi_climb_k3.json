@@ -1,0 +1,73 @@
+{
+ "provenance": {
+  "source_file": "docs/paper/reproduction2026/data/cfi_k3_qgnn_repro.json",
+  "source_file_sha256": "c8837daca5bc8c30015944dd2184f35e9fe365f9aff499c38384abea4504d8e5",
+  "source_commit": "d15b77bd",
+  "source_branch": "cluster-experiments-v2",
+  "export": "Keys renamed to those of experiments/run_cfi_climb.py (accs -> per_seed_acc, inv_spread_max -> invariance_spread_max). n_params_model is the parameter count of EquivariantQGNN(18, j) in this repository; n_params_trained is the two Fisher-readout parameters. Fig. 2(a) shows their sum, 3,029 / 3,157 / 3,285 (manuscript commit 80ec4d2, nmi_submission/CHANGES.md). The source record's n_params (source_n_params) also counts an unused head of 163 parameters."
+ },
+ "family": "k3",
+ "n": 18,
+ "wl_threshold": 3,
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "epochs": 300,
+ "rows": [
+  {
+   "j": 1,
+   "test_acc_mean": 0.47000000000000003,
+   "test_acc_std": 0.07810249675906654,
+   "invariance_spread_max": 0.0,
+   "per_seed_acc": [
+    0.425,
+    0.45,
+    0.625,
+    0.425,
+    0.425
+   ],
+   "n_params_model": 3027,
+   "n_params_trained": 2,
+   "source_n_params": 3190,
+   "seconds": 211.73114585876465
+  },
+  {
+   "j": 2,
+   "test_acc_mean": 0.47000000000000003,
+   "test_acc_std": 0.07810249675906654,
+   "invariance_spread_max": 0.0,
+   "per_seed_acc": [
+    0.425,
+    0.45,
+    0.625,
+    0.425,
+    0.425
+   ],
+   "n_params_model": 3155,
+   "n_params_trained": 2,
+   "source_n_params": 3318,
+   "seconds": 218.502863407135
+  },
+  {
+   "j": 3,
+   "test_acc_mean": 1.0,
+   "test_acc_std": 0.0,
+   "invariance_spread_max": 0.0007602111481812557,
+   "per_seed_acc": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "n_params_model": 3283,
+   "n_params_trained": 2,
+   "source_n_params": 3446,
+   "seconds": 333.1000657081604
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "provenance": {
+  "source": "output of experiments/skolik_baseline.py at commit cbbbea3 (this repository)",
+  "data": "https://raw.githubusercontent.com/askolik/eqc_for_nco/main/data/validation_performance/",
+  "data_sha256": {
+   "tsp5_eqc_validation100_10agents.pickle": "2cdf37ce9a741a4aa6902e30462ee24796e2a2c77f38bb28cc0d6fb7ab3bc98f",
+   "tsp10_eqc_validation100_10agents.pickle": "606f9f69227827be0b5e7814a68b164b0e09cb1e1ffa39c5c8c74470a520d57a",
+   "tsp20_eqc_validation100_10agents.pickle": "5667c87c490a2d79167f84230a94bcd037282c8c57abb9ccbb0ec2a30bbc7888"
+  },
+  "export": "rows copied from the script's record: mean, population SD and count of the 1,000 published validation tour ratios per size. Fig. 2(c) draws the means rounded to three decimals."
+ },
+ "source": "https://raw.githubusercontent.com/askolik/eqc_for_nco/main/data/validation_performance/",
+ "rows": {
+  "5": {
+   "mean": 1.026245889543266,
+   "std": 0.03923756271847026,
+   "count": 1000
+  },
+  "10": {
+   "mean": 1.0465215118141291,
+   "std": 0.055852794129572746,
+   "count": 1000
+  },
+  "20": {
+   "mean": 1.1392784396892708,
+   "std": 0.08698585039090312,
+   "count": 1000
+  }
+ }
+}

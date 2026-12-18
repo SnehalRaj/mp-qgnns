@@ -1,0 +1,50 @@
+{
+ "provenance": {
+  "source_file": "docs/paper/reproduction2026/data/qm9_clean_full130k_repro.json",
+  "source_file_sha256": "a4259aca0c255c8ac692c2caa418b814fe2d670f2aea2bb509101dc109ca0dc2",
+  "source_commit": "c5cfa395",
+  "source_branch": "cluster-experiments-v2",
+  "export": "Runs in the format of experiments/run_qm9.py (val_mae_eV -> val_mae, test_mae_eV -> test_mae, both in eV). Only the model settings of the source config are kept; local paths and notes are dropped. One seed (42), one A100."
+ },
+ "setting": "full",
+ "config": {
+  "target": 4,
+  "epochs": 300,
+  "lr": 0.001,
+  "batch_size": 64,
+  "n_subset": 130000,
+  "max_nodes_cap": 20,
+  "D": 6,
+  "k": 3,
+  "num_rounds": 2
+ },
+ "runs": [
+  {
+   "j": 1,
+   "seed": 42,
+   "params": 7039,
+   "val_mae": 0.46925,
+   "test_mae": 0.45998,
+   "best_epoch": 299,
+   "seconds": 3034.2
+  },
+  {
+   "j": 2,
+   "seed": 42,
+   "params": 7135,
+   "val_mae": 0.28591,
+   "test_mae": 0.28238,
+   "best_epoch": 297,
+   "seconds": 3155.6
+  },
+  {
+   "j": 3,
+   "seed": 42,
+   "params": 7231,
+   "val_mae": 0.24106,
+   "test_mae": 0.2356,
+   "best_epoch": 288,
+   "seconds": 6757.5
+  }
+ ]
+}

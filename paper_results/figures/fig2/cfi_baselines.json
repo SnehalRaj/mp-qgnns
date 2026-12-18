@@ -1,0 +1,138 @@
+{
+ "provenance": {
+  "source_file": "docs/paper/reproduction2026/data/cfi_k3_baselines_repro.json",
+  "source_file_sha256": "31a306e4e9688eed88ae33026a5051b3ccecdcdedf50e6439f0624ce8fc7d048",
+  "source_commit": "dea0392c",
+  "source_branch": "cluster-experiments-v2",
+  "export": "Keys renamed to those of experiments/run_cfi_baselines.py (params -> n_params, accs -> per_seed_acc); best_val and seconds dropped. The summary keeps the mean and population SD over the 15 runs of each model."
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "runs": [
+  {
+   "model": "gin",
+   "cfg": {
+    "hidden_dim": 16,
+    "num_layers": 3,
+    "mlp_hidden": 16
+   },
+   "n_params": 1684,
+   "test_acc_mean": 0.45,
+   "test_acc_std": 0.06708203932499368,
+   "per_seed_acc": [
+    0.425,
+    0.45,
+    0.375,
+    0.575,
+    0.425
+   ]
+  },
+  {
+   "model": "gin",
+   "cfg": {
+    "hidden_dim": 24,
+    "num_layers": 3,
+    "mlp_hidden": 24
+   },
+   "n_params": 3676,
+   "test_acc_mean": 0.47000000000000003,
+   "test_acc_std": 0.07810249675906654,
+   "per_seed_acc": [
+    0.575,
+    0.55,
+    0.375,
+    0.425,
+    0.425
+   ]
+  },
+  {
+   "model": "gin",
+   "cfg": {
+    "hidden_dim": 32,
+    "num_layers": 3,
+    "mlp_hidden": 32
+   },
+   "n_params": 6436,
+   "test_acc_mean": 0.44000000000000006,
+   "test_acc_std": 0.05830951894845302,
+   "per_seed_acc": [
+    0.425,
+    0.55,
+    0.375,
+    0.425,
+    0.425
+   ]
+  },
+  {
+   "model": "ppgn",
+   "cfg": {
+    "hidden_dim": 12,
+    "num_layers": 1,
+    "mlp_hidden": 16
+   },
+   "n_params": 1329,
+   "test_acc_mean": 0.5,
+   "test_acc_std": 0.08366600265340755,
+   "per_seed_acc": [
+    0.575,
+    0.55,
+    0.375,
+    0.575,
+    0.425
+   ]
+  },
+  {
+   "model": "ppgn",
+   "cfg": {
+    "hidden_dim": 16,
+    "num_layers": 1,
+    "mlp_hidden": 16
+   },
+   "n_params": 2209,
+   "test_acc_mean": 0.47000000000000003,
+   "test_acc_std": 0.07810249675906655,
+   "per_seed_acc": [
+    0.425,
+    0.55,
+    0.375,
+    0.575,
+    0.425
+   ]
+  },
+  {
+   "model": "ppgn",
+   "cfg": {
+    "hidden_dim": 16,
+    "num_layers": 2,
+    "mlp_hidden": 16
+   },
+   "n_params": 4097,
+   "test_acc_mean": 0.5,
+   "test_acc_std": 0.08366600265340755,
+   "per_seed_acc": [
+    0.575,
+    0.55,
+    0.375,
+    0.575,
+    0.425
+   ]
+  }
+ ],
+ "summary": {
+  "gin": {
+   "mean": 0.4533333333333333,
+   "std": 0.06944222218666553,
+   "n_runs": 15
+  },
+  "ppgn": {
+   "mean": 0.49,
+   "std": 0.08306623862918074,
+   "n_runs": 15
+  }
+ }
+}
