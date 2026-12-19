@@ -10,7 +10,7 @@ import pytest
 
 from mp_qgnns.data_io import qm9
 from mp_qgnns.data_io.downloads import (SOURCES, HashMismatch, fetch, file_sha256, load_brec_pairs,
-                                        load_skolik_ratios)
+                                        load_skolik_instances, load_skolik_ratios)
 
 
 def sha(data: bytes) -> str:
@@ -64,6 +64,19 @@ def test_skolik_ratios_load_only_after_a_match(tmp_path, monkeypatch):
     with pytest.raises(HashMismatch):
         load_skolik_ratios(5, tmp_path)
 
+
+
+def test_skolik_instances_load_only_after_a_match(tmp_path, monkeypatch):
+    name = "tsp_5_reduced_train.pickle"
+    square = [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0), (0.5, 0.5)]
+    blob = pickle.dumps({"x_train": [square], "y_train": [[1, 2, 3, 4, 5, 1]]})
+    (tmp_path / name).write_bytes(blob)
+    monkeypatch.setitem(SOURCES, name, {"url": "", "sha256": sha(blob)})
+    coords, tours = load_skolik_instances(tmp_path)
+    assert coords.shape == (1, 5, 2) and tours.tolist() == [[0, 1, 2, 3, 4]]
+    (tmp_path / name).write_bytes(pickle.dumps({"x_train": [], "y_train": []}))
+    with pytest.raises(HashMismatch):
+        load_skolik_instances(tmp_path)
 
 def test_fetch_qm9_extracts_and_checks_the_file(tmp_path, monkeypatch):
     if importlib.util.find_spec("rdkit") is not None:

@@ -11,6 +11,7 @@ venv/
 env/
 results/
 *.pt
+!paper_results/checkpoints/**/*.pt
 *.npz
 .DS_Store
 *.pkl

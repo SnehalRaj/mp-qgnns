@@ -264,6 +264,7 @@ the paper. Times are from the paper's run records or from runs of these scripts 
 | Fig. 2(c), Supp. Table 5: TSP | `generate_tsp.py --n-cities N`, then `run_tsp.py --n-cities N` | N = 5 laptop, 2 h for 10 seeds; N = 10 laptop, ~6 h per seed; N >= 20 GPU, 11 to 96 h per seed on one A100 or a MIG slice of one (job records) |
 | TSP splits of the paper | `generate_tsp.py --paper-sizes --splits val test`; `check_tsp_splits.py` | laptop, about 1 h for all files; the check about 6 min at N = 5, 10, 20 |
 | Fig. 2(c) grey bars (Skolik et al.) | `skolik_baseline.py` | laptop, 1 s |
+| Supp. Note 5: TSP-5 models on the instances of Skolik et al. | `tsp_skolik_instances.py` | laptop, 1 min |
 | Fig. 3, Supp. Table 1: equivariance ablation | `run_equivariance.py` | laptop, 3-4 h |
 | Fig. 4(a), Supp. Fig. 1, Supp. Table 8 | `run_trainability.py` | laptop, ~18 h for all 30 cells |
 | Fig. 4(b), Supp. Figs. 2-4 | `run_transfer.py --paper` | laptop to N = 20; GPU beyond (one seed: 9 h to N = 20, ~75 h to N = 50) |
@@ -361,11 +362,11 @@ python experiments/tsp_decoder.py evaluate --cache results/tsp50-seed43-test.npz
 
 The cache command checks parity with the single-start evaluator. `--verify-paper` compares
 all decoded ratios with the stored paper record. The recorded TSP-50 seed-43 mean is 1.13125419.
-The trained checkpoints are not in this repository. They are available from the authors on request
-until the archive DOI exists. The replay above needs them and the original test file, which
+The trained checkpoints are in `paper_results/checkpoints/` (see its README). The replay above
+reads them from there; copy one to `results/checkpoints/` or pass its path. It also needs the original test file, which
 `generate_tsp.py --paper-sizes --n-cities 50 --splits test` rebuilds byte for byte (about 35
 minutes on one core). The `--checkpoints` and `--eval-checkpoint` options of the other scripts also
-need checkpoints; the [asset notes](paper_results/tsp_decoder/README.md#assets) list each command
+take checkpoints; the [asset notes](paper_results/tsp_decoder/README.md#assets) list each command
 and the file hashes. Every other command runs without them.
 
 **QM9.** `run_qm9.py` downloads QM9 through PyTorch Geometric on first use. The `full` setting
@@ -418,7 +419,8 @@ git ignores except for `data/cfi_gadgets.json` (12 KB).
 | CFI(K3) and CFI(K4) pairs | Cai-Fürer-Immerman construction | included, `data/cfi_gadgets.json`; `build_cfi_gadgets.py` rebuilds it |
 | TSP instances and tours | uniform random, LKH tours | `generate_tsp.py --n-cities N` (`pip install elkai==2.0.1`); `--paper-sizes` rebuilds the paper's val and test files and checks their SHA-256; brute force with `--solver exact` up to N = 9 |
 | QM9 | PyTorch Geometric | downloaded by `run_qm9.py` or `run_qm9_morris.py` to `data/QM9/`; the SHA-256 of `qm9_v3.zip` and `qm9_v3.pt` is checked before PyTorch Geometric reads them (without RDKit) |
-| Trained checkpoints | the authors | on request until the archive DOI exists; see the [asset notes](paper_results/tsp_decoder/README.md#assets) |
+| Trained checkpoints | this repository | `paper_results/checkpoints/`: the TSP benchmark models and the TSP-5 models that the transfer and readout studies reuse, with SHA-256 |
+| TSP-5 instances of Skolik et al. | [askolik/eqc_for_nco](https://github.com/askolik/eqc_for_nco), commit `0b45732` | downloaded by `tsp_skolik_instances.py` to `data/eqc/`; SHA-256 checked before loading |
 | BREC pairs | [GraphPKU/BREC](https://github.com/GraphPKU/BREC), commit `d09e8c3` | clone it at that commit and pass `Non-GNNs/brec_nonGNN.npy` to `run_brec.py`, which checks its SHA-256 before loading |
 | EQC tour ratios of Skolik et al. | [askolik/eqc_for_nco](https://github.com/askolik/eqc_for_nco), commit `0b45732` | downloaded by `skolik_baseline.py` to `data/eqc/`; SHA-256 checked before loading |
 

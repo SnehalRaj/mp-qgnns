@@ -14,6 +14,8 @@ the records in `paper_results/`; the source of each is in the record.
   a mixing layer couples the registers; a classical head reads the output.
 - Versions: the code of this repository. Each trained run in the paper used the configuration in
   `src/mp_qgnns/configs.py`.
+- Trained weights: `paper_results/checkpoints/` holds the TSP models of the paper and the TSP-5
+  models that the transfer and readout studies reuse, with SHA-256 hashes.
 
 | Task | Model | Size | Output |
 |---|---|---|---|
@@ -38,7 +40,7 @@ the tours of LKH, a classical solver, and the Morris 1-GNN has the lower QM9 err
 | CFI | the CFI(K3) pair on 18 vertices (`data/cfi_gadgets.json`), 100 random relabellings of each graph | 60/20/20 per seed |
 | BREC (exact test, no training) | the 219 pairs with at most 25 vertices of BREC's `brec_nonGNN.npy` | none |
 | QM9 | PyTorch Geometric QM9, target 4 (HOMO-LUMO gap); a sample of 130,000 molecules capped at 20 atoms; a five-seed run on 3,000 molecules capped at 18 atoms | 80/10/10 train/val/test per seed; the target standardised on the training split |
-| TSP | uniform random cities in the unit square, tours from LKH (elkai), split seeds 42, 1042 and 2042 | train 5,000 to 200,000 instances per N (`configs.TSP_CONFIGS`); validation files of 2,000 instances at N = 5 and 10 and 5,000 at N ≥ 20, of which training reads the first 2,000; test files of 10,000 instances, of which the benchmark scores the first 2,000 |
+| TSP | uniform random cities in the unit square, tours from LKH (elkai), split seeds 42, 1042 and 2042; an independent test on the 1,000 TSP-5 instances of Skolik et al. (optimal tours) | train 5,000 to 200,000 instances per N (`configs.TSP_CONFIGS`); validation files of 2,000 instances at N = 5 and 10 and 5,000 at N ≥ 20, of which training reads the first 2,000; test files of 10,000 instances, of which the benchmark scores the first 2,000 |
 
 `README.md` says how to obtain each data set; no data set is stored in this repository except the
 CFI pairs.

@@ -1,11 +1,11 @@
 """Third-party files, pinned by URL and SHA-256.
 
-The BREC pairs, the Skolik et al. validation results and PyTorch Geometric's QM9 file
-are pickles, and loading a pickle can run code. Each file is checked against the
+The BREC pairs, the Skolik et al. validation results and TSP-5 instances and PyTorch
+Geometric's QM9 file are pickles, and loading a pickle can run code. Each file is checked against the
 SHA-256 below before any code reads it. The GitHub URLs name a commit, so they do not
 change when the upstream branch moves. The QM9 URL names no version; its hash pins it.
 
-The hashes are those of downloads made on 18 December 2026. The BREC and Skolik et al.
+The hashes are those of downloads made on 18 and 19 December 2026. The BREC and Skolik et al.
 files equal the copies that the authors' research code read.
 """
 from __future__ import annotations
@@ -19,10 +19,14 @@ from pathlib import Path
 import numpy as np
 
 _BREC = "https://raw.githubusercontent.com/GraphPKU/BREC/d09e8c349a8bbc0882d2932f7b37b2726f576ce9"
-_SKOLIK = ("https://raw.githubusercontent.com/askolik/eqc_for_nco/"
-           "0b4573260e269721ffbd9771cba952bec7f9af68/data/validation_performance")
+_SKOLIK_REPO = ("https://raw.githubusercontent.com/askolik/eqc_for_nco/"
+                "0b4573260e269721ffbd9771cba952bec7f9af68/data")
+_SKOLIK = f"{_SKOLIK_REPO}/validation_performance"
 
 SOURCES = {
+    "tsp_5_reduced_train.pickle": {
+        "url": f"{_SKOLIK_REPO}/tsp/tsp_5_train/tsp_5_reduced_train.pickle",
+        "sha256": "fe447d5826c16ec370e4fede75347db0f81b4cbd2759ffcb6ca0e5d8a586b237"},
     "brec_nonGNN.npy": {
         "url": f"{_BREC}/Non-GNNs/brec_nonGNN.npy",
         "sha256": "f552abf6460408144a537d069c6c44ae9e0005959a93ffd255d375783dc1e208"},
@@ -111,3 +115,18 @@ def load_skolik_ratios(n_cities: int, folder: str | Path) -> np.ndarray:
     name = f"tsp{n_cities}_eqc_validation100_10agents.pickle"
     path = fetch(name, folder)
     return np.asarray(pickle.loads(read_verified(path, name)), dtype=float)
+
+
+def load_skolik_instances(folder: str | Path) -> tuple[np.ndarray, np.ndarray]:
+    """The 1,000 TSP-5 instances that Skolik et al. publish, with their tours.
+
+    Returns coordinates [1000, 5, 2] (float64, unit square) and tours [1000, 5]
+    (0-indexed, the closing city dropped). The file is downloaded into ``folder``
+    once and checked before it is unpickled.
+    """
+    name = "tsp_5_reduced_train.pickle"
+    path = fetch(name, folder)
+    data = pickle.loads(read_verified(path, name))
+    coords = np.asarray(data["x_train"], dtype=np.float64)
+    tours = np.asarray([[int(c) - 1 for c in t[:-1]] for t in data["y_train"]], dtype=np.int64)
+    return coords, tours

@@ -16,9 +16,9 @@ This command verifies stored records. Run `cache` and `evaluate --verify-paper` 
 
 ## Assets
 
-The trained checkpoints and the prediction caches are not in this repository.
-They are available from the authors on request until the archive DOI exists.
-The manifests give their expected names and SHA-256 hashes.
+The prediction caches are not in this repository; `tsp_decoder.py cache` rebuilds them from a checkpoint.
+The trained checkpoints are in `paper_results/checkpoints/tsp_benchmark/`.
+The manifests give their names and SHA-256 hashes.
 
 These commands need the trained checkpoints:
 
@@ -26,7 +26,7 @@ These commands need the trained checkpoints:
 |---|---|
 | `tsp_decoder.py cache --checkpoint <file>`, then `evaluate --verify-paper` | a paper checkpoint, to replay a recorded seed |
 | `run_tsp.py --eval-checkpoint <file>` | a checkpoint; one you train with `run_tsp.py` also works |
-| `run_readout_task.py --checkpoints <dir>` | the three TSP-5 checkpoints of Supp. Table 10; without the flag the script trains them (3.7 h) |
+| `run_readout_task.py --checkpoints paper_results/checkpoints/readout_tsp5` | the three TSP-5 checkpoints of Supp. Table 10; without the flag the script trains them (3.7 h) |
 | `run_qm9.py --eval-checkpoint <file>`, `check_equivariance.py --checkpoint <file>` | a checkpoint; one you train yourself also works |
 
 A hash-matched replay also needs the original split file.
